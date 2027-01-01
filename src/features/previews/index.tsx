@@ -1,16 +1,15 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { getTeam } from '@/lib/teams'
 import { useData } from '@/lib/useData'
-import { dayLabel, edge, formatRecord, groupBy, ordinal, recapHeadline, timeLabel, type Record3, type Result } from './format'
+import { dayLabel, edge, formatRecord, gameDay, groupBy, ordinal, recapHeadline, roundName, timeLabel, type Record3, type Result } from './format'
 import { StatusTag, type Status } from './StatusTag'
 import styles from './previews.module.css'
 
 interface Unit { label: string; off: number; def: number }
 interface Hurt extends Status { name: string; pos: string }
 interface Preview {
-  id: string; away: string; home: string; kickoff: string; tv: string | null; big: boolean
+  id: string; type: string; away: string; home: string; kickoff: string; tv: string | null
   records: { away: Record3; home: Record3 }
   headline: string | null; stakes: string | null; story: string | null
   matchups: { title: string; text: string }[]
@@ -20,10 +19,11 @@ interface Preview {
   lastMeeting: { week: number; away: string; home: string; awayScore: number; homeScore: number }[]
 }
 interface Recap extends Result {
-  id: string; week: number; kickoff: string; story: string | null
+  id: string; type: string; week: number; kickoff: string; story: string | null
   quarters: { q: string; away: number; home: number }[]
   turning: { team: string; when: string; text: string; swing: number }[]
-  leaders: { away: Leader[]; home: Leader[] }
+  /** Null, with no quarters, until the play-by-play is in */
+  leaders: { away: Leader[]; home: Leader[] } | null
 }
 interface Leader { role: string; name: string; line: string }
 interface PreviewData { updatedAt: string; week: number; sources: string[]; previews: Preview[]; recaps: Recap[] }
@@ -32,50 +32,70 @@ const nick = (t: string) => getTeam(t).name
 
 export function PreviewsPage() {
   const state = useData<PreviewData>('previews')
-  const [tab, setTab] = useState<'previews' | 'recaps'>('previews')
+  const [params] = useSearchParams()
   if (state.status !== 'ready') {
-    return <Page title="Previews and recaps"><DataNotice status={state.status} what="games" /></Page>
+    return <Page title="Daily matchups"><DataNotice status={state.status} what="games" /></Page>
   }
   const { data } = state
-  const showing = data.previews.length ? tab : 'recaps'
-  const days = groupBy(data.previews, (p) => dayLabel(p.kickoff))
+  const now = new Date()
+  const showing = params.get('view') === 'results' || !data.previews.length ? 'results' : 'previews'
+  const next = data.previews[0]
+  const latest = groupBy(data.recaps, (r) => dayLabel(r.kickoff))[0]
+  const quietDay = next?.kickoff.includes('T') && new Date(next.kickoff) > now && dayLabel(next.kickoff) !== dayLabel(now.toISOString())
+    && latest?.[0] !== dayLabel(now.toISOString())
   return (
-    <Page title="Previews and recaps" intro="What's at stake, who to watch for, and how the finished games turned.">
+    <Page title="Daily matchups" intro="What's at stake in the next games, who to watch for, and how the finished ones turned.">
       <div className={styles.bar}>
-        <div className={styles.tabs} role="group" aria-label="Show">
-          <button className="button" aria-pressed={showing === 'previews'} disabled={!data.previews.length} onClick={() => setTab('previews')}>Week {data.week} previews</button>
-          <button className="button" aria-pressed={showing === 'recaps'} onClick={() => setTab('recaps')}>Recaps</button>
-        </div>
+        <nav className={styles.tabs} aria-label="Previews or results">
+          {data.previews.length > 0 && <Link className="button" aria-current={showing === 'previews' ? 'page' : undefined} to="/previews">Previews</Link>}
+          <Link className="button" aria-current={showing === 'results' ? 'page' : undefined} to="/previews?view=results">Results</Link>
+        </nav>
         <UpdatedThrough at={data.updatedAt} source="nflverse" />
       </div>
-      {showing === 'previews'
-        ? days.map(([day, games]) => (
-          <section key={day} className={styles.day}>
-            <h2>{day}</h2>
-            <div className={styles.games}>{games.map((g) => <PreviewCard key={g.id} game={g} />)}</div>
-          </section>
-        ))
-        : groupBy(data.recaps, (r) => r.week).map(([week, games]) => (
-          <section key={week} className={styles.day}>
-            <h2>Week {week}</h2>
-            <div className={styles.games}>{games.map((g) => <RecapCard key={g.id} game={g} />)}</div>
-          </section>
-        ))}
-      {showing === 'previews' && data.sources.length > 0 && (
-        <p className={styles.sources}>
-          Playoff stakes and storylines checked against {data.sources.map((s, i) => (
-            <span key={s}>{i > 0 && ' and '}<a href={s}>{new URL(s).hostname.replace('www.', '')}</a></span>
-          ))}. Ranks use expected points added per play this season, where 1st is best.
-        </p>
-      )}
+      {showing === 'previews' ? (
+        <>
+          {latest && (
+            <Card className={styles.latest}>
+              <h2>Latest results</h2>
+              <p className={styles.meta}>{latest[0]}</p>
+              <ul>{latest[1].map((r) => <li key={r.id}>{recapHeadline(r)}</li>)}</ul>
+              <Link to="/previews?view=results">Read the recaps</Link>
+            </Card>
+          )}
+          {quietDay && (
+            <p className={styles.next}>No games today. Next up: {nick(next.away)} at {nick(next.home)}, {dayLabel(next.kickoff)}.</p>
+          )}
+          {groupBy(data.previews, (p) => gameDay(p.kickoff, now)).map(([day, games]) => (
+            <section key={day} className={styles.day}>
+              <h2>{day} <span className={styles.round}>{roundName(games[0].type, data.week)}</span></h2>
+              <div className={styles.games}>{games.map((g) => <PreviewCard key={g.id} game={g} now={now} />)}</div>
+            </section>
+          ))}
+          <p className={styles.sources}>
+            {data.sources.length > 0 && <>Playoff stakes and storylines checked against {data.sources.map((s, i) => (
+              <span key={s}>{i > 0 && ' and '}<a href={s}>{new URL(s).hostname.replace('www.', '')}</a></span>
+            ))}. </>}
+            Ranks use expected points added per play this season, where 1st is best.
+          </p>
+        </>
+      ) : groupBy(data.recaps, (r) => dayLabel(r.kickoff)).map(([day, games]) => (
+        <section key={day} className={styles.day}>
+          <h2>{day} <span className={styles.round}>{roundName(games[0].type, games[0].week)}</span></h2>
+          <div className={styles.games}>{games.map((g) => <RecapCard key={g.id} game={g} />)}</div>
+        </section>
+      ))}
     </Page>
   )
 }
 
-function PreviewCard({ game: g }: { game: Preview }) {
+function PreviewCard({ game: g, now }: { game: Preview; now: Date }) {
+  const timed = g.kickoff.includes('T')
   return (
     <Card className={styles.game}>
-      <p className={styles.meta}>{timeLabel(g.kickoff)}{g.tv && ` · ${g.tv}`}</p>
+      <p className={styles.meta}>
+        {timed ? timeLabel(g.kickoff) : 'Time not set yet'}{g.tv && ` · ${g.tv}`}
+        {timed && new Date(g.kickoff) <= now && ' · Kicked off. The final score shows up here after the game.'}
+      </p>
       <div className={styles.teams}>
         {(['away', 'home'] as const).map((side) => (
           <span key={side} className={styles.team}>
@@ -139,7 +159,8 @@ function RecapCard({ game: r }: { game: Recap }) {
       <p className={styles.meta}>Final{r.overtime && ', overtime'} · {dayLabel(r.kickoff)}</p>
       <h3>{recapHeadline(r)}</h3>
       {r.story && <p>{r.story}</p>}
-      <div className={styles.scroll}>
+      {!r.leaders && <p className={styles.quiet}>The full recap follows when the play-by-play is in, usually the next morning.</p>}
+      {r.leaders && <><div className={styles.scroll}>
         <table className={styles.score}>
           <thead><tr><th scope="col"><span className="visually-hidden">Team</span></th>{r.quarters.map((q) => <th key={q.q} scope="col">{q.q}</th>)}<th scope="col">Total</th></tr></thead>
           <tbody>
@@ -173,12 +194,12 @@ function RecapCard({ game: r }: { game: Recap }) {
             {(['away', 'home'] as const).map((side) => (
               <div key={side}>
                 <h4>{nick(r[side])}</h4>
-                <ul>{r.leaders[side].map((l) => <li key={l.role}><span className={styles.quiet}>{l.role}</span><br /><b>{l.name}</b> {l.line}</li>)}</ul>
+                <ul>{r.leaders![side].map((l) => <li key={l.role}><span className={styles.quiet}>{l.role}</span><br /><b>{l.name}</b> {l.line}</li>)}</ul>
               </div>
             ))}
           </div>
         </div>
-      </details>
+      </details></>}
     </Card>
   )
 }

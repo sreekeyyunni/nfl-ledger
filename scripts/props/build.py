@@ -16,7 +16,7 @@ PER_TEAM = {'passing_yards': 1, 'rushing_yards': 2, 'receiving_yards': 3, 'recep
 
 
 def main():
-    weeks, g = nd.player_weeks(), nd.games()
+    weeks, g = nd.player_weeks(playoffs=True), nd.games()
     week = nd.current_week(g)
     status = nd.availability(week)
     gone = {p for p, s in status.items() if s['status'] in ('out', 'unlikely')}
@@ -29,16 +29,17 @@ def main():
     players = roster[roster.team.isin(opp) & ~roster.index.isin(gone)][['team', 'full_name', 'position']].copy()
     players['opponent'] = players.team.map(opp)
 
-    # Quarterbacks: a sourced starter if we have one, otherwise whoever threw most in the team's last game
+    # Quarterbacks: a sourced starter if we have one, otherwise whoever threw most in the team's last game.
+    # Week 18 backups don't count in the playoffs, since many teams rest their starters.
     notes = nd.curated('previews/status.json')
     named = {t: s['id'] for t, s in notes['starters'].items()} if notes['week'] == week else {}
-    qbs = weeks[weeks.position == 'QB'].sort_values(['week', 'attempts'])
+    qbs = weeks[(weeks.position == 'QB') & ((week <= 18) | (weeks.week != 18))].sort_values(['week', 'attempts'])
     starters, missing = {}, []
     for team in opp:
         mine = qbs[(qbs.team == team) & qbs.player_id.isin(players.index)]
         starters[team] = named.get(team) or (mine.player_id.iloc[-1] if len(mine) else None)
 
-    results, tds = model.backtest(weeks, 8, week - 1)
+    results, tds = model.backtest(weeks[weeks.week <= 18], 8, min(week - 1, 18))
     spread = model.ranges(results)
 
     out, lines = {}, []
@@ -48,7 +49,7 @@ def main():
         if stat == 'passing_yards':
             missing = [(t, pid) for t, pid in starters.items() if pid not in p.index]
         elif stat != 'rushing_yards':
-            p = p[p.last_week >= week - 3]
+            p = p[p.last_week >= week - 3 - (week > 18)]
         p = p[p.last_team == p.team]
         p = p.sort_values('proj', ascending=False).groupby('team').head(PER_TEAM[stat])
         p['stat'] = stat
@@ -102,11 +103,11 @@ def main():
     order = {t: i for i, r in enumerate(todo.itertuples()) for t in (r.away_team, r.home_team)}
     data = {
         'updatedAt': nd.now_iso(), 'week': week,
-        'games': [{'away': r.away_team, 'home': r.home_team, 'kickoff': nd.kickoff_iso(r)} for r in todo.itertuples()],
+        'games': [{'away': r.away_team, 'home': r.home_team, 'kickoff': r.kickoff} for r in todo.itertuples()],
         'players': sorted(out.values(), key=lambda p: (order[p['team']], ['QB', 'RB', 'FB', 'WR', 'TE'].index(p['pos']), -p['lines'][0]['proj'])),
         'ideas': ideas,
         'noQb': [{'team': t, 'name': roster.full_name.get(pid, '')} for t, pid in missing],
-        'check': {'weeks': [8, week - 1], 'stats': [{'label': LABEL[k], **{a: round(b, 3) for a, b in v.items()}} for k, v in spread.items()],
+        'check': {'weeks': [8, min(week - 1, 18)], 'stats': [{'label': LABEL[k], **{a: round(b, 3) for a, b in v.items()}} for k, v in spread.items()],
                   'td': {'predicted': round(float(tds.chance.mean()), 3), 'actual': round(float(tds.hit.mean()), 3), 'n': int(len(tds))}},
     }
     nd.write('props', data)

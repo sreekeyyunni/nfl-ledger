@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T18:13:25Z",
+ "updatedAt": "2027-01-01T19:22:38Z",
  "week": 17,
  "sources": [
   "https://www.nfl.com/news/playoff-clinching-scenarios-for-week-17-of-2026-nfl-season",
@@ -11,6 +11,7 @@
    "away": "WAS",
    "home": "JAX",
    "kickoff": "2027-01-02T21:30:00Z",
+   "type": "REG",
    "records": {
     "away": [
      7,
@@ -24,7 +25,6 @@
     ]
    },
    "tv": "NBC",
-   "big": true,
    "headline": "Washington needs one against the league's best defense",
    "stakes": "Washington is out with a loss and a Giants win. Jacksonville has the AFC South and is playing for seeding.",
    "story": "Jacksonville's defense has been the most efficient in football this season. Jayden Daniels has to solve it without Terry McLaurin, and Stefon Diggs is questionable with an illness. Brian Thomas Jr. is out for the Jaguars.",
@@ -185,6 +185,7 @@
    "away": "KC",
    "home": "LAC",
    "kickoff": "2027-01-03T01:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      10,
@@ -198,7 +199,6 @@
     ]
    },
    "tv": "Peacock",
-   "big": true,
    "headline": "Kansas City can clinch on Saturday night",
    "stakes": "A win or tie puts the Chiefs in the playoffs. A loss hands Denver the AFC West.",
    "story": "The Chiefs have been strong on both sides of the ball and just beat the 49ers. The Chargers are out of it, but they have a shot at hurting a rival. Xavier Worthy is out for Kansas City.",
@@ -337,6 +337,7 @@
    "away": "NO",
    "home": "ATL",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      5,
@@ -350,7 +351,6 @@
     ]
    },
    "tv": "FOX",
-   "big": false,
    "headline": "Bijan Robinson returns against a soft front",
    "stakes": "Both teams are out of the race.",
    "story": "Robinson says he will play after missing Week 16 with a knee issue. Spencer Rattler starts for New Orleans with Tyler Shough on injured reserve.",
@@ -461,6 +461,7 @@
    "away": "SEA",
    "home": "CAR",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      10,
@@ -474,7 +475,6 @@
     ]
    },
    "tv": "CBS",
-   "big": true,
    "headline": "Seattle can punch its ticket in Carolina",
    "stakes": "Seattle clinches a playoff spot with a win or tie, or if Green Bay doesn't win. Carolina already has the NFC South.",
    "story": "Two top-ten passing attacks meet. Jaxon Smith-Njigba leads the league in receiving yards, while Chuba Hubbard and Bryce Young have carried the Panthers to a division title.",
@@ -588,6 +588,7 @@
    "away": "IND",
    "home": "CLE",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      4,
@@ -601,7 +602,6 @@
     ]
    },
    "tv": "FOX",
-   "big": true,
    "headline": "Cleveland has to win to stay alive",
    "stakes": "The Browns need wins and help. They are out with a loss plus wins by New England and Pittsburgh.",
    "story": "Cleveland's defense has kept it in the race while the offense searches for answers behind Shedeur Sanders. Indianapolis is eliminated, but Jonathan Taylor can still run on anybody.",
@@ -689,6 +689,7 @@
    "away": "NYG",
    "home": "DAL",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      8,
@@ -702,7 +703,6 @@
     ]
    },
    "tv": "FOX",
-   "big": true,
    "headline": "Winston can deliver the Giants the NFC East",
    "stakes": "New York wins the division with a win plus a Washington loss or tie, or a tie plus a Washington loss.",
    "story": "J.J. McCarthy broke his thumb, so Jameis Winston takes over with a division title in reach. He draws the least efficient defense in the league. Dallas can still score, though CeeDee Lamb isn't expected to play.",
@@ -843,6 +843,7 @@
    "away": "BUF",
    "home": "MIA",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      13,
@@ -856,7 +857,6 @@
     ]
    },
    "tv": "CBS",
-   "big": true,
    "headline": "One more win locks up the AFC for Buffalo",
    "stakes": "The Bills take the No. 1 seed and a week off with a win or tie, or if Jacksonville doesn't win.",
    "story": "Kyle McCord starts for a Miami team down to its backups. Buffalo's pass catchers are banged up, so this could be a heavy day for James Cook.",
@@ -992,6 +992,7 @@
    "away": "MIN",
    "home": "NYJ",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      10,
@@ -1005,7 +1006,6 @@
     ]
    },
    "tv": "CBS",
-   "big": true,
    "headline": "Minnesota tries again to clinch",
    "stakes": "The Vikings are in with a win or tie, a Seattle loss, or a Rams loss or tie.",
    "story": "The Vikings have let chances to clinch slip by, and Kirk Cousins leads the league in interceptions. The Jets are out of the race but just shut out New England. Geno Smith is trying to return from a knee injury.",
@@ -1101,6 +1101,7 @@
    "away": "LA",
    "home": "TB",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      8,
@@ -1114,7 +1115,6 @@
     ]
    },
    "tv": "FOX",
-   "big": true,
    "headline": "Last stand for the Rams",
    "stakes": "A loss ends the Rams' season. Tampa Bay is already out.",
    "story": "The Rams are long shots without Puka Nacua and Davante Adams, so the offense runs through Blake Corum and Kyren Williams.",
@@ -1227,6 +1227,7 @@
    "away": "PIT",
    "home": "TEN",
    "kickoff": "2027-01-03T18:00:00Z",
+   "type": "REG",
    "records": {
     "away": [
      8,
@@ -1240,7 +1241,6 @@
     ]
    },
    "tv": "CBS",
-   "big": true,
    "headline": "Drew Allar's first start, with a playoff spot on the line",
    "stakes": "Pittsburgh is in with a win plus a loss by either Cleveland or New England.",
    "story": "The Steelers turned to the rookie after Will Howard was benched in Week 16. The defense gives Allar a real chance: it is among the best in the league, and T.J. Watt is near the top of the sack list.",
@@ -1354,6 +1354,7 @@
    "away": "LV",
    "home": "ARI",
    "kickoff": "2027-01-03T21:05:00Z",
+   "type": "REG",
    "records": {
     "away": [
      6,
@@ -1367,7 +1368,6 @@
     ]
    },
    "tv": "CBS",
-   "big": false,
    "headline": "Rookie quarterbacks in the desert",
    "stakes": "Both teams are out of the race.",
    "story": "Fernando Mendoza and Carson Beck are both getting a late-season look. Arizona's pass defense has been the least efficient in the league.",
@@ -1488,6 +1488,7 @@
    "away": "DET",
    "home": "CHI",
    "kickoff": "2027-01-03T21:25:00Z",
+   "type": "REG",
    "records": {
     "away": [
      12,
@@ -1501,7 +1502,6 @@
     ]
    },
    "tv": "FOX",
-   "big": true,
    "headline": "Winner takes the NFC North",
    "stakes": "The winner is division champion. The loser is still in the playoffs, but as a wild card.",
    "story": "Chicago won the Thanksgiving meeting 39-35 in Detroit. The rematch may come down to health: Jahmyr Gibbs is day to day with an ankle injury, right tackle Penei Sewell is on injured reserve, and Kyle Monangai is out for the Bears.",
@@ -1660,6 +1660,7 @@
    "away": "PHI",
    "home": "SF",
    "kickoff": "2027-01-03T21:25:00Z",
+   "type": "REG",
    "records": {
     "away": [
      4,
@@ -1673,7 +1674,6 @@
     ]
    },
    "tv": "FOX",
-   "big": true,
    "headline": "The 49ers keep their eyes on the top seed",
    "stakes": "San Francisco holds the No. 1 seed in the NFC. It can lock it up this week only with a win and a Bears-Lions tie.",
    "story": "The best offense in the league may be without Christian McCaffrey, Mike Evans and Deebo Samuel. Philadelphia starts Tanner McKee and has one of the league's weakest offenses.",
@@ -1820,6 +1820,7 @@
    "away": "DEN",
    "home": "NE",
    "kickoff": "2027-01-04T01:20:00Z",
+   "type": "REG",
    "records": {
     "away": [
      11,
@@ -1833,7 +1834,6 @@
     ]
    },
    "tv": "NBC",
-   "big": true,
    "headline": "Denver chases the West, New England hangs on",
    "stakes": "Denver wins the AFC West with a Chiefs loss on Saturday, or with a win plus a Chiefs tie. New England is in with a win plus a Browns loss.",
    "story": "Drake Maye is out again, so Tommy DeVito is expected to start through a rib injury a week after the Patriots were shut out by the Jets. Bo Nix and the Broncos are trying to bounce back from a home loss to Buffalo.",
@@ -1961,6 +1961,7 @@
    "away": "HOU",
    "home": "GB",
    "kickoff": "2027-01-05T01:15:00Z",
+   "type": "REG",
    "records": {
     "away": [
      6,
@@ -1974,7 +1975,6 @@
     ]
    },
    "tv": "ESPN",
-   "big": true,
    "headline": "Green Bay may need this one on Monday",
    "stakes": "The Packers are out with a loss or a Seattle win on Sunday.",
    "story": "If Seattle loses, Monday night is an elimination game for Green Bay. Josh Jacobs is missing practice with a quad injury, which would put even more on Jordan Love and his receivers.",
@@ -2105,6 +2105,7 @@
  "recaps": [
   {
    "id": "2026_17_BAL_CIN",
+   "type": "REG",
    "week": 17,
    "away": "BAL",
    "home": "CIN",
@@ -2210,6 +2211,7 @@
   },
   {
    "id": "2026_16_NYG_DET",
+   "type": "REG",
    "week": 16,
    "away": "NYG",
    "home": "DET",
@@ -2217,7 +2219,7 @@
    "awayScore": 10,
    "homeScore": 17,
    "overtime": false,
-   "story": null,
+   "story": "The Lions never trailed and led by as many as 14. Jared Goff threw for 275 yards and a touchdown, and Jahmyr Gibbs ran for 94 and a score. The Lions won despite giving the ball away twice.",
    "comeback": 0,
    "quarters": [
     {
@@ -2310,6 +2312,7 @@
   },
   {
    "id": "2026_16_JAX_DAL",
+   "type": "REG",
    "week": 16,
    "away": "JAX",
    "home": "DAL",
@@ -2317,7 +2320,7 @@
    "awayScore": 30,
    "homeScore": 24,
    "overtime": false,
-   "story": null,
+   "story": "The Jaguars took the lead for good with 12:03 left in the fourth quarter. J.K. Dobbins ran for 79 yards.",
    "comeback": 4,
    "quarters": [
     {
@@ -2410,6 +2413,7 @@
   },
   {
    "id": "2026_16_SF_KC",
+   "type": "REG",
    "week": 16,
    "away": "SF",
    "home": "KC",
@@ -2417,7 +2421,7 @@
    "awayScore": 9,
    "homeScore": 20,
    "overtime": false,
-   "story": null,
+   "story": "The Chiefs went ahead for good with 9:17 left in the third quarter and led by as many as 11. Patrick Mahomes threw for 196 yards and two touchdowns. The 49ers gave the ball away three times, the Chiefs once.",
    "comeback": 3,
    "quarters": [
     {
@@ -2510,6 +2514,7 @@
   },
   {
    "id": "2026_16_TEN_LV",
+   "type": "REG",
    "week": 16,
    "away": "TEN",
    "home": "LV",
@@ -2517,7 +2522,7 @@
    "awayScore": 10,
    "homeScore": 16,
    "overtime": false,
-   "story": null,
+   "story": "The Raiders never trailed and led by as many as 16. Fernando Mendoza threw for 241 yards, and Ashton Jeanty ran for 101 and a score.",
    "comeback": 0,
    "quarters": [
     {
@@ -2610,6 +2615,7 @@
   },
   {
    "id": "2026_16_TB_ATL",
+   "type": "REG",
    "week": 16,
    "away": "TB",
    "home": "ATL",
@@ -2617,7 +2623,7 @@
    "awayScore": 26,
    "homeScore": 9,
    "overtime": false,
-   "story": null,
+   "story": "The Buccaneers never trailed and led by as many as 17. Baker Mayfield threw for 212 yards and a touchdown, and Sean Tucker ran for 125 and a score.",
    "comeback": 0,
    "quarters": [
     {
@@ -2698,6 +2704,7 @@
   },
   {
    "id": "2026_16_CLE_BAL",
+   "type": "REG",
    "week": 16,
    "away": "CLE",
    "home": "BAL",
@@ -2705,7 +2712,7 @@
    "awayScore": 20,
    "homeScore": 23,
    "overtime": true,
-   "story": null,
+   "story": "The Ravens took the lead for good with 0:06 left in overtime. Jacoby Brissett threw for 217 yards and a touchdown, and Justice Hill ran for 102 and a score. The Ravens won despite giving the ball away twice.",
    "comeback": 0,
    "quarters": [
     {
@@ -2803,6 +2810,7 @@
   },
   {
    "id": "2026_16_LAC_MIA",
+   "type": "REG",
    "week": 16,
    "away": "LAC",
    "home": "MIA",
@@ -2810,7 +2818,7 @@
    "awayScore": 22,
    "homeScore": 20,
    "overtime": false,
-   "story": null,
+   "story": "The Chargers took the lead for good with 1:38 left in the fourth quarter. Justin Herbert threw for 213 yards and a touchdown. The Dolphins gave the ball away twice and the Chargers never did.",
    "comeback": 1,
    "quarters": [
     {
@@ -2903,6 +2911,7 @@
   },
   {
    "id": "2026_16_ARI_NO",
+   "type": "REG",
    "week": 16,
    "away": "ARI",
    "home": "NO",
@@ -2910,7 +2919,7 @@
    "awayScore": 16,
    "homeScore": 41,
    "overtime": false,
-   "story": null,
+   "story": "The Saints went ahead for good with 4:29 left in the first quarter and led by as many as 25. Spencer Rattler threw for 293 yards and three touchdowns, and Audric Estime ran for 79 and two scores. The Cardinals gave the ball away four times and the Saints never did.",
    "comeback": 3,
    "quarters": [
     {
@@ -3003,6 +3012,7 @@
   },
   {
    "id": "2026_16_NE_NYJ",
+   "type": "REG",
    "week": 16,
    "away": "NE",
    "home": "NYJ",
@@ -3010,7 +3020,7 @@
    "awayScore": 0,
    "homeScore": 34,
    "overtime": false,
-   "story": null,
+   "story": "The Jets never trailed and led by as many as 34. Cade Klubnik threw for 260 yards and two touchdowns, and Braelon Allen ran for 105 and a score.",
    "comeback": 0,
    "quarters": [
     {
@@ -3097,6 +3107,7 @@
   },
   {
    "id": "2026_16_CAR_PIT",
+   "type": "REG",
    "week": 16,
    "away": "CAR",
    "home": "PIT",
@@ -3104,7 +3115,7 @@
    "awayScore": 16,
    "homeScore": 6,
    "overtime": false,
-   "story": null,
+   "story": "The Panthers never trailed and led by as many as 16. Chuba Hubbard ran for 124 yards and a score. The Steelers gave the ball away five times, the Panthers three times.",
    "comeback": 0,
    "quarters": [
     {
@@ -3197,6 +3208,7 @@
   },
   {
    "id": "2026_16_WAS_MIN",
+   "type": "REG",
    "week": 16,
    "away": "WAS",
    "home": "MIN",
@@ -3204,7 +3216,7 @@
    "awayScore": 17,
    "homeScore": 10,
    "overtime": false,
-   "story": null,
+   "story": "The Commanders trailed by as many as 10 and took the lead for good with 6:32 left in the fourth quarter. Jayden Daniels threw for 218 yards and a touchdown, and Jacory Croskey-Merritt ran for 128 and a score. The Vikings gave the ball away twice and the Commanders never did.",
    "comeback": 10,
    "quarters": [
     {
@@ -3297,6 +3309,7 @@
   },
   {
    "id": "2026_16_CIN_IND",
+   "type": "REG",
    "week": 16,
    "away": "CIN",
    "home": "IND",
@@ -3304,7 +3317,7 @@
    "awayScore": 41,
    "homeScore": 23,
    "overtime": false,
-   "story": null,
+   "story": "The Bengals went ahead for good with 2:38 left in the second quarter and led by as many as 25. Samaje Perine ran for 137 yards and a score. The Colts gave the ball away five times and the Bengals never did.",
    "comeback": 3,
    "quarters": [
     {
@@ -3397,6 +3410,7 @@
   },
   {
    "id": "2026_16_LA_SEA",
+   "type": "REG",
    "week": 16,
    "away": "LA",
    "home": "SEA",
@@ -3404,7 +3418,7 @@
    "awayScore": 13,
    "homeScore": 20,
    "overtime": false,
-   "story": null,
+   "story": "The Seahawks trailed by 7 and took the lead for good with 13:13 left in the fourth quarter. Emanuel Wilson ran for 113 yards. The Rams gave the ball away twice and the Seahawks never did.",
    "comeback": 7,
    "quarters": [
     {
@@ -3497,6 +3511,7 @@
   },
   {
    "id": "2026_16_BUF_DEN",
+   "type": "REG",
    "week": 16,
    "away": "BUF",
    "home": "DEN",
@@ -3504,7 +3519,7 @@
    "awayScore": 24,
    "homeScore": 20,
    "overtime": false,
-   "story": null,
+   "story": "The Bills trailed by 7 and took the lead for good with 1:17 left in the fourth quarter. Josh Allen threw for 291 yards and three touchdowns, and Khalil Shakir caught 7 passes for 103 and a score.",
    "comeback": 7,
    "quarters": [
     {
@@ -3597,6 +3612,7 @@
   },
   {
    "id": "2026_16_GB_CHI",
+   "type": "REG",
    "week": 16,
    "away": "GB",
    "home": "CHI",
@@ -3604,7 +3620,7 @@
    "awayScore": 19,
    "homeScore": 21,
    "overtime": false,
-   "story": null,
+   "story": "The Bears went ahead for good with 4:02 left in the third quarter and led by as many as 11.",
    "comeback": 3,
    "quarters": [
     {
@@ -3691,6 +3707,7 @@
   },
   {
    "id": "2026_16_HOU_PHI",
+   "type": "REG",
    "week": 16,
    "away": "HOU",
    "home": "PHI",
@@ -3698,7 +3715,7 @@
    "awayScore": 17,
    "homeScore": 13,
    "overtime": false,
-   "story": null,
+   "story": "The Texans took the lead for good with 0:55 left in the fourth quarter.",
    "comeback": 3,
    "quarters": [
     {
