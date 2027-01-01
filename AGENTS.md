@@ -25,6 +25,7 @@ menu already import it, so replace the placeholder and don't edit `src/app/`.
 | `players`, `previews`, `props` | `PlayersPage`, `PreviewsPage`, `PropsPage` | `/players`, `/previews`, `/props` |
 | `final-stakes` | `FinalStakesPage` | `/final-stakes` |
 | `blueprint` | `BlueprintPage` | `/blueprint` |
+| `film-room` | `FilmRoomPage` | `/film-room` |
 | `style-lab` | `StyleLabPage` | `/style-lab` |
 
 Stay inside your feature's folders. If you need a shared component or token changed, say so in

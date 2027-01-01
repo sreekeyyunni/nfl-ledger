@@ -41,15 +41,29 @@ class FilmTest(unittest.TestCase):
             a, b = build.FILMS
             old = json.dumps({'films': [{'video': a}]})
             build.DATA.write_text(old)
-            with self.assertRaises(SystemExit) as stop:
-                build.main()
-            self.assertEqual(stop.exception.code, 0)
+            build.main()
             load.assert_called_once_with(build.FILMS[b][0])
             send.assert_called_once()
             self.assertEqual(build.DATA.read_text(), old)
             build.DATA.write_text(json.dumps({'films': [{'video': a}, {'video': b}]}))
             build.main()
             send.assert_called_once()
+
+    def test_quota_keeps_a_film_with_enough_checked_plays(self):
+        ok = dict.fromkeys(('teams', 'score', 'down', 'distance', 'players', 'result'), 'match')
+        plays = {i: {'attack': 'KC'} for i in range(8)}
+        scan = {'plays': [{'play': i, 'second': 100 * i + 10} for i in plays]}
+        for checked in (3, 4):
+            clips = [dict(ok, snap=100 * i + 10, offense='', defense='', why='', confidence='high')
+                     for i in range(checked)]
+            with tempfile.TemporaryDirectory() as folder, patch.object(build, 'WORK', Path(folder)), \
+                 patch.object(build, 'load_game', return_value=plays), \
+                 patch.object(build, 'ask', side_effect=[scan, *clips, build.QuotaReached]):
+                film = build.review(next(iter(build.FILMS)))
+            self.assertEqual(len(film['plays']) if film else None, 4 if checked == 4 else None)
+
+    def test_two_films_fit_the_daily_request_limit(self):
+        self.assertLessEqual(2 * (1 + build.MAX_CLIPS), 20)
 
     def test_pacing_waits_for_oldest_response_to_expire(self):
         with patch.object(build, 'recent', build.deque([(1, 150000), (9, 30000)])), \

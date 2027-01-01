@@ -45,7 +45,7 @@ function Clip({ play: p, url }: { play: Play; url: string }) {
           aria-label={`Watch ${p.attack} ${p.result} at ${time} on YouTube`}>
           <span aria-hidden>▶</span> {time}
         </a>
-        <span className={css.meta}>{p.quarter === 5 ? 'OT' : `Q${p.quarter}`} · {p.clock} · {ordinal(p.down)} &amp; {p.distance}</span>
+        <span className={css.meta}>{p.quarter === 5 ? 'OT' : `Q${p.quarter}`} · {p.clock.replace(/^0/, '')} · {ordinal(p.down)} &amp; {p.distance}</span>
       </div>
       <div>
         <h3>{p.result}</h3>

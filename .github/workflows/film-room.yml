@@ -1,20 +1,29 @@
-name: Film Room launch
+name: Film Room
+# Started by hand only. Saves the notes as a file on the run, so a person checks them before they ship.
 on:
-  push:
-    branches: [codex/film-room]
-    paths: [.github/workflows/film-room.yml]
+  workflow_dispatch:
 permissions:
+  actions: read
   contents: read
-concurrency: film-room-launch
+concurrency: film-room
 jobs:
   analyze:
-    if: github.run_number == 2 && github.run_attempt == 1 && github.event.head_commit.message == 'Pace the Film Room launch retry'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Stop after two runs in a day (one try and one retry)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Gemini's free daily limit resets at midnight Pacific
+          since=$(date -u -d "$(TZ=America/Los_Angeles date +'%F 00:00 %z')" +%FT%TZ)
+          runs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/film-room.yml/runs" -f created=">=$since" --jq .total_count)
+          echo "Runs today, including this one: $runs"
+          [ "$runs" -le 2 ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python3 -B scripts/film-room/test_build.py
       - run: python3 -u scripts/film-room/build.py
         env:
           GEMINI_API_KEY: ${{ secrets.NFL_GEMINI_API }}
