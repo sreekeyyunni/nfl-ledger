@@ -44,13 +44,13 @@ jobs:
           esac
           python3 -m pip install --quiet --break-system-packages 'pandas>=2.2,<4'
           failed=0
-          for name in previews players props; do
+          for name in previews players props cover; do
             python3 "scripts/$name/build.py" || { git checkout -- "public/data/$name.json"; failed=1; }
           done
           exit $failed
       - name: Commit if anything changed
         run: |
-          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json public/data/previews.json public/data/players.json public/data/props.json
+          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json public/data/previews.json public/data/players.json public/data/props.json public/data/cover.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
