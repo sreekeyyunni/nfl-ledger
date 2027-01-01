@@ -23,6 +23,10 @@ also start it by hand from the repository's Actions tab. Its morning and manual 
 
 ## Hosting
 
+The site is live at https://nfl-ledger.sreekar-e.workers.dev.
+
 `wrangler.jsonc` sets the site up for Cloudflare Workers static assets. When the repository is
 connected there, the build command is `npm run build` and the deploy command is
-`npx wrangler deploy`. Each push to `main`, data refreshes included, then goes live.
+`npx wrangler deploy`. Each push to `main`, data refreshes included, then goes live. If a commit
+on `main` has no Cloudflare check on GitHub, make sure the Cloudflare app can access this
+repository. The address also appears in `index.html`, for the image shown with shared links.
