@@ -1,3 +1,4 @@
+import { useFavoriteTeam } from '@/lib/theme'
 import { TeamBadge } from '@/components'
 import type { Bracket, Matchup, Round } from '@/lib/nfl/bracket'
 import { percent } from '@/lib/nfl/outlook'
@@ -28,15 +29,21 @@ export function BracketView({ bracket, ...rest }: Props) {
   )
 }
 
+/** Sits under the seed, so long names keep their full width. */
+function Star() {
+  return <span className={css.star}><span aria-hidden="true">★</span><span className="visually-hidden"> your team</span></span>
+}
+
 function ConferenceSide({ conf, bracket, ...rest }: Props & { conf: Conference }) {
+  const favorite = useFavoriteTeam()
   const top = getTeam(bracket.seeds[conf][0])
   return (
     <section className={`${css.side} ${css[conf]}`} aria-label={`${conf} bracket`}>
       <h3 className={css.conf}>{conf}</h3>
       <div className={css.column}>
         <h4 className={css.round}>Wild card</h4>
-        <p className={css.bye}>
-          <span className={css.seed}>1</span><TeamBadge team={top.abbr} /><span className={css.name}>{top.name}</span><span className={css.chance}>Bye</span>
+        <p className={css.bye} data-favorite={top.abbr === favorite}>
+          <span className={css.seed}>1{top.abbr === favorite && <Star />}</span><TeamBadge team={top.abbr} /><span className={css.name}>{top.name}</span><span className={css.chance}>Bye</span>
         </p>
         {bracket.WC[conf].map((m) => <Game key={m.home} m={m} bracket={bracket} {...rest} />)}
       </div>
@@ -60,6 +67,7 @@ function ConferenceSide({ conf, bracket, ...rest }: Props & { conf: Conference }
 }
 
 function Game({ m, bracket, onPick, isFinal, chance }: Props & { m: Matchup }) {
+  const favorite = useFavoriteTeam()
   const final = isFinal?.(m) ?? false
   const home = chance?.(m.round, m.home, m.away)
   const side = (team: string, other: string, p?: number) => {
@@ -67,14 +75,14 @@ function Game({ m, bracket, onPick, isFinal, chance }: Props & { m: Matchup }) {
     const won = m.winner === team
     const body = (
       <>
-        <span className={css.seed}>{bracket.seeds[t.conf].indexOf(team) + 1}</span>
+        <span className={css.seed}>{bracket.seeds[t.conf].indexOf(team) + 1}{team === favorite && <Star />}</span>
         <TeamBadge team={team} />
         <span className={css.name}>{t.name}</span>
         {won && <span className={css.chance}>✓<span className="visually-hidden"> wins</span></span>}
         {!m.winner && p !== undefined && <span className={`${css.chance} ${css.odds}`}>{percent(p)}</span>}
       </>
     )
-    const className = `${css.team} ${won ? css.won : m.winner ? css.lost : ''}`
+    const className = `${css.team} ${team === favorite ? css.favorite : ''} ${won ? css.won : m.winner ? css.lost : ''}`
     return onPick && !final
       ? <button type="button" className={className} aria-pressed={won} onClick={() => onPick(m.round, team, other)}>{body}</button>
       : <div className={className}>{body}</div>

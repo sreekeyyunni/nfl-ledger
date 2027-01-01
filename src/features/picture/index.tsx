@@ -23,7 +23,7 @@ export function PicturePage() {
   const outlook = useData<OutlookData>('outlook')
   if (season.status !== 'ready' || outlook.status !== 'ready') {
     const failed = season.status === 'error' || outlook.status === 'error'
-    return <Page title="Playoff picture"><DataNotice status={failed ? 'error' : 'loading'} what="the standings" /></Page>
+    return <Page cover="road" title="Playoff picture"><DataNotice status={failed ? 'error' : 'loading'} what="the standings" /></Page>
   }
   return <Picture season={season.data} outlook={outlook.data} />
 }
@@ -39,7 +39,7 @@ function Picture({ season, outlook }: { season: SeasonData; outlook: OutlookData
   }, [season])
 
   return (
-    <Page
+    <Page cover="road"
       title="Playoff picture"
       intro={over ? 'The seeds are set. Here is the bracket.' : `Where things stand in Week ${outlook.week}, and what each team needs.`}
     >

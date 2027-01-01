@@ -66,3 +66,29 @@
 .week { flex: 1 1 14rem; font-size: var(--text-sm); }
 .change { display: flex; flex-wrap: wrap; gap: var(--s2); }
 @media (min-width: 700px) { .teams { grid-template-columns: repeat(16, 1fr); } }
+.showdown { margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.print { display: flex; background: var(--surface); gap: 2px; overflow: hidden; }
+.portrait {
+  flex: 1; min-width: 0; isolation: isolate; position: relative;
+  background: linear-gradient(145deg, var(--primary) 45%, var(--secondary) 92%);
+}
+.portrait img { filter: contrast(.92); display: block; width: 100%; height: auto; mix-blend-mode: luminosity; }
+.portrait::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(155deg, var(--primary), var(--secondary));
+  mix-blend-mode: soft-light; opacity: .3;
+}
+.portrait + .portrait { transform: scaleX(-1); }
+.portrait:only-child { max-height: 20rem; }
+.portrait:only-child img { height: 100%; object-fit: cover; object-position: center 43%; }
+.showdown figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s1) var(--s3); padding: var(--s3) var(--s4); }
+.showdown span { font-size: var(--text-sm); color: var(--ink-2); }
+.showdown .yours { flex-basis: 100%; font-weight: 600; }
+.fallback { width: 100%; border-radius: var(--radius); }
+.next header { display: grid; align-items: center; gap: var(--s4); }
+@media (min-width: 760px) {
+  .next header { grid-template-columns: 1fr minmax(320px, 42%); }
+}
+@media (max-width: 375px) {
+  .teams { grid-template-columns: repeat(6, 1fr); }
+}

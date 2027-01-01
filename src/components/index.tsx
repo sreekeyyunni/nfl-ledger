@@ -1,13 +1,18 @@
+import css from './Cover.module.css'
 import type { CSSProperties, ReactNode } from 'react'
 import { getTeam, textOn } from '@/lib/teams'
 
-export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
+export function Page({ title, intro, cover, children }: { cover?: 'road' | 'frozen'; title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <div className="page">
       <title>{`${title} | Cover Zero`}</title>
-      <header className="page-header">
-        <h1>{title}</h1>
-        {intro && <p>{intro}</p>}
+      <header className={cover ? css.cover : 'page-header'}>
+        <div className={cover ? css.copy : css.plain}>
+          {cover && <span>{cover === 'road' ? 'Road to the Super Bowl' : 'The frozen field'}</span>}
+          <h1>{title}</h1>
+          {intro && <p>{intro}</p>}
+        </div>
+        {cover && <img src={`${import.meta.env.BASE_URL}covers/${cover}.webp`} alt="" />}
       </header>
       {children}
     </div>

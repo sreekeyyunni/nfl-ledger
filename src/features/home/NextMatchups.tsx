@@ -1,3 +1,4 @@
+import { Showdown } from './Showdown'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { DataNotice, TeamBadge } from '@/components'
@@ -58,8 +59,11 @@ export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
   return (
     <section className={css.next}>
       <header>
-        <h1>{day.when ?? round} {day.featured.length + day.rest.length === 1 ? 'matchup' : 'matchups'}</h1>
-        <p>{day.date ? `${day.date} · ${round}` : 'The league hasn’t set the days and times yet.'}</p>
+        <div>
+          <h1>{day.when ?? round} {day.featured.length + day.rest.length === 1 ? 'matchup' : 'matchups'}</h1>
+          <p>{day.date ? `${day.date} · ${round}` : 'The league hasn’t set the days and times yet.'}</p>
+        </div>
+        <Showdown games={season.data.games} featured={day.featured[0]} />
       </header>
       {ranked && <h2>Highest stakes</h2>}
       <ul className={css.big}>

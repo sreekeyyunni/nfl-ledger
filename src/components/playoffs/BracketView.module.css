@@ -45,3 +45,9 @@ button.team:focus-visible { outline-offset: -3px; box-shadow: none; outline-colo
   .odds { margin: 0; line-height: 1.1; }
   .team:has(.odds) .name { line-height: 1.2; }
 }
+.bye[data-favorite='true'], .team.favorite:not(.won) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  box-shadow: inset 3px 0 var(--accent);
+}
+.star { display: block; color: var(--accent); line-height: 1; }
+.won .star { color: inherit; }
