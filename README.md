@@ -18,7 +18,8 @@ Read [AGENTS.md](AGENTS.md) before changing anything.
 `public/data/season.json` and `public/data/outlook.json` (odds and clinching scenarios). The
 `npm run data:stakes` then rebuilds `final-stakes.json` from that schedule. The
 "Refresh season data" workflow runs both on game days and commits any change to `main`. You can
-also start it by hand from the repository's Actions tab.
+also start it by hand from the repository's Actions tab. Its morning and manual runs also rebuild
+`style-lab.json` with `scripts/style-lab/build.py`.
 
 ## Hosting
 
