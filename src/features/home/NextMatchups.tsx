@@ -19,7 +19,7 @@ interface Preview {
 }
 
 /** The time, kept current so an open tab moves on to the next day by itself. */
-function useNow(): Date {
+export function useNow(): Date {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 60_000)

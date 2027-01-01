@@ -27,6 +27,7 @@
 .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); font-weight: 700; }
 .foot { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
 .foot a, .links a { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
 .foot span { color: var(--on-band-2); }
 
 /* The pictures for a game */
@@ -89,3 +90,20 @@
 .numbers dd { margin: 0; font: 800 var(--text-xl)/32px var(--font); font-stretch: 112%; font-variant-numeric: tabular-nums; }
 .week { flex: 1 1 14rem; }
 .change { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+/* Last night: each game's score, then what happened */
+.night > li { display: grid; gap: var(--s4) var(--s6); padding: var(--s3) 0 var(--s5); border-top: 1px solid var(--ink); }
+.score .when, .quiet, .nights p { color: var(--ink-2); }
+.score .team b { margin-left: auto; font-weight: 800; font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.score [data-lost='true'] { color: var(--ink-2); }
+.score .team + .team { margin-top: var(--s1); }
+.score .team + .quiet { margin-top: var(--s3); }
+.story { display: grid; gap: var(--s3); align-content: start; }
+.story > p { max-width: 68ch; }
+.story dl { display: grid; gap: var(--s3) var(--s6); margin: 0; }
+.story dt { font-weight: 700; }
+.story dd { margin: 0; color: var(--ink-2); }
+.story dd b { color: var(--ink); }
+.nights { display: grid; gap: var(--s4) var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 352px), 1fr)); }
+.nights > li { display: grid; gap: var(--s1); align-content: start; padding-top: var(--s3); border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .night > li { grid-template-columns: 2fr 3fr; } }
