@@ -20,7 +20,7 @@ export function DriveChart({ rows, label }: { rows: { team: string; value: numbe
             <span className={css.name}>{getTeam(team).name}</span>
             <span className={css.track} style={{ '--x': `${Math.min(1, value / max) * 100}%` } as CSSProperties}>
               <span className={css.bar} />
-              <span className={css.tip}><TeamBadge team={team} /></span>
+              <span className={css.tip}><TeamBadge team={team} abbr /></span>
             </span>
             <span className={css.value}>{percent(value)}</span>
           </li>

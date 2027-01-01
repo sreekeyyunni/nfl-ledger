@@ -118,7 +118,7 @@ function RootFor({ s }: { s: Stakes }) {
       <Card className={css.root}>
         {plan ? (
           <>
-            <p><TeamBadge team={team} /> {goalText(plan.goal, team)}: <b>{pct(plan.chance)}</b> chance today. These Week {s.week} results help most.</p>
+            <p><TeamBadge team={team} named /> {goalText(plan.goal, team)}: <b>{pct(plan.chance)}</b> chance today. These Week {s.week} results help most.</p>
             <ul className={css.picks}>
               {plan.games.map((r) => (
                 <li key={r.game.id}>
