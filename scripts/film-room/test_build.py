@@ -51,6 +51,14 @@ class FilmTest(unittest.TestCase):
             build.main()
             send.assert_called_once()
 
+    def test_pacing_waits_for_oldest_response_to_expire(self):
+        with patch.object(build, 'recent', build.deque([(1, 150000), (9, 30000)])), \
+             patch.object(build.time, 'monotonic', side_effect=[11, 66, 66]), \
+             patch.object(build.time, 'sleep') as sleep:
+            build.pace(30000)
+            sleep.assert_called_once_with(55)
+            self.assertEqual(list(build.recent), [(9, 30000)])
+
     def test_budget_preflight(self):
         with patch.object(build, 'spent', 2_449_999), patch('urllib.request.urlopen') as send:
             with self.assertRaises(SystemExit):
