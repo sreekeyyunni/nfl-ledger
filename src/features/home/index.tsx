@@ -6,22 +6,26 @@ import type { OutlookData } from '@/lib/nfl/outlook'
 import type { Game, SeasonData } from '@/lib/nfl/types'
 import { getTeam } from '@/lib/teams'
 import { useData } from '@/lib/useData'
+import { Showdown } from './Showdown'
 import { FavoriteTeam } from './FavoriteTeam'
 import { stake } from './stake'
 import css from './home.module.css'
 
-function Stakes({ season, outlook }: { season: SeasonData; outlook: OutlookData }) {
-  const games = season.games
+function rankedGames(season: SeasonData, outlook: OutlookData) {
+  return season.games
     .filter((g) => g.week === outlook.week && g.homeScore === null)
     .map((g) => ({ g, stakes: [g.away, g.home].flatMap((t) => stake(t, outlook.teams[t]) ?? []) }))
     .filter((x) => x.stakes.length)
     .map((x) => ({ ...x, weight: x.stakes.reduce((a, s) => a + s.weight, 0) }))
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 6)
+}
+
+function Stakes({ games, week }: { games: ReturnType<typeof rankedGames>; week: OutlookData['week'] }) {
   if (!games.length) return null
   return (
     <section className={css.section}>
-      <h2>Week {outlook.week}: the games that decide it</h2>
+      <h2>Week {week}: the games that decide it</h2>
       <ul className={css.games}>
         {games.map(({ g, stakes }) => <StakeCard key={g.id} g={g} lines={stakes.map((s) => s.text)} />)}
       </ul>
@@ -53,6 +57,7 @@ export function HomePage() {
   const season = useData<SeasonData>('season')
   const outlook = useData<OutlookData>('outlook')
   const ready = season.status === 'ready' && outlook.status === 'ready'
+  const games = ready ? rankedGames(season.data, outlook.data) : []
   const leaders = outlook.status === 'ready'
     ? Object.entries(outlook.data.teams)
       .map(([team, o]) => ({ team, value: o.odds.superBowl }))
@@ -71,6 +76,16 @@ export function HomePage() {
             <Link className={`button ${css.ghost}`} to="/picture">See the playoff picture</Link>
           </div>
         </div>
+        {season.status === 'ready' && <Showdown games={season.data.games} featured={games[0]?.g} />}
+      </div>
+      <div className={css.dashboard}>
+        <div>
+          <FavoriteTeam outlook={outlook.status === 'ready' ? outlook.data : null} />
+          <Link className={css.feature} to="/final-stakes">
+            <strong>The Final Stakes</strong>
+            <span>Week 18, game by game: who's playing for a spot, a seed or nothing at all.</span>
+          </Link>
+        </div>
         {outlook.status === 'ready'
           ? <div className={`card ${css.chart}`}>
               <DriveChart rows={leaders} label="Chance to reach the Super Bowl" />
@@ -80,12 +95,7 @@ export function HomePage() {
             </div>
           : <div className={css.chart}><DataNotice status={outlook.status} what="the projections" /></div>}
       </div>
-      <FavoriteTeam outlook={outlook.status === 'ready' ? outlook.data : null} />
-      <Link className={css.feature} to="/final-stakes">
-        <strong>The Final Stakes</strong>
-        <span>Week 18, game by game: who's playing for a spot, a seed or nothing at all.</span>
-      </Link>
-      {ready && <Stakes season={season.data} outlook={outlook.data} />}
+      {ready && <Stakes games={games} week={outlook.data.week} />}
       <section className={css.section}>
         <h2>Go deeper</h2>
         <ul className={css.more}>

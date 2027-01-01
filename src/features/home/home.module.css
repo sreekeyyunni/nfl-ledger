@@ -10,7 +10,7 @@
 .ghost { background: none; border-color: var(--on-band-2); color: var(--on-band); }
 .go:hover, .ghost:hover { border-color: var(--on-band); }
 .chart { color: var(--ink); }
-.hero .chart :global(.notice) { background: var(--surface); }
+
 .source { margin-top: var(--s3); }
 .section { margin: var(--s7) 0 var(--s5); display: grid; gap: var(--s4); }
 .games { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
@@ -28,7 +28,7 @@
 .feature:hover strong { text-decoration: underline; }
 
 /* Favorite team */
-.favorite { margin-top: var(--s6); display: grid; gap: var(--s4); }
+.favorite { min-width: 0; display: grid; gap: var(--s4); }
 .favorite:focus { outline: none; box-shadow: none; }
 .favorite > p { color: var(--ink-2); }
 .teams { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin: 0 calc(var(--s2) * -1); }
@@ -44,4 +44,33 @@
 .odds dd { margin: 0; font: 800 var(--text-lg)/1.2 var(--font); font-variant-numeric: tabular-nums; }
 .week { flex: 1 1 14rem; font-size: var(--text-sm); }
 .change { display: flex; flex-wrap: wrap; gap: var(--s2); }
-@media (min-width: 700px) { .teams { grid-template-columns: repeat(16, 1fr); } }
+
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s6); margin-top: var(--s6); }
+.showdown { margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.print { display: flex; background: var(--surface); gap: 2px; overflow: hidden; }
+.portrait {
+  flex: 1; min-width: 0; isolation: isolate; position: relative;
+  background: linear-gradient(145deg, var(--primary) 45%, var(--secondary) 92%);
+}
+.portrait img { filter: contrast(.92); display: block; width: 100%; height: auto; mix-blend-mode: luminosity; }
+.portrait::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(155deg, var(--primary), var(--secondary));
+  mix-blend-mode: soft-light; opacity: .3;
+}
+.portrait + .portrait { transform: scaleX(-1); }
+.portrait:only-child { max-height: 20rem; }
+.portrait:only-child img { height: 100%; object-fit: cover; object-position: center 43%; }
+.showdown figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s1) var(--s3); padding: var(--s3) var(--s4); }
+.showdown span { font-size: var(--text-sm); color: var(--ink-2); }
+.fallback { width: 100%; border-radius: var(--radius); }
+@media (min-width: 900px) {
+  .dashboard { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7); }
+}
+@media (max-width: 899px) {
+  .showdown { order: -1; }
+  .hero { padding-top: var(--s4); }
+}
+@media (max-width: 375px) {
+  .teams { grid-template-columns: repeat(6, 1fr); }
+}

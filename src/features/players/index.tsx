@@ -1,3 +1,4 @@
+import { useFavoriteTeam } from '@/lib/theme'
 import { useState } from 'react'
 import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { formatRecord, ordinal, type Record3 } from '@/features/previews/format'
@@ -13,20 +14,23 @@ interface PlayerData { updatedAt: string; week: number; teams: { team: string; r
 const FILTERS: ('All' | Conference)[] = ['All', 'AFC', 'NFC']
 
 export function PlayersPage() {
+  const favorite = useFavoriteTeam()
   const state = useData<PlayerData>('players')
   const [conf, setConf] = useState<'All' | Conference>('All')
   const intro = 'Three names to know on every team still in the race, and why they matter.'
-  if (state.status !== 'ready') return <Page title="Players to watch" intro={intro}><DataNotice status={state.status} what="players" /></Page>
+  if (state.status !== 'ready') return <Page cover="frozen" title="Players to watch" intro={intro}><DataNotice status={state.status} what="players" /></Page>
   const { data } = state
+  const visible = data.teams.filter(t => conf === 'All' || getTeam(t.team).conf === conf)
+  visible.sort((a, b) => Number(b.team === favorite) - Number(a.team === favorite))
   return (
-    <Page title="Players to watch" intro={intro}>
+    <Page cover="frozen" title="Players to watch" intro={intro}>
       <div className={styles.bar}>
         <div className={styles.filters} role="group" aria-label="Conference">
           {FILTERS.map((f) => <button key={f} className="button" aria-pressed={conf === f} onClick={() => setConf(f)}>{f}</button>)}
         </div>
         <UpdatedThrough at={data.updatedAt} source="nflverse" />
       </div>
-      {data.teams.filter((t) => conf === 'All' || getTeam(t.team).conf === conf).map((t) => (
+      {visible.map((t) => (
         <section key={t.team} className={styles.team}>
           <h2><TeamBadge team={t.team} size="lg" /> {getTeam(t.team).name} <span className={styles.record}>{formatRecord(t.record)}</span></h2>
           <div className={styles.grid}>{t.players.map((p) => <PlayerCard key={p.id} player={p} />)}</div>
