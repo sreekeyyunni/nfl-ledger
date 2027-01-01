@@ -2,30 +2,22 @@ import unittest
 
 import pandas as pd
 
-from build import match_pay, on_rookie_deal
+from build import load_results, young_share
 
 
-def signed(kind, year):
-    return {'contract_type': kind, 'year_signed': year}
+class Blueprint(unittest.TestCase):
+    def test_first_four_seasons_count_as_young(self):
+        w = pd.DataFrame({'season': 2026, 'team': 'KC', 'rookie_year': [2026, 2023, 2022, 2017]})
+        self.assertEqual(young_share(w)['KC'], 50)
 
-
-class RookieDeals(unittest.TestCase):
-    def test_first_deal_lasts_until_the_next_one(self):
-        history = [signed('Drafted', 2017), signed('Extension', 2020)]
-        self.assertTrue(on_rookie_deal(history, 2019))
-        self.assertFalse(on_rookie_deal(history, 2020))
-        self.assertFalse(on_rookie_deal(history, 2016))
-
-    def test_practice_squad_deals_are_ignored(self):
-        self.assertTrue(on_rookie_deal([signed('UDFA', 2020), signed('Practice', 2021)], 2021))
-        self.assertFalse(on_rookie_deal([signed('Practice', 2021)], 2021))
-
-
-class MatchPay(unittest.TestCase):
-    def test_production_rank_is_set_against_the_same_pay_rank(self):
-        t = match_pay(pd.DataFrame({'apy': [30.0, 10.0, 1.0], 'prod': [5, 90, 100]}))
-        self.assertEqual(t.worth.tolist(), [1.0, 10.0, 30.0])
-        self.assertEqual(t.gap.tolist(), [-29.0, 0.0, 29.0])
+    def test_results_and_points_against_average(self):
+        g = pd.DataFrame([(2025, 'REG', 'KC', 'OAK', 30, 10), (2025, 'SB', 'KC', 'SF', 20, 17), (2025, 'REG', 'SF', 'NYJ', 20, 20)],
+                         columns=['season', 'game_type', 'home_team', 'away_team', 'home_score', 'away_score'])
+        t = load_results(g).loc[2025]
+        self.assertEqual(t.result.dropna().to_dict(), {'KC': 'champion', 'SF': 'finalist'})
+        self.assertEqual(sorted(t.index), ['KC', 'LV', 'NYJ', 'SF'])
+        self.assertEqual((t.scoring['KC'], t.defense['KC'], t.margin['KC']), (10, 10, 20))
+        self.assertEqual(t.marginRank['KC'], 1)
 
 
 if __name__ == '__main__':

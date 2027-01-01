@@ -5,13 +5,14 @@ import { getTeam } from '@/lib/teams'
 import { useFavoriteTeam } from '@/lib/theme'
 import { useData } from '@/lib/useData'
 import {
-  against, GROUP_NAME, GROUPS, money, ordinal, QB_STEP, qbColumns, RESULT, SIGN_NAME, SIGNS, standsOut,
-  type BlueprintData, type Deal, type TeamBuild,
+  ordinal, qbColumns, RESULT, SIGN_NAME, signed, SIGNS,
+  type BlueprintData, type Sign, type TeamBuild,
 } from './blueprint'
 import css from './blueprint.module.css'
 
-/** Position along a cap-share scale that ends at `max` percent of the cap */
-const along = (max: number) => (v: number) => `${Math.min(100, (v / max) * 100)}%`
+/** The points-a-game scale runs from -12 to +16 */
+const [LOW, HIGH] = [-12, 16]
+const at = (v: number) => Math.max(0, Math.min(100, ((v - LOW) / (HIGH - LOW)) * 100))
 
 export function BlueprintPage() {
   const blueprint = useData<BlueprintData>('blueprint')
@@ -19,8 +20,8 @@ export function BlueprintPage() {
   return (
     <Page title="The blueprint" intro={blueprint.status === 'ready' && (
       <>What do teams that go deep in the playoffs have in common? We checked every conference finalist
-        from {blueprint.data.first} to {blueprint.data.last}. They score a lot of points. How they spend
-        their money barely sets them apart.</>
+        from {blueprint.data.first} to {blueprint.data.last}. They score a lot of points and win by a lot.
+        They don't need a young roster, or a certain kind of quarterback.</>
     )}>
       {blueprint.status !== 'ready'
         ? <DataNotice status={blueprint.status} what="the blueprint" />
@@ -34,9 +35,8 @@ function Blueprint({ data, outlook }: { data: BlueprintData; outlook: OutlookDat
     <>
       <p className={css.jump}><a className="button button--primary" href="#teams">See this year's teams</a></p>
       <Common data={data} />
-      <Money data={data} />
       <Quarterbacks data={data} />
-      <RookieDeals data={data} />
+      <YoungPlayers data={data} />
       <ThisYear data={data} outlook={outlook} />
       <Method data={data} />
     </>
@@ -84,102 +84,61 @@ function Common({ data }: { data: BlueprintData }) {
   )
 }
 
-function Money({ data }: { data: BlueprintData }) {
-  const at = along(18)
-  const clear = GROUPS.filter((g) => standsOut(data.traits[g]))
-  return (
-    <section className={css.section} aria-labelledby="money">
-      <div className={css.head}>
-        <h2 id="money">Where the money goes</h2>
-        <p>Average share of the salary cap spent on each position. Deep teams look like everyone else almost
-          everywhere{clear.length === 1 && <>, and {GROUP_NAME[clear[0]].toLowerCase()} is the only clear gap</>}.</p>
-      </div>
-      <Card>
-        <p className={css.legend} aria-hidden="true"><span data-dot="deep">Deep teams</span><span data-dot="rest">Everyone else</span></p>
-        <table className={css.spend}>
-          <thead><tr><th scope="col">Position</th><td className={css.plot} /><th scope="col">Deep</th><th scope="col">Others</th></tr></thead>
-          <tbody>
-            {GROUPS.map((g) => {
-              const t = data.traits[g]
-              return (
-                <tr key={g}>
-                  <th scope="row">{GROUP_NAME[g]}{standsOut(t) && <em>Stands out</em>}</th>
-                  <td className={css.plot} aria-hidden="true">
-                    <span className={css.line}>
-                      <i style={{ left: at(Math.min(t.deep, t.rest)), width: at(Math.abs(t.deep - t.rest)) }} />
-                      <i data-dot="rest" style={{ left: at(t.rest) }} /><i data-dot="deep" style={{ left: at(t.deep) }} />
-                    </span>
-                  </td>
-                  <td className="num">{t.deep.toFixed(1)}%</td><td className="num">{t.rest.toFixed(1)}%</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </Card>
-      <p className={css.note}>
-        Don't read too much into tight ends. New England and Kansas City, with Rob Gronkowski and Travis Kelce, make
-        up {data.deep.filter((t) => t.team === 'NE' || t.team === 'KC').length} of the {data.counts.deep} deep teams.
-        Without those two franchises the gap is about half as big. Deep teams also had a little more of
-        the cap in players who were on the team, {data.traits.total.deep}% against {data.traits.total.rest}%.
-      </p>
-    </section>
-  )
-}
-
 function Quarterbacks({ data }: { data: BlueprintData }) {
   const columns = qbColumns(data.deep)
-  const cheap = data.deep.filter((t) => t.qb < 6)
-  const paid = data.deep.filter((t) => t.qb >= 12)
-  const titles = (list: typeof cheap) => list.filter((t) => t.result === 'champion').length
+  const early = data.deep.filter((t) => t.qbSeason <= 4)
+  const late = data.deep.filter((t) => t.qbSeason >= 10)
+  const titles = (list: typeof early) => list.filter((t) => t.result === 'champion').length
   return (
     <section className={css.section} aria-labelledby="qb">
       <div className={css.head}>
-        <h2 id="qb">Cheap quarterback or expensive one? Both work</h2>
-        <p>Every deep team, by how much of the cap its quarterbacks took up. {cheap.length} spent under 6%
-          and won {titles(cheap)} titles. {paid.length} spent 12% or more and won {titles(paid)}.</p>
+        <h2 id="qb">Young quarterback or old one? Both work</h2>
+        <p>Every deep team, by how long its regular-season starter had been in the league. {early.length} had one in his
+          first four seasons and won {titles(early)} titles. {late.length} had one in his tenth or later and won {titles(late)}.</p>
       </div>
       <Card>
         <p className={css.legend}><span data-champ="true">Super Bowl champion</span></p>
-        <div className={css.scroll} tabIndex={0} role="group" aria-label="Deep teams by quarterback spending">
+        <div className={css.scroll} tabIndex={0} role="group" aria-label="Deep teams by quarterback experience">
           <ol className={css.columns}>
             {columns.map((c) => (
-              <li key={c.from}>
+              <li key={c.label}>
                 <ul>
                   {c.teams.map((t) => (
                     <li key={`${t.season}${t.team}`} data-champ={t.result === 'champion'}
-                      title={`${t.season} ${getTeam(t.team).name}: ${t.qb}% on quarterbacks, ${RESULT[t.result]}`}>
+                      title={`${t.season} ${getTeam(t.team).name}: ${t.qb}, ${ordinal(t.qbSeason)} season, ${RESULT[t.result]}`}>
                       <TeamBadge team={t.team} named /><span className="num">{t.season}</span>
                       {t.result === 'champion' && <span className="visually-hidden">champion</span>}
                     </li>
                   ))}
                 </ul>
-                <b className="num">{c.from}–{c.from + QB_STEP}</b>
+                <b className="num">{c.label}</b>
               </li>
             ))}
           </ol>
         </div>
-        <p className={css.axis}>Percent of the cap spent on quarterbacks</p>
+        <p className={css.axis}>Quarterback's season in the league</p>
       </Card>
     </section>
   )
 }
 
-function RookieDeals({ data }: { data: BlueprintData }) {
-  const { rookieSnaps: snaps, rookieCap: cap } = data.traits
+function YoungPlayers({ data }: { data: BlueprintData }) {
+  const { young } = data
+  const same = young.range[0] <= 0 && young.range[1] >= 0
   return (
-    <section className={css.section} aria-labelledby="rookies">
+    <section className={css.section} aria-labelledby="young">
       <div className={css.head}>
-        <h2 id="rookies">Everyone leans on rookie deals</h2>
-        <p>Players on their first contract are a bargain. But bad teams have them too, so
-          having a lot of them doesn't mark a contender.</p>
+        <h2 id="young">{same ? 'Every roster is young' : 'Young players on the roster'}</h2>
+        <p>More than half the league is in its first four seasons, when players are usually cheapest.
+          {same && ' Good teams and bad teams have about the same share, so a young roster alone doesn\'t mark a contender.'}</p>
       </div>
       <Card>
         <table className={css.plain}>
-          <thead><tr><th scope="col">First contracts</th><th scope="col">Deep teams</th><th scope="col">Everyone else</th></tr></thead>
+          <thead><tr><th scope="col">Average by finish</th><th scope="col">Roster in first four seasons</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Share of snaps played</th><td>{Math.round(snaps.deep)}%</td><td>{Math.round(snaps.rest)}%</td></tr>
-            <tr><th scope="row">Share of the cap</th><td>{Math.round(cap.deep)}%</td><td>{Math.round(cap.rest)}%</td></tr>
+            <tr><th scope="row">Reached the conference title game</th><td>{Math.round(young.deep)}%</td></tr>
+            <tr><th scope="row">Lost earlier in the playoffs</th><td>{Math.round(young.early)}%</td></tr>
+            <tr><th scope="row">Missed the playoffs</th><td>{Math.round(young.missed)}%</td></tr>
           </tbody>
         </table>
       </Card>
@@ -204,7 +163,7 @@ function ThisYear({ data, outlook }: { data: BlueprintData; outlook: OutlookData
     <section className={css.section} id="teams" aria-labelledby="teams-title">
       <div className={css.head}>
         <h2 id="teams-title">This year's teams against the blueprint</h2>
-        <p>Everyone still in the race, by how many of the three signs they show so far. Pick a team to see how it's built.</p>
+        <p>Everyone still in the race, by how many of the three signs they show so far. Pick a team to see how it compares.</p>
       </div>
       <ul className={css.picker}>
         {[...teams].sort((a, b) => b.signs.length - a.signs.length).map((t) => {
@@ -225,81 +184,48 @@ function ThisYear({ data, outlook }: { data: BlueprintData; outlook: OutlookData
   )
 }
 
-const WORD = { less: 'Less than most', usual: 'Typical', more: 'More than most' }
+const BAND: Record<Sign, string> = {
+  margin: 'Average winning margin', scoring: 'Points scored, next to average', defense: 'Points kept off the board, next to average',
+}
 
 function Build({ build, data }: { build: TeamBuild; data: BlueprintData }) {
   const team = getTeam(build.team)
-  const at = along(24)
-  const like = getTeam(build.like.team)
   return (
     <Card className={css.build}>
       <div className={css.teamHead} aria-live="polite">
         <TeamBadge team={build.team} size="lg" /><h3>{team.city} {team.name}</h3>
       </div>
-      <dl className={css.ranks}>
-        {SIGNS.map((s) => (
-          <div key={s}>
-            <dt>{SIGN_NAME[s]}</dt>
-            <dd><b>{ordinal(build.ranks[s])}</b> <span data-yes={build.signs.includes(s)}>{build.signs.includes(s) ? '✓ Top' : '✗ Outside top'} {data.top}</span></dd>
-          </div>
-        ))}
-      </dl>
-      <p>Spends most like the <b>{build.like.season} {like.name}</b>, who {RESULT[build.like.result]}. Players on first
-        contracts have played <b>{Math.round(build.rookieSnaps)}%</b> of the snaps for <b>{Math.round(build.rookieCap)}%</b> of the cap.</p>
-      <div className={css.two}>
-        <div>
-          <h4>Where the money goes</h4>
-          <p className={css.legend} aria-hidden="true"><span data-dot="deep">{team.name}</span><span data-band="true">Middle half of deep teams</span></p>
-          <table className={css.spend}>
-            <thead className="visually-hidden"><tr><th scope="col">Position</th><td className={css.plot} /><th scope="col">Share of the cap</th><th scope="col">Against deep teams</th></tr></thead>
-            <tbody>
-              {GROUPS.map((g) => {
-                const t = data.traits[g], v = build.cap[g], word = against(v, t)
-                return (
-                  <tr key={g}>
-                    <th scope="row">{GROUP_NAME[g]}<small data-far={word !== 'usual'}>{WORD[word]}</small></th>
-                    <td className={css.plot} aria-hidden="true">
-                      <span className={css.line}>
-                        <i data-band="true" style={{ left: at(t.middle[0]), width: at(t.middle[1] - t.middle[0]) }} />
-                        <i data-dot="deep" style={{ left: at(v) }} />
-                      </span>
-                    </td>
-                    <td className="num">{v.toFixed(1)}%</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-        <div className={css.deals}>
-          <Deals title="Best contracts" deals={build.best} />
-          <Deals title="Worst contracts so far" deals={build.worst} />
-          <p className={css.note}>“Plays like” is our estimate. It counts this season only, so time missed to injury hurts.
-            Defensive tackles who mostly stop the run rate lower than they should. Offensive linemen, linebackers and
-            defensive backs are left out, because their stats don't show their value.</p>
-        </div>
+      <div>
+        <p className={css.legend} aria-hidden="true"><span data-dot="deep">{team.name}</span><span data-band="true">Middle half of deep teams</span></p>
+        <ul className={css.meters}>
+          {SIGNS.map((s) => {
+            const [lo, hi] = data.middle[s], v = build.points[s], yes = build.signs.includes(s)
+            return (
+              <li key={s}>
+                <div className={css.rank}>
+                  <h4>{SIGN_NAME[s]}</h4>
+                  <p><b>{ordinal(build.ranks[s])}</b> <span data-yes={yes}>{yes ? '✓ Top' : '✗ Outside top'} {data.top}</span></p>
+                </div>
+                <div>
+                  <p className={css.points}><span>{BAND[s]}</span><b className="num">{signed(v)} a game</b></p>
+                  <span className={css.line} aria-hidden="true">
+                    <i data-zero="true" style={{ left: `${at(0)}%` }} />
+                    <i data-band="true" style={{ left: `${at(lo)}%`, width: `${at(hi) - at(lo)}%` }} />
+                    <i data-dot="deep" style={{ left: `${at(v)}%` }} />
+                  </span>
+                  <p className={css.note}>Middle half of deep teams: {signed(lo)} to {signed(hi)}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-    </Card>
-  )
-}
-
-const DEAL_POS: Record<string, string> = { QB: 'quarterbacks', RB: 'backs', WR: 'receivers', TE: 'tight ends', ED: 'edge rushers', IDL: 'defensive tackles' }
-
-function Deals({ title, deals }: { title: string; deals: Deal[] }) {
-  return (
-    <div>
-      <h4>{title}</h4>
-      {deals.length === 0 && <p className={css.note}>None that we can measure.</p>}
-      <ul>
-        {deals.map((d) => (
-          <li key={d.name}>
-            <span><b>{d.name}</b><small>{ordinal(d.rank)} in production among {DEAL_POS[d.pos]}, {d.games} {d.games === 1 ? 'game' : 'games'}</small></span>
-            <span className={css.pay}><b className="num">{money(d.apy)}</b><small>a year</small></span>
-            <span className={css.pay}><b className="num">{money(d.worth)}</b><small>plays like</small></span>
-          </li>
-        ))}
+      <ul className={css.facts}>
+        <li>Has played most like the <b>{build.like.season} {getTeam(build.like.team).name}</b>, who {RESULT[build.like.result]}.</li>
+        <li><b>{build.qb}</b> has started the most games at quarterback. This is his {ordinal(build.qbSeason)} season.</li>
+        <li><b>{Math.round(build.young)}%</b> of the roster is in its first four seasons. Deep teams average {Math.round(data.young.deep)}%.</li>
       </ul>
-    </div>
+    </Card>
   )
 }
 
@@ -309,22 +235,17 @@ function Method({ data }: { data: BlueprintData }) {
       <h2 id="method">How we worked it out</h2>
       <ul>
         <li><b>Deep teams</b> are the four that reached the conference title games each season, {data.counts.deep} in all.
-          That's a small group, and a few franchises keep coming back. These are patterns, not proof that
-          spending a certain way wins games.</li>
-        <li><b>Cap shares</b> divide each player's cap charge by that season's league-wide cap. Charges left over from
-          players who were cut or traded aren't in the records, so teams don't add up to 100%. Kickers,
-          punters and long snappers are counted in the totals but not shown.</li>
-        <li><b>Stands out</b> means the gap stayed on one side of zero in 90% of resamples of the 32 franchises. With
-          ten positions tested, one could pass by luck.</li>
-        <li><b>First contracts</b> cover drafted and undrafted rookie deals, fifth-year options and the one-year deals for
-          players who can't yet negotiate elsewhere.</li>
-        <li><b>Plays like</b> ranks players by production at their position, then finds the salary with the same rank: the
-          5th most productive back is set against the 5th highest-paid one. Quarterbacks are ranked by expected points added;
-          backs, receivers and tight ends by yards plus 20 per touchdown; edge rushers and defensive tackles by
-          sacks, quarterback hits and tackles for loss. Pay is the contract's average per year. A best contract needs eight games played.</li>
+          That's a small group, and a few franchises keep coming back. These are patterns, not a formula.</li>
+        <li><b>The three signs</b> are top-{data.top} ranks in points scored, points allowed and point margin per game in the
+          regular season. This year's ranks will move until the season ends.</li>
+        <li><b>Quarterback</b> means whoever started the most regular-season games. He wasn't always the one who
+          finished the playoffs: Nick Foles won the title for the 2017 Eagles after Carson Wentz got hurt.</li>
+        <li><b>Young players</b> are in their first four seasons. We average each week's roster, without the practice squad or
+          injured reserve.</li>
+        <li><b>Has played most like</b> finds the past playoff team, from another franchise, that was closest in points scored
+          and allowed against that season's average.</li>
       </ul>
-      <p>Contract figures come from <a href="https://overthecap.com">Over The Cap</a>, by way of nflverse.</p>
-      <UpdatedThrough at={data.updatedAt} source="Over The Cap and nflverse" />
+      <UpdatedThrough at={data.updatedAt} source="nflverse" />
     </section>
   )
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { TEAMS } from '@/lib/teams'
-import { against, GROUPS, ordinal, qbColumns, standsOut, type BlueprintData } from './blueprint'
+import { ordinal, qbColumns, signed, SIGNS, type BlueprintData } from './blueprint'
 
 const data: BlueprintData = JSON.parse(readFileSync('public/data/blueprint.json', 'utf8'))
 
@@ -18,28 +18,23 @@ describe('blueprint data', () => {
     expect(data.record.reduce((n, r) => n + r.teams, 0)).toBe(data.counts.deep + data.counts.early)
     expect(data.record.reduce((n, r) => n + r.deep, 0)).toBe(data.counts.deep)
   })
-  it('only calls a deal good or bad when the numbers say so', () => {
+  it('gives a team a sign only for a top-ten rank', () => {
     for (const t of data.teams) {
       expect(TEAMS[t.team]).toBeDefined()
-      for (const g of GROUPS) expect(t.cap[g]).toBeGreaterThanOrEqual(0)
-      for (const d of t.best) expect(d.worth).toBeGreaterThan(d.apy)
-      for (const d of t.worst) expect(d.worth).toBeLessThan(d.apy)
+      expect(t.signs).toEqual(SIGNS.filter((s) => t.ranks[s] <= data.top))
     }
+  })
+  it('carries no contract figures', () => {
+    expect(JSON.stringify(data)).not.toMatch(/"(cap|apy|worth|rookieCap|best|worst)"/)
   })
 })
 
 describe('reading the numbers', () => {
-  const trait = (range: [number, number]) => ({ deep: 5, rest: 4, range, middle: [3, 7] as [number, number] })
-  it('needs the whole range on one side of zero to stand out', () => {
-    expect(standsOut(trait([0.4, 1.7]))).toBe(true)
-    expect(standsOut(trait([-2, -0.1]))).toBe(true)
-    expect(standsOut(trait([-0.5, 1.9]))).toBe(false)
-  })
-  it('compares a team with the middle half', () => {
-    expect([2, 3, 7, 8].map((v) => against(v, trait([0, 1])))).toEqual(['less', 'usual', 'usual', 'more'])
-  })
   it('puts every deep team in one quarterback column', () => {
     expect(qbColumns(data.deep).flatMap((c) => c.teams)).toHaveLength(data.deep.length)
+  })
+  it('signs numbers', () => {
+    expect([4.2, -1.25, 0].map(signed)).toEqual(['+4.2', '−1.3', '0.0'])
   })
   it('writes ordinals', () => {
     expect([1, 2, 3, 4, 11, 12, 21, 32].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '21st', '32nd'])

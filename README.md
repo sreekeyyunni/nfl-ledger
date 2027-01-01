@@ -21,9 +21,10 @@ Read [AGENTS.md](AGENTS.md) before changing anything.
 also start it by hand from the repository's Actions tab. Its morning and manual runs also rebuild
 `style-lab.json` with `scripts/style-lab/build.py`.
 
-The same runs rebuild `blueprint.json` with `scripts/blueprint/build.py`, which needs `pandas` and
-`pyarrow`. It compares this season's teams with every conference finalist since 2013. Only team
-totals and a few deals per team are saved, because the contract table belongs to Over The Cap.
+The same runs rebuild `blueprint.json` with `scripts/blueprint/build.py`, which compares this season's
+teams with every conference finalist since 2013. After each season, run it once with `--history` to
+add the finished season's rosters. It uses no contract or snap-count data, because the sites those
+come from don't allow it to be republished.
 
 ## Hosting
 
