@@ -1,0 +1,727 @@
+{
+ "updatedAt": "2027-01-01T20:22:06Z",
+ "week": 17,
+ "games": {
+  "2026_17_WAS_JAX": {
+   "WAS": [
+    {
+     "id": "00-0039910",
+     "name": "Jayden Daniels",
+     "pos": "QB"
+    }
+   ],
+   "JAX": [
+    {
+     "id": "00-0036971",
+     "name": "Trevor Lawrence",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_KC_LAC": {
+   "KC": [
+    {
+     "id": "00-0033873",
+     "name": "Patrick Mahomes",
+     "pos": "QB"
+    }
+   ],
+   "LAC": [
+    {
+     "id": "00-0036355",
+     "name": "Justin Herbert",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_NO_ATL": {
+   "NO": [
+    {
+     "id": "00-0037239",
+     "name": "Chris Olave",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0039376",
+     "name": "Spencer Rattler",
+     "pos": "QB"
+    }
+   ],
+   "ATL": [
+    {
+     "id": "00-0038542",
+     "name": "Bijan Robinson",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0035710",
+     "name": "Daniel Jones",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_SEA_CAR": {
+   "SEA": [
+    {
+     "id": "00-0038543",
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0034869",
+     "name": "Sam Darnold",
+     "pos": "QB"
+    }
+   ],
+   "CAR": [
+    {
+     "id": "00-0037244",
+     "name": "Devin Lloyd",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0039150",
+     "name": "Bryce Young",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_IND_CLE": {
+   "IND": [
+    {
+     "id": "00-0036223",
+     "name": "Jonathan Taylor",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0039164",
+     "name": "Anthony Richardson",
+     "pos": "QB"
+    }
+   ],
+   "CLE": [
+    {
+     "id": "00-0039852",
+     "name": "Jared Verse",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0040668",
+     "name": "Shedeur Sanders",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_NYG_DAL": {
+   "NYG": [
+    {
+     "id": "00-0031503",
+     "name": "Jameis Winston",
+     "pos": "QB"
+    }
+   ],
+   "DAL": [
+    {
+     "id": "00-0033077",
+     "name": "Dak Prescott",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_BUF_MIA": {
+   "BUF": [
+    {
+     "id": "00-0034857",
+     "name": "Josh Allen",
+     "pos": "QB"
+    }
+   ],
+   "MIA": [
+    {
+     "id": "00-0036409",
+     "name": "Jordyn Brooks",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0040014",
+     "name": "Kyle McCord",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_MIN_NYJ": {
+   "MIN": [
+    {
+     "id": "00-0036322",
+     "name": "Justin Jefferson",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0029604",
+     "name": "Kirk Cousins",
+     "pos": "QB"
+    }
+   ],
+   "NYJ": [
+    {
+     "id": "00-0029607",
+     "name": "Demario Davis",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0030565",
+     "name": "Geno Smith",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_LA_TB": {
+   "LA": [
+    {
+     "id": "00-0033868",
+     "name": "Myles Garrett",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0026498",
+     "name": "Matthew Stafford",
+     "pos": "QB"
+    }
+   ],
+   "TB": [
+    {
+     "id": "00-0034855",
+     "name": "Baker Mayfield",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_PIT_TEN": {
+   "PIT": [
+    {
+     "id": "00-0033886",
+     "name": "T.J. Watt",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0041565",
+     "name": "Drew Allar",
+     "pos": "QB"
+    }
+   ],
+   "TEN": [
+    {
+     "id": "00-0040676",
+     "name": "Cam Ward",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_LV_ARI": {
+   "LV": [
+    {
+     "id": "00-0034973",
+     "name": "Maxx Crosby",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0041562",
+     "name": "Fernando Mendoza",
+     "pos": "QB"
+    }
+   ],
+   "ARI": [
+    {
+     "id": "00-0037744",
+     "name": "Trey McBride",
+     "pos": "TE"
+    },
+    {
+     "id": "00-0039577",
+     "name": "Kedon Slovis",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_DET_CHI": {
+   "DET": [
+    {
+     "id": "00-0039139",
+     "name": "Jahmyr Gibbs",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0033106",
+     "name": "Jared Goff",
+     "pos": "QB"
+    }
+   ],
+   "CHI": [
+    {
+     "id": "00-0032391",
+     "name": "Joe Thuney",
+     "pos": "OL"
+    },
+    {
+     "id": "00-0039918",
+     "name": "Caleb Williams",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_PHI_SF": {
+   "PHI": [
+    {
+     "id": "00-0038386",
+     "name": "Jalen Carter",
+     "pos": "DL"
+    },
+    {
+     "id": null,
+     "name": "Chief Borders",
+     "pos": "LB"
+    }
+   ],
+   "SF": [
+    {
+     "id": "00-0027857",
+     "name": "Trent Williams",
+     "pos": "OL"
+    },
+    {
+     "id": "00-0037834",
+     "name": "Brock Purdy",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_DEN_NE": {
+   "DEN": [
+    {
+     "id": "00-0036874",
+     "name": "Pat Surtain II",
+     "pos": "DB"
+    },
+    {
+     "id": "00-0039732",
+     "name": "Bo Nix",
+     "pos": "QB"
+    }
+   ],
+   "NE": [
+    {
+     "id": "00-0039147",
+     "name": "Christian Gonzalez",
+     "pos": "DB"
+    },
+    {
+     "id": "00-0038476",
+     "name": "Tommy DeVito",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_17_HOU_GB": {
+   "HOU": [
+    {
+     "id": "00-0039108",
+     "name": "Will Anderson Jr.",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0039163",
+     "name": "C.J. Stroud",
+     "pos": "QB"
+    }
+   ],
+   "GB": [
+    {
+     "id": "00-0036932",
+     "name": "Micah Parsons",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0036264",
+     "name": "Jordan Love",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_SF_ARI": {
+   "SF": [
+    {
+     "id": "00-0033280",
+     "name": "Christian McCaffrey",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0037834",
+     "name": "Brock Purdy",
+     "pos": "QB"
+    }
+   ],
+   "ARI": [
+    {
+     "id": "00-0037744",
+     "name": "Trey McBride",
+     "pos": "TE"
+    },
+    {
+     "id": "00-0039577",
+     "name": "Kedon Slovis",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_PIT_BAL": {
+   "PIT": [
+    {
+     "id": "00-0033886",
+     "name": "T.J. Watt",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0040203",
+     "name": "Will Howard",
+     "pos": "QB"
+    }
+   ],
+   "BAL": [
+    {
+     "id": "00-0032764",
+     "name": "Derrick Henry",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0033119",
+     "name": "Jacoby Brissett",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_NYJ_BUF": {
+   "NYJ": [
+    {
+     "id": "00-0029607",
+     "name": "Demario Davis",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0030565",
+     "name": "Geno Smith",
+     "pos": "QB"
+    }
+   ],
+   "BUF": [
+    {
+     "id": "00-0034857",
+     "name": "Josh Allen",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_ATL_CAR": {
+   "ATL": [
+    {
+     "id": "00-0038542",
+     "name": "Bijan Robinson",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0035710",
+     "name": "Daniel Jones",
+     "pos": "QB"
+    }
+   ],
+   "CAR": [
+    {
+     "id": "00-0037244",
+     "name": "Devin Lloyd",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0039150",
+     "name": "Bryce Young",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_CLE_CIN": {
+   "CLE": [
+    {
+     "id": "00-0039852",
+     "name": "Jared Verse",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0040668",
+     "name": "Shedeur Sanders",
+     "pos": "QB"
+    }
+   ],
+   "CIN": [
+    {
+     "id": "00-0036900",
+     "name": "Ja'Marr Chase",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0036442",
+     "name": "Joe Burrow",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_LAC_DEN": {
+   "LAC": [
+    {
+     "id": "00-0036355",
+     "name": "Justin Herbert",
+     "pos": "QB"
+    }
+   ],
+   "DEN": [
+    {
+     "id": "00-0036874",
+     "name": "Pat Surtain II",
+     "pos": "DB"
+    },
+    {
+     "id": "00-0039732",
+     "name": "Bo Nix",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_DET_GB": {
+   "DET": [
+    {
+     "id": "00-0039139",
+     "name": "Jahmyr Gibbs",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0033106",
+     "name": "Jared Goff",
+     "pos": "QB"
+    }
+   ],
+   "GB": [
+    {
+     "id": "00-0036932",
+     "name": "Micah Parsons",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0036264",
+     "name": "Jordan Love",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_TEN_HOU": {
+   "TEN": [
+    {
+     "id": "00-0040676",
+     "name": "Cam Ward",
+     "pos": "QB"
+    }
+   ],
+   "HOU": [
+    {
+     "id": "00-0039108",
+     "name": "Will Anderson Jr.",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0039163",
+     "name": "C.J. Stroud",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_JAX_IND": {
+   "JAX": [
+    {
+     "id": "00-0035642",
+     "name": "Josh Hines-Allen",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0036971",
+     "name": "Trevor Lawrence",
+     "pos": "QB"
+    }
+   ],
+   "IND": [
+    {
+     "id": "00-0036223",
+     "name": "Jonathan Taylor",
+     "pos": "RB"
+    },
+    {
+     "id": "00-0039164",
+     "name": "Anthony Richardson",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_LV_KC": {
+   "LV": [
+    {
+     "id": "00-0034973",
+     "name": "Maxx Crosby",
+     "pos": "DL"
+    },
+    {
+     "id": "00-0041562",
+     "name": "Fernando Mendoza",
+     "pos": "QB"
+    }
+   ],
+   "KC": [
+    {
+     "id": "00-0033873",
+     "name": "Patrick Mahomes",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_SEA_LA": {
+   "SEA": [
+    {
+     "id": "00-0038543",
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0034869",
+     "name": "Sam Darnold",
+     "pos": "QB"
+    }
+   ],
+   "LA": [
+    {
+     "id": "00-0033868",
+     "name": "Myles Garrett",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0026498",
+     "name": "Matthew Stafford",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_CHI_MIN": {
+   "CHI": [
+    {
+     "id": "00-0032391",
+     "name": "Joe Thuney",
+     "pos": "OL"
+    },
+    {
+     "id": "00-0039918",
+     "name": "Caleb Williams",
+     "pos": "QB"
+    }
+   ],
+   "MIN": [
+    {
+     "id": "00-0036322",
+     "name": "Justin Jefferson",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0029604",
+     "name": "Kirk Cousins",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_MIA_NE": {
+   "MIA": [
+    {
+     "id": "00-0036409",
+     "name": "Jordyn Brooks",
+     "pos": "LB"
+    },
+    {
+     "id": "00-0040014",
+     "name": "Kyle McCord",
+     "pos": "QB"
+    }
+   ],
+   "NE": [
+    {
+     "id": "00-0039851",
+     "name": "Drake Maye",
+     "pos": "QB"
+    },
+    {
+     "id": "00-0038476",
+     "name": "Tommy DeVito",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_TB_NO": {
+   "TB": [
+    {
+     "id": "00-0034855",
+     "name": "Baker Mayfield",
+     "pos": "QB"
+    }
+   ],
+   "NO": [
+    {
+     "id": "00-0037239",
+     "name": "Chris Olave",
+     "pos": "WR"
+    },
+    {
+     "id": "00-0039376",
+     "name": "Spencer Rattler",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_PHI_NYG": {
+   "PHI": [
+    {
+     "id": "00-0038386",
+     "name": "Jalen Carter",
+     "pos": "DL"
+    },
+    {
+     "id": null,
+     "name": "Chief Borders",
+     "pos": "LB"
+    }
+   ],
+   "NYG": [
+    {
+     "id": "00-0039923",
+     "name": "J.J. McCarthy",
+     "pos": "QB"
+    }
+   ]
+  },
+  "2026_18_DAL_WAS": {
+   "DAL": [
+    {
+     "id": "00-0033077",
+     "name": "Dak Prescott",
+     "pos": "QB"
+    }
+   ],
+   "WAS": [
+    {
+     "id": "00-0039910",
+     "name": "Jayden Daniels",
+     "pos": "QB"
+    }
+   ]
+  }
+ }
+}
