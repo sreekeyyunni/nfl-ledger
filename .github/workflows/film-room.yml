@@ -1,0 +1,26 @@
+name: Film Room launch
+on:
+  push:
+    branches: [codex/film-room]
+    paths: [.github/workflows/film-room.yml]
+permissions:
+  contents: read
+concurrency: film-room-launch
+jobs:
+  analyze:
+    if: github.run_number == 1 && github.run_attempt == 1 && github.event.head_commit.message == 'Analyze the two launch films'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u scripts/film-room/build.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.NFL_GEMINI_API }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-notes
+          path: film-output/*.json
+          if-no-files-found: ignore
