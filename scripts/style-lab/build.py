@@ -30,6 +30,12 @@ def rank(samples, lower):
             for team, value in values.items()}
 
 
+def neutral_for_pace(play):
+    wp = play.get("wp")
+    return (wp not in (None, "", "NA") and 0.20 <= float(wp) <= 0.80
+            and float(play["half_seconds_remaining"]) > 120)
+
+
 def build(plays, charting, passing):
     charts = {(p["nflverse_game_id"], p["nflverse_play_id"]): p for p in charting}
     pressures = Counter()
@@ -52,11 +58,13 @@ def build(plays, charting, passing):
                 or p["qb_spike"] == "1" or p["two_point_attempt"] == "1"):
             continue
         dates[game] = date
-        series = (game, off, p["drive"], p["qtr"])
-        clock = int(p["quarter_seconds_remaining"])
-        if prior and prior[0] == series and prior[1] > clock:
-            metrics["pace"][off].append(prior[1] - clock)
-        previous = series, clock
+        # Both snaps must qualify. An excluded snap breaks the sequence.
+        if neutral_for_pace(p):
+            series = (game, off, p["drive"], p["qtr"])
+            clock = int(p["quarter_seconds_remaining"])
+            if prior and prior[0] == series and prior[1] > clock:
+                metrics["pace"][off].append(prior[1] - clock)
+            previous = series, clock
 
         drop = p["qb_dropback"] == "1" or p["play_type"] == "pass"
         metrics["passRate"][off].append(drop)

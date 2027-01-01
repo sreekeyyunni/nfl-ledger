@@ -1,13 +1,29 @@
 import json
 import unittest
 
-from build import OUTPUT, rank
+from build import OUTPUT, neutral_for_pace, rank
 
 
 class Profiles(unittest.TestCase):
     def test_ties(self):
         scores = rank({"A": [1, 3], "B": [2], "C": [3]}, lower=True)
         self.assertEqual([score["rank"] for score in scores.values()], [1, 1, 3])
+
+    def test_neutral_for_pace(self):
+        for wp, seconds, expected in (
+            ("0.20", "121", True),
+            ("0.80", "121", True),
+            ("0.199", "300", False),
+            ("0.801", "300", False),
+            ("0.5", "120", False),
+            ("0.5", "119", False),
+            ("", "300", False),
+            (None, "300", False),
+            ("NA", "300", False),
+        ):
+            with self.subTest(wp=wp, seconds=seconds):
+                play = {"wp": wp, "half_seconds_remaining": seconds}
+                self.assertEqual(neutral_for_pace(play), expected)
 
     def test_snapshot(self):
         data = json.loads(OUTPUT.read_text())

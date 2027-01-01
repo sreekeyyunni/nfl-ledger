@@ -98,7 +98,8 @@ function Lab({ data, codes }: { data: Snapshot; codes: string[] }) {
       <summary>How to read the numbers</summary>
       <p>Longer bars mean higher league ranks. Fastest pace and lowest EPA and big-play rate allowed rank first. Other stats rank highest first. Labels group the top eight, middle 16 and bottom eight.</p>
       <p>The biggest edge is the widest rank gap across passing, rushing and big plays in either direction. It describes season performance and doesn’t predict the winner.</p>
-      <p>EPA measures how much a play changes expected points. Dropbacks include sacks and scrambles. Big plays gain 20+ yards on a dropback or 10+ on a designed run. Pace uses game-clock seconds between consecutive plays within a drive and quarter.</p>
+      <p>EPA measures how much a play changes expected points. Dropbacks include sacks and scrambles. Big plays gain 20+ yards on a dropback or 10+ on a designed run.</p>
+      <p>Pace measures game-clock seconds between consecutive snaps in the same drive and quarter. It covers close-game situations only. On both snaps, the offense must have a 20% to 80% chance of winning with more than two minutes left in the half.</p>
       <p>Pass rate counts dropbacks per snap. Play action and blitz rates count run fakes and blitzes per charted dropback. Pressure rate counts pressures per dropback faced. Kneels, spikes and two-point tries are excluded.</p>
     </details>
     <div className={s.note}>

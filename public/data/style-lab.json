@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2027-01-01T18:07:03+00:00",
+  "updatedAt": "2027-01-01T18:58:20+00:00",
   "updatedThrough": "2026-12-31",
   "chartedThrough": "2026-12-28",
   "pressureThrough": "2026-12-28",
@@ -35,8 +35,8 @@
         "rank": 12
       },
       "pace": {
-        "value": 29.759287,
-        "rank": 6
+        "value": 33.003049,
+        "rank": 15
       },
       "runEPA": {
         "value": -0.042075,
@@ -81,8 +81,8 @@
         "rank": 25
       },
       "pace": {
-        "value": 31.342995,
-        "rank": 18
+        "value": 34.415335,
+        "rank": 27
       },
       "runEPA": {
         "value": -0.007683,
@@ -127,8 +127,8 @@
         "rank": 16
       },
       "pace": {
-        "value": 32.311728,
-        "rank": 26
+        "value": 33.684466,
+        "rank": 22
       },
       "runEPA": {
         "value": -0.048564,
@@ -173,8 +173,8 @@
         "rank": 10
       },
       "pace": {
-        "value": 31.365672,
-        "rank": 20
+        "value": 32.177874,
+        "rank": 8
       },
       "runEPA": {
         "value": 0.03551,
@@ -219,8 +219,8 @@
         "rank": 20
       },
       "pace": {
-        "value": 28.734286,
-        "rank": 2
+        "value": 30.455556,
+        "rank": 1
       },
       "runEPA": {
         "value": 0.035698,
@@ -265,8 +265,8 @@
         "rank": 13
       },
       "pace": {
-        "value": 31.326843,
-        "rank": 17
+        "value": 31.967901,
+        "rank": 5
       },
       "runEPA": {
         "value": 0.0068,
@@ -311,8 +311,8 @@
         "rank": 32
       },
       "pace": {
-        "value": 32.116046,
-        "rank": 25
+        "value": 33.43932,
+        "rank": 18
       },
       "runEPA": {
         "value": -0.04205,
@@ -357,8 +357,8 @@
         "rank": 19
       },
       "pace": {
-        "value": 31.5072,
-        "rank": 21
+        "value": 32.650794,
+        "rank": 11
       },
       "runEPA": {
         "value": -0.096833,
@@ -403,7 +403,7 @@
         "rank": 29
       },
       "pace": {
-        "value": 29.184814,
+        "value": 31.114206,
         "rank": 3
       },
       "runEPA": {
@@ -449,8 +449,8 @@
         "rank": 6
       },
       "pace": {
-        "value": 30.846154,
-        "rank": 13
+        "value": 32.040201,
+        "rank": 7
       },
       "runEPA": {
         "value": -0.033364,
@@ -495,8 +495,8 @@
         "rank": 22
       },
       "pace": {
-        "value": 31.313584,
-        "rank": 16
+        "value": 32.60688,
+        "rank": 10
       },
       "runEPA": {
         "value": 0.03036,
@@ -541,8 +541,8 @@
         "rank": 4
       },
       "pace": {
-        "value": 30.031008,
-        "rank": 8
+        "value": 32.18612,
+        "rank": 9
       },
       "runEPA": {
         "value": -0.123292,
@@ -587,8 +587,8 @@
         "rank": 24
       },
       "pace": {
-        "value": 31.351632,
-        "rank": 19
+        "value": 33.568396,
+        "rank": 21
       },
       "runEPA": {
         "value": -0.123902,
@@ -633,8 +633,8 @@
         "rank": 31
       },
       "pace": {
-        "value": 32.09538,
-        "rank": 24
+        "value": 33.445013,
+        "rank": 19
       },
       "runEPA": {
         "value": 0.01668,
@@ -679,8 +679,8 @@
         "rank": 11
       },
       "pace": {
-        "value": 33.247649,
-        "rank": 32
+        "value": 33.894587,
+        "rank": 24
       },
       "runEPA": {
         "value": 0.008597,
@@ -725,8 +725,8 @@
         "rank": 21
       },
       "pace": {
-        "value": 30.439577,
-        "rank": 10
+        "value": 31.211364,
+        "rank": 4
       },
       "runEPA": {
         "value": 0.04748,
@@ -771,8 +771,8 @@
         "rank": 18
       },
       "pace": {
-        "value": 31.586156,
-        "rank": 22
+        "value": 33.019608,
+        "rank": 16
       },
       "runEPA": {
         "value": 0.057419,
@@ -817,8 +817,8 @@
         "rank": 23
       },
       "pace": {
-        "value": 30.374224,
-        "rank": 9
+        "value": 33.378016,
+        "rank": 17
       },
       "runEPA": {
         "value": -0.121409,
@@ -863,8 +863,8 @@
         "rank": 14
       },
       "pace": {
-        "value": 29.952959,
-        "rank": 7
+        "value": 33.831063,
+        "rank": 23
       },
       "runEPA": {
         "value": -0.1236,
@@ -909,8 +909,8 @@
         "rank": 30
       },
       "pace": {
-        "value": 30.528205,
-        "rank": 11
+        "value": 34.292605,
+        "rank": 26
       },
       "runEPA": {
         "value": -0.103088,
@@ -955,8 +955,8 @@
         "rank": 1
       },
       "pace": {
-        "value": 32.502439,
-        "rank": 28
+        "value": 34.440887,
+        "rank": 29
       },
       "runEPA": {
         "value": -0.079784,
@@ -1001,8 +1001,8 @@
         "rank": 8
       },
       "pace": {
-        "value": 31.261011,
-        "rank": 15
+        "value": 32.871875,
+        "rank": 14
       },
       "runEPA": {
         "value": -0.08,
@@ -1047,8 +1047,8 @@
         "rank": 7
       },
       "pace": {
-        "value": 29.216901,
-        "rank": 4
+        "value": 32.032581,
+        "rank": 6
       },
       "runEPA": {
         "value": -0.086965,
@@ -1093,8 +1093,8 @@
         "rank": 5
       },
       "pace": {
-        "value": 31.805994,
-        "rank": 23
+        "value": 33.944724,
+        "rank": 25
       },
       "runEPA": {
         "value": -0.056354,
@@ -1139,8 +1139,8 @@
         "rank": 9
       },
       "pace": {
-        "value": 32.413522,
-        "rank": 27
+        "value": 34.49734,
+        "rank": 30
       },
       "runEPA": {
         "value": -0.063158,
@@ -1185,8 +1185,8 @@
         "rank": 27
       },
       "pace": {
-        "value": 29.752508,
-        "rank": 5
+        "value": 32.65285,
+        "rank": 12
       },
       "runEPA": {
         "value": -0.116302,
@@ -1231,8 +1231,8 @@
         "rank": 15
       },
       "pace": {
-        "value": 30.7824,
-        "rank": 12
+        "value": 34.424242,
+        "rank": 28
       },
       "runEPA": {
         "value": -0.04835,
@@ -1277,7 +1277,7 @@
         "rank": 28
       },
       "pace": {
-        "value": 33.110211,
+        "value": 35.109467,
         "rank": 31
       },
       "runEPA": {
@@ -1323,8 +1323,8 @@
         "rank": 17
       },
       "pace": {
-        "value": 32.94164,
-        "rank": 30
+        "value": 33.521866,
+        "rank": 20
       },
       "runEPA": {
         "value": 0.022267,
@@ -1369,8 +1369,8 @@
         "rank": 3
       },
       "pace": {
-        "value": 32.624242,
-        "rank": 29
+        "value": 35.7,
+        "rank": 32
       },
       "runEPA": {
         "value": 0.010232,
@@ -1415,8 +1415,8 @@
         "rank": 26
       },
       "pace": {
-        "value": 28.01497,
-        "rank": 1
+        "value": 30.480427,
+        "rank": 2
       },
       "runEPA": {
         "value": -0.054363,
@@ -1461,8 +1461,8 @@
         "rank": 2
       },
       "pace": {
-        "value": 31.102439,
-        "rank": 14
+        "value": 32.871359,
+        "rank": 13
       },
       "runEPA": {
         "value": -0.034,
