@@ -83,6 +83,7 @@
 .portrait:only-child img { height: 100%; object-fit: cover; object-position: center 43%; }
 .showdown figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s1) var(--s3); padding: var(--s3) var(--s4); }
 .showdown span { font-size: var(--text-sm); color: var(--ink-2); }
+.showdown .yours { flex-basis: 100%; font-weight: 600; }
 .fallback { width: 100%; border-radius: var(--radius); }
 .next header { display: grid; align-items: center; gap: var(--s4); }
 @media (min-width: 760px) {

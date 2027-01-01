@@ -31,6 +31,7 @@ export function Showdown({ games, featured }: { games: Game[]; featured?: Game }
         {right && <Portrait team={right} />}
       </div>
       <figcaption>
+        {favorite && game && <span className={css.yours}>Your team’s next game</span>}
         <strong>{getTeam(left).name}{right && ` ${left === game?.away ? 'at' : 'vs.'} ${getTeam(right).name}`}</strong>
         {game && <span>{kickoffLabel(game.kickoff)}</span>}
       </figcaption>

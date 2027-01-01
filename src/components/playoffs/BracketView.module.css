@@ -49,3 +49,5 @@ button.team:focus-visible { outline-offset: -3px; box-shadow: none; outline-colo
   background: color-mix(in srgb, var(--accent) 9%, var(--surface));
   box-shadow: inset 3px 0 var(--accent);
 }
+.star { display: block; color: var(--accent); line-height: 1; }
+.won .star { color: inherit; }
