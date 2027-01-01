@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Game } from '@/lib/nfl/types'
-import { easternTime, nextDay } from './nextDay'
+import { easternTime, lastNight, nextDay } from './nextDay'
 
 const game = (id: string, kickoff: string, score: number | null = null): Game =>
   ({ id, type: 'REG', week: 17, kickoff, away: 'KC', home: 'LAC', awayScore: score, homeScore: score, spread: null })
@@ -48,5 +48,30 @@ describe('nextDay', () => {
   it('gives kickoff times in Eastern', () => {
     expect(easternTime('2027-01-03T01:00:00Z')).toBe('8:00 PM ET')
     expect(easternTime('2027-01-10')).toBeNull()
+  })
+})
+
+describe('lastNight', () => {
+  const final = (g: Game) => ({ ...g, awayScore: 17, homeScore: 24 })
+  const at = (games: Game[], now: string) => {
+    const l = lastNight(games, new Date(now))
+    return l && [l.title, ids(l.games)]
+  }
+  it('covers Saturday on Sunday morning, earliest game first', () => {
+    expect(at([...sunday, ...saturday.map(final).reverse()], '2027-01-03T14:00:00Z')).toEqual(['Last night', ['sat-early', 'sat-night']])
+  })
+  it('shows a night as soon as its last game is over, then until the next midnight', () => {
+    const [early, night] = saturday
+    expect(at([final(early), night], '2027-01-03T03:00:00Z')).toBeNull()
+    expect(at([final(early), final(night), ...sunday], '2027-01-03T04:30:00Z')![0]).toBe('Tonight')
+    expect(at([final(early), final(night), ...sunday], '2027-01-04T04:59:00Z')![0]).toBe('Last night')
+    expect(at([final(early), final(night), ...sunday], '2027-01-04T05:01:00Z')).toBeNull()
+  })
+  it('says yesterday when nobody played at night, and nothing after an idle day', () => {
+    expect(at([final(saturday[0])], '2027-01-03T14:00:00Z')![0]).toBe('Yesterday')
+    expect(at([...saturday.map(final)], '2027-01-06T14:00:00Z')).toBeNull()
+  })
+  it('leaves out a game whose score is not in yet', () => {
+    expect(at([final(saturday[0]), saturday[1]], '2027-01-03T14:00:00Z')![1]).toEqual(['sat-early'])
   })
 })

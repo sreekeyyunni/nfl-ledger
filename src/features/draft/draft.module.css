@@ -1,0 +1,30 @@
+.matches { border-top: 8px solid var(--pop); padding-top: var(--s5); display: grid; gap: var(--s5); }
+.head { display: grid; gap: var(--s2); max-width: 68ch; }
+.head p, .quiet { color: var(--ink-2); }
+.quiet strong { color: var(--ink); }
+.matches ol > li { display: grid; gap: var(--s2) var(--s3); grid-template-columns: 48px minmax(0, 1fr); padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.matches ol > li > * { grid-column: 2; }
+.matches ol > li > .number { grid-column: 1; grid-row: 1 / span 3; }
+.number { font-size: 2.5rem; line-height: 48px; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+@media (min-width: 800px) {
+  .matches ol > li { grid-template-columns: 64px 3fr 4fr 4fr; align-items: center; gap: var(--s5); }
+  .matches ol > li > *, .matches ol > li > .number { grid-column: auto; grid-row: auto; }
+}
+
+.section { margin-top: var(--s7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+.race, .prospects { display: grid; gap: var(--s5) var(--s6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.row, .prospect { display: grid; gap: var(--s3); align-content: start; }
+.team { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.big { font-size: 2rem; line-height: 40px; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.track { display: block; height: 8px; background: var(--surface-2); }
+.track span { display: block; height: 100%; background: var(--accent); }
+.games th, .games td { padding: var(--s2) 0 var(--s2) var(--s3); text-align: right; vertical-align: top; font-weight: 400; }
+.games th:first-child { padding-left: 0; text-align: left; width: 100%; }
+.games thead th { color: var(--ink-2); font-size: var(--text-xs); white-space: nowrap; }
+.games tbody tr { border-top: 1px solid var(--line); }
+.games small { display: block; color: var(--ink-2); font-size: var(--text-xs); }
+.landing li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+
+.method { margin-top: var(--s7); display: grid; gap: var(--s3); max-width: 72ch; color: var(--ink-2); }
+.method h2, .method b { color: var(--ink); }
+.method ul { display: grid; gap: var(--s3); }

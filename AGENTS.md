@@ -24,6 +24,7 @@ menu already import it, so replace the placeholder and don't edit `src/app/`.
 | `home`, `picture`, `play` | `HomePage`, `PicturePage`, `PlayPage` | `/`, `/picture`, `/play` |
 | `players`, `previews`, `props` | `PlayersPage`, `PreviewsPage`, `PropsPage` | `/players`, `/previews`, `/props` |
 | `final-stakes` | `FinalStakesPage` | `/final-stakes` |
+| `draft` | `DraftPage` | `/draft` |
 | `blueprint` | `BlueprintPage` | `/blueprint` |
 | `film-room` | `FilmRoomPage` | `/film-room` |
 | `style-lab` | `StyleLabPage` | `/style-lab` |

@@ -91,7 +91,7 @@ export class Schedule {
   }
 }
 
-class Table {
+export class Table {
   readonly w = new Uint8Array(N)
   readonly l = new Uint8Array(N)
   readonly t = new Uint8Array(N)
@@ -201,6 +201,12 @@ const WILD_CARD_STEPS: Step[] = [
   'points ranking in conference', 'points ranking in league', 'net points in conference games', 'net points',
 ]
 
+/** For clubs in different conferences, which only the draft order ever has to separate. */
+const INTERCONFERENCE_STEPS: Step[] = [
+  'head-to-head', 'common games', 'strength of victory', 'points ranking in league', 'net points',
+]
+const STEPS = { division: DIVISION_STEPS, 'wild card': WILD_CARD_STEPS, interconference: INTERCONFERENCE_STEPS }
+
 const same = (a: number, b: number) => Math.abs(a - b) < 1e-9
 
 /** Teams still alive after one step. Returns the input when the step doesn't separate them. */
@@ -253,8 +259,9 @@ function applyStep(tb: Table, teams: number[], step: Step, division: boolean): n
 }
 
 /** Breaks a tie to one club. Each time clubs drop out, the rest restart from step one. */
-function breakTie(tb: Table, tied: number[], division: boolean): { winner: number; step: Step } {
-  const steps = division ? DIVISION_STEPS : WILD_CARD_STEPS
+export function breakTie(tb: Table, tied: number[], kind: keyof typeof STEPS): { winner: number; step: Step } {
+  const steps = STEPS[kind]
+  const division = kind === 'division'
   let alive = tied
   let last: Step = 'unresolved'
   restart: while (alive.length > 1) {
@@ -276,7 +283,7 @@ function seedConference(tb: Table, conf: Conference, spots: number, notes: TieNo
     for (const t of pool) if (tb.pct[t] > best) best = tb.pct[t]
     const tied = pool.filter((t) => same(tb.pct[t], best))
     if (tied.length === 1) return tied[0]
-    const { winner, step } = breakTie(tb, tied, division)
+    const { winner, step } = breakTie(tb, tied, division ? 'division' : 'wild card')
     notes?.push({
       kind, step, winner: ABBR[winner], over: tied.filter((t) => t !== winner).map((t) => ABBR[t]),
       provisional: tb.missingScores && POINT_STEPS.has(step),

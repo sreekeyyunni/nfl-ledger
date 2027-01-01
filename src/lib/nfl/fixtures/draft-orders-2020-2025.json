@@ -1,0 +1,8 @@
+{
+  "2020": ["JAX","NYJ","HOU","ATL","CIN","PHI","DET","CAR","DEN","DAL","NYG","SF","LAC","MIN","NE","ARI","LV","MIA"],
+  "2021": ["JAX","DET","HOU","NYJ","NYG","CAR","CHI","ATL","DEN","SEA","WAS","MIN","CLE","BAL","MIA","IND","LAC","NO"],
+  "2022": ["CHI","HOU","ARI","IND","DEN","LA","LV","ATL","CAR","NO","TEN","CLE","NYJ","NE","GB","WAS","PIT","DET"],
+  "2023": ["CAR","WAS","NE","ARI","LAC","NYG","TEN","ATL","CHI","NYJ","MIN","DEN","LV","NO","IND","SEA","JAX","CIN"],
+  "2024": ["TEN","CLE","NYG","NE","JAX","LV","NYJ","CAR","NO","CHI","SF","DAL","MIA","IND","ATL","ARI","CIN","SEA"],
+  "2025": ["LV","NYJ","ARI","TEN","NYG","CLE","WAS","NO","KC","CIN","MIA","DAL","ATL","BAL","TB","IND","DET","MIN"]
+}
