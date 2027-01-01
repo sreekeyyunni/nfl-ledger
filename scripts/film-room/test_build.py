@@ -28,6 +28,8 @@ class FilmTest(unittest.TestCase):
             for value in ('conflict', 'unclear'):
                 self.assertIsNone(build.verified({**note, key: value}, 30, facts))
         self.assertIsNone(build.verified(note, 80, facts))
+        for patch_data in ({'snap': -1}, {'confidence': 'unclear'}, {'why': ''}):
+            self.assertIsNone(build.verified({**note, **patch_data}, 1 if 'snap' in patch_data else 30, facts))
 
     def test_completed_films_are_skipped_and_quota_preserves_snapshot(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(
@@ -58,6 +60,19 @@ class FilmTest(unittest.TestCase):
             build.pace(30000)
             sleep.assert_called_once_with(55)
             self.assertEqual(list(build.recent), [(9, 30000)])
+
+    def test_launch_snapshot(self):
+        data = json.loads(build.DATA.read_text())
+        weights = json.loads(build.DATA.with_name('final-stakes.json').read_text())['weights']
+        top = sorted((k for k in weights if k.startswith('2026_17_')), key=weights.get, reverse=True)[:3]
+        self.assertEqual([m['matchup'] for m in data['focus']], top)
+        films = {f['video']: f for f in data['films']}
+        self.assertEqual(build.snapshot(films)['focus'], data['focus'])
+        for video, film in films.items():
+            self.assertEqual(build.assemble(video, film['plays']), film)
+        films[data['focus'][0]['video']]['plays'] = []
+        with self.assertRaises(ValueError):
+            build.snapshot(films)
 
     def test_budget_preflight(self):
         with patch.object(build, 'spent', 2_449_999), patch('urllib.request.urlopen') as send:

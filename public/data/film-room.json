@@ -1,0 +1,196 @@
+{
+  "updatedAt": "2027-01-01T23:19:37.657865+00:00",
+  "focus": [
+    {
+      "matchup": "2026_17_DET_CHI",
+      "video": "016LXFHpFCk",
+      "playId": 161,
+      "hook": "When Detroit pulls a blocker across the line, can Chicago keep the runner from turning the corner?"
+    },
+    {
+      "matchup": "2026_17_WAS_JAX",
+      "video": "n1dp2ZKi0cc",
+      "playId": 527,
+      "hook": "Watch Jacksonville’s outside rush. If both ends get too far upfield, can Jayden Daniels escape through the middle?"
+    },
+    {
+      "matchup": "2026_17_NYG_DAL",
+      "video": "016LXFHpFCk",
+      "playId": 805,
+      "hook": "When Malik Nabers runs deep along the sideline, watch how far the Dallas safety has to travel to help the corner."
+    }
+  ],
+  "films": [
+    {
+      "video": "016LXFHpFCk",
+      "game": "2016_21_NE_ATL",
+      "title": "Super Bowl LI",
+      "summary": "Atlanta twice found space around the left edge. Between those runs, both quarterbacks hit deep passes along the sideline.",
+      "plays": [
+        {
+          "quarter": 1,
+          "clock": "13:37",
+          "attack": "ATL",
+          "defend": "NE",
+          "score": "0–0",
+          "down": 1,
+          "distance": 10,
+          "players": [
+            "D.Freeman"
+          ],
+          "result": "Run · 37 yd",
+          "playId": 161,
+          "second": 118,
+          "offense": "Freeman follows a pulling blocker to the left as the tight end seals the edge.",
+          "defense": "New England gets into the backfield, but the blockers steer the pursuit inside.",
+          "why": "Freeman gets around the first wave. Downfield blocks give him room to keep going.",
+          "confidence": "high"
+        },
+        {
+          "quarter": 2,
+          "clock": "15:00",
+          "attack": "NE",
+          "defend": "ATL",
+          "score": "0–0",
+          "down": 3,
+          "distance": 1,
+          "players": [
+            "T.Brady",
+            "J.Edelman"
+          ],
+          "result": "Pass · 27 yd",
+          "playId": 713,
+          "second": 222,
+          "offense": "Brady drops back behind five blockers as Edelman runs deep to the right.",
+          "defense": "Atlanta rushes four and drops the other defenders into coverage.",
+          "why": "The pocket holds long enough for Edelman to get open along the sideline.",
+          "confidence": "high"
+        },
+        {
+          "quarter": 2,
+          "clock": "13:29",
+          "attack": "ATL",
+          "defend": "NE",
+          "score": "0–0",
+          "down": 1,
+          "distance": 10,
+          "players": [
+            "M.Ryan",
+            "J.Jones"
+          ],
+          "result": "Pass · 23 yd",
+          "playId": 805,
+          "second": 267,
+          "offense": "Jones starts wide left and runs deep along the boundary.",
+          "defense": "A corner trails Jones with a safety coming over the top. The exact coverage is unclear.",
+          "why": "Ryan puts the ball close enough to the sideline for Jones to catch it before the safety arrives.",
+          "confidence": "medium"
+        },
+        {
+          "quarter": 2,
+          "clock": "12:20",
+          "attack": "ATL",
+          "defend": "NE",
+          "score": "0–0",
+          "down": 2,
+          "distance": 1,
+          "players": [
+            "D.Freeman"
+          ],
+          "result": "Run · 5 yd · TD",
+          "playId": 888,
+          "second": 282,
+          "offense": "Freeman stretches the run toward the left pylon.",
+          "defense": "The blockers pin New England’s outside defenders inside.",
+          "why": "Freeman beats the pursuit to the corner and dives across the goal line.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "video": "n1dp2ZKi0cc",
+      "game": "2021_20_BUF_KC",
+      "title": "AFC divisional round",
+      "summary": "Buffalo scored by running outside a crowded middle. Patrick Mahomes answered by scrambling through the middle and then racing to the left pylon.",
+      "plays": [
+        {
+          "quarter": 1,
+          "clock": "08:07",
+          "attack": "BUF",
+          "defend": "KC",
+          "score": "0–0",
+          "down": 4,
+          "distance": 1,
+          "players": [
+            "D.Singletary"
+          ],
+          "result": "Run · 1 yd · TD",
+          "playId": 355,
+          "second": 71,
+          "offense": "Singletary takes a handoff and sweeps left.",
+          "defense": "Kansas City crowds the middle and reacts late to the sweep.",
+          "why": "Buffalo seals off the outside defender, giving Singletary a clear path to the pylon.",
+          "confidence": "high"
+        },
+        {
+          "quarter": 1,
+          "clock": "05:22",
+          "attack": "KC",
+          "defend": "BUF",
+          "score": "0–7",
+          "down": 3,
+          "distance": 6,
+          "players": [
+            "P.Mahomes"
+          ],
+          "result": "Run · 34 yd",
+          "playId": 527,
+          "second": 97,
+          "offense": "Mahomes drops back from shotgun as his receivers head downfield.",
+          "defense": "Buffalo rushes four. It’s unclear who is responsible for tracking Mahomes.",
+          "why": "A lane opens between the rushers. Mahomes steps through it and runs well past the first-down marker.",
+          "confidence": "medium"
+        },
+        {
+          "quarter": 1,
+          "clock": "02:36",
+          "attack": "KC",
+          "defend": "BUF",
+          "score": "0–7",
+          "down": 3,
+          "distance": 5,
+          "players": [
+            "P.Mahomes"
+          ],
+          "result": "Run · 8 yd · TD",
+          "playId": 664,
+          "second": 136,
+          "offense": "Mahomes looks to pass, then breaks left as his receivers draw defenders away.",
+          "defense": "Buffalo’s defenders stay deep and toward the middle of the end zone.",
+          "why": "With the sideline open, Mahomes outruns the pursuit and dives for the pylon.",
+          "confidence": "high"
+        },
+        {
+          "quarter": 2,
+          "clock": "01:58",
+          "attack": "KC",
+          "defend": "BUF",
+          "score": "7–7",
+          "down": 3,
+          "distance": 2,
+          "players": [
+            "P.Mahomes",
+            "B.Pringle"
+          ],
+          "result": "Pass · 2 yd · TD",
+          "playId": 1454,
+          "second": 291,
+          "offense": "Mahomes rolls right and floats the ball toward the front corner of the end zone.",
+          "defense": "Defenders chase Mahomes toward the sideline while two defensive backs close on Pringle.",
+          "why": "Rolling out buys Mahomes time to find Pringle, who holds on through tight coverage.",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}
