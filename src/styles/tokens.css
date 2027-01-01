@@ -1,0 +1,49 @@
+/* Design tokens. Every feature styles from these; do not hard-code colors. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --bg: light-dark(#eef2ee, #0b1411);
+  --surface: light-dark(#ffffff, #13201a);
+  --surface-2: light-dark(#e3e9e3, #1c2c25);
+  --ink: light-dark(#10201a, #e9f0eb);
+  --ink-2: light-dark(#4b5b53, #a3b4ab);
+  --line: light-dark(#cfd8d0, #2a3c33);
+
+  /* Brand: turf for actions and structure, flag for the one thing to notice */
+  --turf: light-dark(#0e5a3c, #5cc797);
+  --on-turf: light-dark(#ffffff, #0b1411);
+  --field: #0e3b2a; /* header band, same in both themes */
+  --on-field: #f2f7f3;
+  --on-field-2: #a9c6b8;
+  --flag: #ffc61a;
+  --on-flag: #1b1600;
+
+  /* Meaning. Never the only signal: pair with a word or a mark. */
+  --good: light-dark(#0b6b43, #5cc797);
+  --warn: light-dark(#8a5a00, #f0b840);
+  --bad: light-dark(#b02a1f, #ff8d80);
+
+  /* Type */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-2xl: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+
+  /* Space and shape */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --s7: 64px;
+  --radius: 6px;
+  --page: 1160px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
