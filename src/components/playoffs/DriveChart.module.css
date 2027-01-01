@@ -1,0 +1,13 @@
+.chart { --label: 6.5rem; --value: 3.25rem; }
+.caption { font-weight: 600; margin-bottom: var(--s3); }
+.axis { position: relative; height: 1.5rem; margin: 0 var(--value) 0 var(--label); font-size: var(--text-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; transform: translateX(-50%); }
+.row { display: grid; grid-template-columns: var(--label) 1fr var(--value); align-items: center; }
+.name { font-weight: 500; font-size: var(--text-sm); white-space: nowrap; }
+.track {
+  position: relative; height: 2.25rem;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%);
+}
+.bar { position: absolute; inset: calc(50% - 5px) auto auto 0; height: 10px; width: var(--x); background: var(--turf); transition: width 0.35s ease-out; }
+.tip { position: absolute; top: 50%; left: clamp(1.2rem, var(--x), calc(100% - 1.2rem)); transform: translate(-50%, -50%); transition: left 0.35s ease-out; display: flex; box-shadow: 0 0 0 2px var(--surface); border-radius: 3px; }
+.value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
