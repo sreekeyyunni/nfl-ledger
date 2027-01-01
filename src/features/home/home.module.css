@@ -79,6 +79,10 @@
   mix-blend-mode: soft-light; opacity: .3;
 }
 .portrait + .portrait { transform: scaleX(-1); }
+/* Real photos keep their own colors and never get flipped */
+.photo img { filter: none; mix-blend-mode: normal; aspect-ratio: 1; object-fit: cover; }
+.photo::after { content: none; }
+.portrait + .photo { transform: none; }
 .portrait:only-child { max-height: 20rem; }
 .portrait:only-child img { height: 100%; object-fit: cover; object-position: center 43%; }
 .showdown figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s1) var(--s3); padding: var(--s3) var(--s4); }
