@@ -57,6 +57,13 @@ your pull request instead of copying or overriding it.
 - Color is never the only signal. Pair it with a word or a mark.
 - Write in plain sentence case, as you would to a friend who watches football.
 
+## Film Room
+
+`scripts/film-room/films.json` names the two videos. Choose the games with `rank.ts`, which uses The Final
+Stakes' math on the last finished week, and use videos from official NFL or team channels. Then start the
+Film Room workflow by hand. The free Gemini limit is 20 requests a day, and two videos use up to 18. Check
+the notes against nflverse before merging them.
+
 ## Data
 
 - Never invent a number. If a stat isn't available, leave it out and say so in the pull request.
