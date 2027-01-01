@@ -1,16 +1,37 @@
-/* The hero is a full-width band that runs on from the header */
-.hero { position: relative; isolation: isolate; display: grid; gap: var(--s5); align-items: center; margin-top: calc(var(--s6) * -1); padding: var(--s6) 0; color: var(--on-band); }
-.hero::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--band); }
-.hero :focus-visible { outline-color: var(--on-band); }
+/* The next games: a full-width band that runs on from the header */
+.next { position: relative; isolation: isolate; display: grid; gap: var(--s4); margin-top: calc(var(--s6) * -1); padding: var(--s6) 0; color: var(--on-band); }
+.next::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--band); }
+.next :focus-visible { outline-color: var(--on-band); box-shadow: none; }
+.next h1 { font-size: clamp(2rem, 1.3rem + 3.2vw, 3.75rem); }
+.next header p { margin-top: var(--s2); color: var(--on-band-2); font-size: var(--text-lg); }
+.next h2 { font-size: var(--text-lg); }
+.next a { color: inherit; }
+.next :global(.notice) { background: var(--surface); }
+.big { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.big > li { display: grid; gap: var(--s2); align-content: start; color: var(--ink); border-top: 5px solid var(--band-pop); }
+.big h3 { margin-top: var(--s2); }
+.when { font-size: var(--text-sm); font-weight: 600; }
+.big .when, .big small, .stakes { color: var(--ink-2); }
+.team { display: flex; align-items: center; gap: var(--s3); font: 800 var(--text-xl)/1.2 var(--font); letter-spacing: -0.015em; }
+.team small { margin-left: auto; font: 600 var(--text-sm)/1 var(--font); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.stakes { font-size: var(--text-sm); }
+.rest { display: grid; gap: 0 var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.rest > li { display: grid; gap: 2px; align-content: start; padding: var(--s3) 0; border-top: 1px solid color-mix(in srgb, var(--on-band) 30%, transparent); }
+.rest .when, .line, .pair span:not([class]) { color: var(--on-band-2); }
+.rest .when, .line { font-size: var(--text-sm); font-weight: 400; }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s2); font-weight: 600; }
+/* Team colors can match the band, so outline the badges */
+.pair :global(.team-badge) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-band) 45%, transparent); }
+.big + h2 { margin-top: var(--s3); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); font-size: var(--text-sm); }
+.foot a { font-weight: 600; }
+.foot span { color: var(--on-band-2); }
+
+.odds { display: grid; gap: var(--s5); align-items: center; margin-top: var(--s7); }
 .pitch { display: grid; gap: var(--s4); max-width: 32rem; }
-.pitch h1 { font-size: clamp(2.75rem, 1.8rem + 4.4vw, 4.75rem); line-height: 0.95; }
-.pitch p { color: var(--on-band-2); font-size: var(--text-lg); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
-.go { background: var(--band-pop); border-color: var(--band-pop); color: var(--on-band-pop); }
-.ghost { background: none; border-color: var(--on-band-2); color: var(--on-band); }
-.go:hover, .ghost:hover { border-color: var(--on-band); }
-.chart { color: var(--ink); }
-.hero .chart :global(.notice) { background: var(--surface); }
+.pitch h2 { font-size: var(--text-2xl); letter-spacing: -0.025em; }
+.pitch p { color: var(--ink-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .source { margin-top: var(--s3); }
 .section { margin: var(--s7) 0 var(--s5); display: grid; gap: var(--s4); }
 .games { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
@@ -22,7 +43,7 @@
 .more strong { font: 800 var(--text-lg)/1.1 var(--font); }
 .more span { color: var(--ink-2); font-size: var(--text-sm); }
 .more a:hover strong { color: var(--accent); text-decoration: underline; }
-@media (min-width: 900px) { .hero { grid-template-columns: 5fr 6fr; gap: var(--s7); } }
+@media (min-width: 900px) { .odds { grid-template-columns: 5fr 6fr; gap: var(--s7); } }
 .feature { border-left: 8px solid var(--band-pop); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s4); margin-top: var(--s6); padding: var(--s5) var(--s4); border-radius: var(--radius); background: var(--band); color: var(--on-band); text-decoration: none; }
 .feature strong { font: 800 var(--text-xl)/1.2 var(--font); }
 .feature:hover strong { text-decoration: underline; }
@@ -39,9 +60,9 @@
 .mine { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); border-left: 8px solid var(--accent); }
 .who { display: flex; align-items: center; gap: var(--s3); }
 .who small { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
-.odds { display: flex; gap: var(--s5); margin: 0; }
-.odds dt { font-size: var(--text-xs); color: var(--ink-2); }
-.odds dd { margin: 0; font: 800 var(--text-lg)/1.2 var(--font); font-variant-numeric: tabular-nums; }
+.numbers { display: flex; gap: var(--s5); margin: 0; }
+.numbers dt { font-size: var(--text-xs); color: var(--ink-2); }
+.numbers dd { margin: 0; font: 800 var(--text-lg)/1.2 var(--font); font-variant-numeric: tabular-nums; }
 .week { flex: 1 1 14rem; font-size: var(--text-sm); }
 .change { display: flex; flex-wrap: wrap; gap: var(--s2); }
 @media (min-width: 700px) { .teams { grid-template-columns: repeat(16, 1fr); } }
