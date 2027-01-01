@@ -26,7 +26,7 @@ export function App() {
       <header className="site-header">
         <div className="site-header__wrap">
           <div className="site-header__bar">
-            <Link className="site-header__brand" to="/">NFL <span>Ledger</span></Link>
+            <Link className="site-header__brand" to="/">Cover <span>Zero</span></Link>
             <button className="menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
               {open ? 'Close' : 'Menu'}
             </button>

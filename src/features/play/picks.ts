@@ -34,7 +34,7 @@ export function decode(search: string, games: readonly Game[]): PlayState | null
   return state
 }
 
-const storageKey = (season: number) => `nfl-ledger:picks:${season}`
+const storageKey = (season: number) => `cover-zero:picks:${season}`
 
 function load(season: number, games: readonly Game[]): PlayState {
   try {

@@ -4,7 +4,7 @@ import { getTeam, textOn } from '@/lib/teams'
 export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <div className="page">
-      <title>{`${title} | NFL Ledger`}</title>
+      <title>{`${title} | Cover Zero`}</title>
       <header className="page-header">
         <h1>{title}</h1>
         {intro && <p>{intro}</p>}

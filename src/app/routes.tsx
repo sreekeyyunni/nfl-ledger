@@ -3,6 +3,7 @@ import { lazy } from 'react'
 /** One entry per page. Each feature folder exports its page component from index.tsx. */
 export const routes = [
   { path: '/', label: 'Home', Page: lazy(() => import('@/features/home').then((m) => ({ default: m.HomePage }))) },
+  { path: '/final-stakes', label: 'The Final Stakes', Page: lazy(() => import('@/features/final-stakes').then((m) => ({ default: m.FinalStakesPage }))) },
   { path: '/picture', label: 'Playoff picture', Page: lazy(() => import('@/features/picture').then((m) => ({ default: m.PicturePage }))) },
   { path: '/play', label: 'Play it out', Page: lazy(() => import('@/features/play').then((m) => ({ default: m.PlayPage }))) },
   { path: '/previews', label: 'Previews', Page: lazy(() => import('@/features/previews').then((m) => ({ default: m.PreviewsPage }))) },
