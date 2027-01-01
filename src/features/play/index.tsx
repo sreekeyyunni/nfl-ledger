@@ -105,7 +105,7 @@ function Play({ season, outlook }: { season: SeasonData; outlook: OutlookData })
           <div className={css.board}>
             <div className={css.strip} aria-hidden>
               {CONFS.map((c) => (
-                <div key={c}><span>{c}</span>{seeds[c].rows.slice(0, 7).map((r) => <TeamBadge key={r.team} team={r.team} />)}</div>
+                <div key={c}><span>{c}</span>{seeds[c].rows.slice(0, 7).map((r) => <TeamBadge key={r.team} team={r.team} stacked abbr />)}</div>
               ))}
             </div>
             <GameList

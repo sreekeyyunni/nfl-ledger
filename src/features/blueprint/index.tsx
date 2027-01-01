@@ -106,7 +106,7 @@ function Quarterbacks({ data }: { data: BlueprintData }) {
                   {c.teams.map((t) => (
                     <li key={`${t.season}${t.team}`} data-champ={t.result === 'champion'}
                       title={`${t.season} ${getTeam(t.team).name}: ${t.qb}, ${ordinal(t.qbSeason)} season, ${RESULT[t.result]}`}>
-                      <TeamBadge team={t.team} named /><span className="num">{t.season}</span>
+                      <TeamBadge team={t.team} stacked named /><span className="num">{t.season}</span>
                       {t.result === 'champion' && <span className="visually-hidden">champion</span>}
                     </li>
                   ))}

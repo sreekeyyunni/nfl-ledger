@@ -1,27 +1,27 @@
 .section { scroll-margin-top: var(--s4); margin-top: var(--s6); display: grid; gap: var(--s4); }
-.pair { display: grid; gap: var(--s4); align-items: start; }
+.pair { display: grid; gap: var(--s4) var(--s6); align-items: start; }
 .pair > * { min-width: 0; }
 .stack { display: grid; gap: var(--s3); }
 .lead { color: var(--ink-2); }
-.scroll { overflow-x: auto; margin: var(--s2) calc(var(--s4) * -1) 0; padding: 0 var(--s4); }
+.scroll { overflow-x: auto; margin-top: var(--s2); }
 .table { font-size: var(--text-sm); }
-.table th, .table td { padding: var(--s2) 6px; text-align: right; border-bottom: 1px solid var(--line); }
+.table th, .table td { padding: var(--s2) 8px; text-align: right; border-bottom: 1px solid var(--line); }
 .table thead th { font-weight: 600; font-size: var(--text-xs); color: var(--ink-2); }
 .table th:nth-child(1), .table td:first-child { text-align: left; padding-left: 0; color: var(--ink-2); }
 .table th:nth-child(2), .table tbody th { text-align: left; }
 .table tbody th { color: var(--ink); font-weight: 600; }
 .table tbody th div { display: flex; gap: var(--s2); align-items: center; }
-.table small { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--ink-2); }
+.table small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--ink-2); }
 .cut td, .cut th { border-top: 3px solid var(--pop); }
 .record { font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.out { margin-top: var(--s3); font-size: var(--text-xs); color: var(--ink-2); }
+.out { margin-top: var(--s3); color: var(--ink-2); }
 .team { margin: 0; display: flex; align-items: center; gap: var(--s2); font: 800 var(--text-lg)/1.1 var(--font); }
 .paths { margin-top: var(--s3); font-size: var(--text-sm); }
 .paths em { color: var(--ink-2); font-style: normal; }
 .goal, .bad { font-weight: 600; color: var(--good); }
 .bad { color: var(--bad); }
 .ties li { padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
-.ties span { display: block; color: var(--ink-2); font-size: var(--text-xs); }
+.ties span { display: block; color: var(--ink-2); }
 .section [data-need] { scroll-margin-top: var(--s4); }
 .jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 .yours { margin-left: auto; font-size: var(--text-xs); font-weight: 600; color: var(--accent); }
@@ -34,5 +34,6 @@
 .needs em { color: var(--ink-2); font-style: normal; }
 .needs .locked { color: var(--good); }
 .tag { font-size: var(--text-xs); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 var(--s1); white-space: nowrap; }
-.more summary { min-height: 44px; padding: var(--s3) 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent); cursor: pointer; }
+.more summary { min-height: 48px; padding: var(--s3) 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent); cursor: pointer; }
 @media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .table th, .table td { padding-inline: 4px; } }

@@ -43,16 +43,24 @@ your pull request instead of copying or overriding it.
 
 - Use the tokens for color, type and space. Never hard-code a color, except team colors from
   `teams.ts`. Both light and dark themes come from the tokens; check both.
-- The default colors are NFL navy, red and white. Picking a favorite team on the home page swaps
-  the brand tokens for that team's colors (`src/lib/theme.ts`), so anything brand-colored must use them.
-- `--accent` is for links, selected states and bars. `--pop` marks the one thing on a page to
-  notice. On a `--band` background, use `--on-band` for text and `--band-pop` instead of `--pop`.
-- One font everywhere, Inter (`--font`), in three weights: 400 for text, 600 for emphasis, 800 for
-  headings and big numbers. Only page titles are heavier. Body text is never smaller than
-  `--text-xs` (13px).
-- Team badges, not logos: we don't have rights to the logos.
+- The default colors are black and white with a little field green. Picking a favorite team on the
+  home page swaps the brand tokens for that team's colors (`src/lib/theme.ts`), so anything
+  brand-colored must use them.
+- `--accent` is for links, selected states and bars. `--pop` (green) marks the one thing on a page to
+  notice, so use it sparingly. On a `--band` background, use `--on-band` for text and `--band-pop`
+  instead of `--pop`. `--field` is the playing field behind the title-odds chart; use `--on-field` on it.
+- One font everywhere, Archivo (`--font`). Headings and big numbers are the same font, heavy (800) and
+  a little wide (`font-stretch: 112%`). Don't add a second font, italics or all-caps headings.
+- Body text is 16 to 18px. Nothing that reads as a sentence goes below 16px. `--text-xs` (14px) is only
+  for labels, table heads, badges and photo credits.
+- Space sits on an 8-point grid: every margin, padding and gap is a multiple of 8px, from `--s1` to
+  `--s7`. Smaller nudges are only for lining up marks inside a chart or a badge.
+- Separate things with rules and space, not boxes. `.card` is a rule on top of a block. Keep outlines
+  for things people press.
+- `<TeamBadge>` is a swatch of the team's two colors, next to its name. Pass `named` where the name
+  isn't shown. No logos: we don't have rights to them.
 - Design for a 390px phone first. Wide tables scroll inside their own container; the page never
-  scrolls sideways. Touch targets are at least 44px.
+  scrolls sideways. Touch targets are at least 48px.
 - Color is never the only signal. Pair it with a word or a mark.
 - Write in plain sentence case, as you would to a friend who watches football.
 
