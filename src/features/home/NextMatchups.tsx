@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { DataNotice, TeamBadge } from '@/components'
 import type { StakesFile } from '@/features/final-stakes/stakes'
 import { formatRecord, roundName, type Record3 } from '@/features/previews/format'
+import type { PlayerData } from '@/features/players'
 import type { Game, SeasonData } from '@/lib/nfl/types'
 import { getTeam } from '@/lib/teams'
 import { useData, type DataState } from '@/lib/useData'
@@ -14,6 +15,7 @@ import { easternTime, nextDay } from './nextDay'
 interface Preview {
   id: string; tv: string | null; headline: string | null; stakes: string | null
   records: { away: Record3; home: Record3 }
+  injuries: { away: { name: string }[]; home: { name: string }[] }
 }
 
 /** The time, kept current so an open tab moves on to the next day by itself. */
@@ -33,8 +35,9 @@ export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
   const now = useNow()
   const stakes = useData<StakesFile>('final-stakes')
   const previews = useData<{ previews: Preview[] }>('previews')
-  // Wait for all three so cards don't reorder in front of the reader; a missing one only costs detail
-  if (season.status !== 'ready' || stakes.status === 'loading' || previews.status === 'loading') {
+  const players = useData<PlayerData>('players')
+  // Wait for all four so cards don't reorder in front of the reader; a missing one only costs detail
+  if (season.status !== 'ready' || stakes.status === 'loading' || previews.status === 'loading' || players.status === 'loading') {
     return (
       <section className={css.next}>
         <h1>Next matchups</h1>
@@ -53,6 +56,10 @@ export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
     )
   }
   const notes = new Map(previews.status === 'ready' ? previews.data.previews.map((p) => [p.id, p]) : [])
+  const injured = (id: string) => {
+    const report = notes.get(id)?.injuries
+    return report ? [...report.away, ...report.home].map((p) => p.name) : []
+  }
   const { type, week } = day.featured[0]
   const round = roundName(type, week)
   const ranked = day.rest.length > 0 && day.featured.some((g) => weights[g.id])
@@ -63,7 +70,8 @@ export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
           <h1>{day.when ?? round} {day.featured.length + day.rest.length === 1 ? 'matchup' : 'matchups'}</h1>
           <p>{day.date ? `${day.date} · ${round}` : 'The league hasn’t set the days and times yet.'}</p>
         </div>
-        <Showdown games={season.data.games} featured={day.featured[0]} />
+        <Showdown games={season.data.games} featured={day.featured[0]}
+          players={players.status === 'ready' ? players.data : null} injured={injured} />
       </header>
       {ranked && <h2>Highest stakes</h2>}
       <ul className={css.big}>
