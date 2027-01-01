@@ -11,3 +11,10 @@ npm run build    # static files in dist/
 
 The site is a single-page app, so the host must serve `index.html` for unknown paths.
 Read [AGENTS.md](AGENTS.md) before changing anything.
+
+## Keeping the season current
+
+`npm run data:season` downloads the schedule and scores from nflverse, then rebuilds
+`public/data/season.json` and `public/data/outlook.json` (odds and clinching scenarios). The
+"Refresh season data" workflow runs it on game days and commits any change to `main`. You can
+also start it by hand from the repository's Actions tab.
