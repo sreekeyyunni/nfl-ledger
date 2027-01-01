@@ -16,4 +16,4 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/film-room/smoke.py
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.NFL_GEMINI_API }}

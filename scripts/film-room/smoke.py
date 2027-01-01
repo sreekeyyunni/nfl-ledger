@@ -1,4 +1,4 @@
-"""One bounded Helium request. Never log headers, API errors or model text."""
+"""One bounded Helium request. Never log headers, credentials or model text."""
 import json
 import os
 import sys
@@ -7,6 +7,22 @@ import urllib.request
 
 URL = "https://www.youtube.com/watch?v=016LXFHpFCk"  # NFL, Super Bowl LI highlights
 ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions"
+
+
+def http_failure(error):
+    # Only read the two public diagnostics, never headers or the raw body.
+    prefix = f"Gemini HTTP {error.code}"
+    try:
+        body = json.load(error)
+    except (OSError, ValueError):
+        return prefix + " (no JSON error details)"
+    detail = body.get("error", body) if isinstance(body, dict) else {}
+    if not isinstance(detail, dict):
+        return prefix
+    fields = [detail.get("status"), detail.get("message")]
+    key = os.environ["GEMINI_API_KEY"]
+    safe = [json.dumps(v.replace(key, "[redacted]")) for v in fields if isinstance(v, str)]
+    return " ".join([prefix, *safe])
 
 
 def main():
@@ -31,7 +47,7 @@ def main():
         with urllib.request.urlopen(request, timeout=120) as response:
             result = json.load(response)
     except urllib.error.HTTPError as error:
-        sys.exit("Quota exceeded. No retry." if error.code == 429 else f"Gemini HTTP {error.code}")
+        sys.exit(http_failure(error))
     except (OSError, ValueError):
         sys.exit("No usable Gemini response. No retry.")
     usage = result.get("usage") or {}
