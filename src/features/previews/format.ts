@@ -13,6 +13,20 @@ export function ordinal(n: number): string {
 export const dayLabel = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
 
+const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString()
+
+/** "Today, Sunday, January 3". A bare date means the league hasn't set the day and time. */
+export function gameDay(kickoff: string, now: Date): string {
+  if (!kickoff.includes('T')) return 'Day and time not set yet'
+  const day = new Date(kickoff)
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  const near = sameDay(day, now) ? 'Today, ' : sameDay(day, tomorrow) ? 'Tomorrow, ' : ''
+  return near + dayLabel(kickoff)
+}
+
+const ROUNDS: Record<string, string> = { WC: 'Wild card round', DIV: 'Divisional round', CON: 'Conference championships', SB: 'Super Bowl' }
+export const roundName = (type: string, week: number) => ROUNDS[type] ?? `Week ${week}`
+
 export const timeLabel = (iso: string) =>
   new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
 

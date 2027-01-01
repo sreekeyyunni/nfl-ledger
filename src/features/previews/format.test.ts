@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { edge, formatRecord, ordinal, recapHeadline } from './format'
+import { dayLabel, edge, formatRecord, gameDay, ordinal, recapHeadline } from './format'
 
 const game = { away: 'BAL', home: 'CIN', awayScore: 30, homeScore: 37, overtime: true, comeback: 7 }
 
@@ -24,4 +24,13 @@ it('only calls an edge when the ranks are well apart', () => {
   expect(edge(2, 25)).toBe('offense')
   expect(edge(30, 4)).toBe('defense')
   expect(edge(10, 15)).toBe('even')
+})
+
+it('names today, tomorrow and unset days', () => {
+  const now = new Date(2027, 0, 2, 9)
+  const at = (day: number) => new Date(2027, 0, day, 13).toISOString()
+  expect(gameDay(at(2), now)).toMatch(/^Today, /)
+  expect(gameDay(at(3), now)).toMatch(/^Tomorrow, /)
+  expect(gameDay(at(4), now)).toBe(dayLabel(at(4)))
+  expect(gameDay('2027-01-10', now)).toBe('Day and time not set yet')
 })
