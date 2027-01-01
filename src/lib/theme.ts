@@ -3,7 +3,7 @@ import { getTeam, luminance, TEAMS, textOn } from './teams.ts'
 
 /**
  * The visitor's favorite team, kept in their browser, and the brand tokens it sets.
- * With no team picked, the NFL defaults in tokens.css apply.
+ * With no team picked, the black, white and green defaults in tokens.css apply.
  */
 const KEY = 'cover-zero:team'
 
@@ -11,7 +11,7 @@ const KEY = 'cover-zero:team'
 const SECOND_LEADS_IN_DARK = new Set(['CHI', 'CLE', 'GB', 'LV', 'PIT', 'SEA'])
 
 /** The surface in each mode that is hardest to read against: --surface-2 in tokens.css. */
-export const HARDEST = { light: '#e9ecf1', dark: '#1e2530' }
+export const HARDEST = { light: '#efefec', dark: '#242424' }
 
 export function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
@@ -74,11 +74,12 @@ export function teamTokens(abbr: string): Record<string, string> {
     '--pop': both(p.pop), '--on-pop': textOnBoth(p.pop),
     '--band': p.band, '--on-band': textOn(p.band),
     '--band-pop': p.bandPop, '--on-band-pop': textOn(p.bandPop),
+    '--field': p.band, '--on-field': textOn(p.band),
   }
 }
 
 const TOKENS = Object.keys(teamTokens('BUF'))
-const DEFAULT_BAND = '#013369'
+const DEFAULT_BAND = '#0c0c0c'
 
 export function applyTheme(team: string | null) {
   const root = document.documentElement

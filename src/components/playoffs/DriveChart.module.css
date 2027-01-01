@@ -1,14 +1,18 @@
-.chart { --label: 6.5rem; --value: 3.25rem; }
+/* Drawn in the color of the text around it, so it works on the field or on the page */
+.chart { --label: 6.5rem; --value: 3.5rem; --yard: color-mix(in srgb, currentColor 36%, transparent); }
 .caption { font-weight: 600; margin-bottom: var(--s3); }
-.axis { position: relative; height: 1.5rem; margin: 0 var(--value) 0 var(--label); font-size: var(--text-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.axis { position: relative; height: 32px; margin: 0 var(--value) 0 var(--label); font: 800 var(--text-lg)/24px var(--font); font-stretch: 118%; font-variant-numeric: tabular-nums; }
 .axis span { position: absolute; transform: translateX(-50%); }
 .row { display: grid; grid-template-columns: var(--label) 1fr var(--value); align-items: center; }
-.name { font-weight: 600; font-size: var(--text-sm); white-space: nowrap; }
+.name { font-weight: 600; white-space: nowrap; }
+/* Yard lines, with hash marks between them */
 .track {
-  position: relative; height: 2.25rem;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%);
+  position: relative; height: 40px; border-left: 2px solid var(--yard);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--yard) calc(20% - 1px) 20%),
+    repeating-linear-gradient(90deg, transparent 0 calc(4% - 1px), var(--yard) calc(4% - 1px) 4%) 0 100% / 100% 4px no-repeat;
 }
-.bar { position: absolute; inset: calc(50% - 5px) auto auto 0; height: 10px; width: var(--x); background: var(--accent); transition: width 0.35s ease-out; }
-.tip { position: absolute; top: 50%; left: clamp(1.2rem, var(--x), calc(100% - 1.2rem)); transform: translate(-50%, -50%); transition: left 0.35s ease-out; display: flex; box-shadow: 0 0 0 2px var(--surface); border-radius: 3px; }
-.value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .chart { --label: 5.5rem; --value: 2.75rem; } .axis span:nth-child(odd) { display: none; } }
+.bar { position: absolute; inset: calc(50% - 4px) auto auto 0; height: 8px; width: var(--x); background: currentColor; transition: width 0.35s ease-out; }
+.tip { position: absolute; top: 50%; left: clamp(2rem, var(--x), calc(100% - 2rem)); transform: translate(-50%, -50%); transition: left 0.35s ease-out; display: flex; padding: 4px 4px 4px 8px; background: #fff; color: #0c0c0c; }
+.value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .chart { --label: 6rem; --value: 3rem; } .axis span:nth-child(odd) { display: none; } }

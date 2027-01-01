@@ -5,7 +5,7 @@
 .column { display: grid; gap: var(--s2); align-content: start; }
 .game { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .team, .bye {
-  display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 10px; width: 100%;
+  display: flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 8px; width: 100%;
   text-align: left; background: none; border: 0; font-size: var(--text-sm); font-weight: 600;
 }
 .team + .team { border-top: 1px solid var(--line); }
@@ -18,7 +18,7 @@ button.team:focus-visible { outline-offset: -3px; box-shadow: none; outline-colo
 .won { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .won .seed, .won .chance { color: inherit; }
 .lost .name { color: var(--ink-2); text-decoration: line-through; }
-.waiting { display: grid; align-items: center; min-height: 64px; padding: var(--s2) 10px; border: 1px dashed var(--line); border-radius: var(--radius); font-size: var(--text-xs); color: var(--ink-2); }
+.waiting { display: grid; align-items: center; min-height: 64px; padding: var(--s2) 8px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-2); }
 .final { align-self: center; }
 
 @media (min-width: 1060px) {
@@ -37,10 +37,10 @@ button.team:focus-visible { outline-offset: -3px; box-shadow: none; outline-colo
   .column .round { position: absolute; top: 0; }
   .final { text-align: center; }
   .final .team { text-align: left; }
-  .team, .bye { gap: 6px; padding: 0 7px; }
+  .team, .bye { gap: 8px; padding: 0 8px; }
   .team > :nth-child(2), .bye > :nth-child(2) { font-size: var(--text-xs); }
   /* Narrow columns: the chance sits under the name */
-  .team:has(.odds) { display: grid; grid-template-columns: 1ch auto 1fr; gap: 0 6px; align-content: center; align-items: center; }
+  .team:has(.odds) { display: grid; grid-template-columns: 1ch auto 1fr; gap: 0 8px; align-content: center; align-items: center; }
   .team:has(.odds) > :nth-child(-n + 2) { grid-row: span 2; }
   .odds { margin: 0; line-height: 1.1; }
   .team:has(.odds) .name { line-height: 1.2; }

@@ -26,13 +26,15 @@ export function FavoriteTeam({ outlook }: { outlook: OutlookData | null }) {
       {team && !picking
         ? <Mine team={team} outlook={outlook} onChange={() => { setPicking(true); stay() }} onClear={() => pick(null)} />
         : <>
-            <h2>Pick your team</h2>
-            <p>The site takes on its colors. We'll remember it on this device.</p>
+            <div>
+              <h2>Pick your team</h2>
+              <p>The site takes on its colors. We'll remember it on this device.</p>
+            </div>
             <ul className={css.teams}>
               {BY_ABBR.map((t) => (
                 <li key={t.abbr}>
                   <button type="button" title={`${t.city} ${t.name}`} aria-pressed={t.abbr === team} onClick={() => pick(t.abbr)}>
-                    <TeamBadge team={t.abbr} named />
+                    <TeamBadge team={t.abbr} stacked named />
                   </button>
                 </li>
               ))}
@@ -49,7 +51,7 @@ function Mine({ team, outlook, onChange, onClear }: {
   const o = outlook?.teams[team]
   const week = o && outlook.week !== null ? stake(team, o) : null
   return (
-    <div className={`card ${css.mine}`}>
+    <div className={css.mine}>
       <h2 className={css.who}><TeamBadge team={team} size="lg" /> <span><small>{t.city}</small>{t.name}</span></h2>
       {o && (
         <dl className={css.numbers}>
@@ -60,7 +62,7 @@ function Mine({ team, outlook, onChange, onClear }: {
       {o && <p className={css.week}>{[o.out.includes('berth') ? 'Out of the playoff race' : status(team, o), week && `Week ${outlook.week}: ${week}`].filter(Boolean).join('. ')}</p>}
       <div className={css.change}>
         <button type="button" className="button" onClick={onChange}>Change team</button>
-        <button type="button" className="button" onClick={onClear}>Use NFL colors</button>
+        <button type="button" className="button" onClick={onClear}>Use the default colors</button>
       </div>
     </div>
   )

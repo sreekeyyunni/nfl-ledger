@@ -5,7 +5,9 @@ import { DataNotice, TeamBadge } from '@/components'
 import type { StakesFile } from '@/features/final-stakes/stakes'
 import { formatRecord, roundName, type Record3 } from '@/features/previews/format'
 import type { Game, SeasonData } from '@/lib/nfl/types'
+import { kickoffLabel } from '@/lib/nfl/kickoff'
 import { getTeam } from '@/lib/teams'
+import { useFavoriteTeam } from '@/lib/theme'
 import { useData, type DataState } from '@/lib/useData'
 import css from './home.module.css'
 import { easternTime, nextDay } from './nextDay'
@@ -31,6 +33,7 @@ const nick = (team: string) => getTeam(team).name
 /** The first thing on the home page: the next day with games, biggest stakes first. */
 export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
   const now = useNow()
+  const favorite = useFavoriteTeam()
   const stakes = useData<StakesFile>('final-stakes')
   const previews = useData<{ previews: Preview[] }>('previews')
   // Loaded here too, so the cover doesn't change pictures in front of the reader
@@ -58,30 +61,42 @@ export function NextMatchups({ season }: { season: DataState<SeasonData> }) {
   const { type, week } = day.featured[0]
   const round = roundName(type, week)
   const ranked = day.rest.length > 0 && day.featured.some((g) => weights[g.id])
+  // A favorite team's game leads when it's one of the big ones; otherwise it gets its own line below
+  const plays = (g: Game) => g.away === favorite || g.home === favorite
+  const featured = [...day.featured].sort((a, b) => Number(plays(b)) - Number(plays(a)))
+  const mine = favorite && !featured.some(plays)
+    ? season.data.games.filter((g) => plays(g) && g.homeScore === null).sort((a, b) => a.week - b.week || a.kickoff.localeCompare(b.kickoff))[0]
+    : undefined
+  const rest = day.rest.filter((g) => g !== mine)
+  // With three games the first one leads; with one or two, each gets its pictures
+  const pictured = (i: number) => i === 0 || featured.length < 3
   return (
     <section className={css.next}>
       <header>
-        <div>
-          <h1>{day.when ?? round} {day.featured.length + day.rest.length === 1 ? 'matchup' : 'matchups'}</h1>
-          <p>{day.date ? `${day.date} · ${round}` : 'The league hasn’t set the days and times yet.'}</p>
-        </div>
-        <Showdown games={season.data.games} featured={day.featured[0]} />
+        <h1>{day.when ?? round} {day.featured.length + day.rest.length === 1 ? 'matchup' : 'matchups'}</h1>
+        <p>{day.date ? `${day.date} · ${round}` : 'The league hasn’t set the days and times yet.'}</p>
       </header>
-      {ranked && <h2>Highest stakes</h2>}
-      <ul className={css.big}>
-        {day.featured.map((g) => <Big key={g.id} g={g} note={notes.get(g.id)} now={now} />)}
+      {ranked && <h2 className="visually-hidden">Highest stakes</h2>}
+      <ul className={css.big} data-count={featured.length}>
+        {featured.map((g, i) => <Big key={g.id} g={g} note={notes.get(g.id)} now={now} pictured={pictured(i)} />)}
       </ul>
-      {day.rest.length > 0 && (
+      {mine && (
+        <>
+          <h2>Your team’s next game</h2>
+          <ul className={css.rest}><Small g={mine} note={notes.get(mine.id)} now={now} dated={!day.rest.includes(mine)} /></ul>
+        </>
+      )}
+      {rest.length > 0 && (
         <>
           <h2>{day.date ? `Also on ${day.date.split(',')[0]}` : 'The other games'}</h2>
           <ul className={css.rest}>
-            {day.rest.map((g) => <Small key={g.id} g={g} note={notes.get(g.id)} now={now} />)}
+            {rest.map((g) => <Small key={g.id} g={g} note={notes.get(g.id)} now={now} />)}
           </ul>
         </>
       )}
       <p className={css.foot}>
         <Link to="/previews">Read the full previews</Link>
-        {ranked && <span>Ranked by how often each result changes the playoff spots and seeds in our simulations.</span>}
+        {ranked && <span>The top {featured.length} are ranked by how often each result changes the playoff spots and seeds in our simulations.</span>}
       </p>
     </section>
   )
@@ -93,9 +108,10 @@ function when(g: Game, note: Preview | undefined, now: Date): string {
   return [easternTime(g.kickoff) ?? 'Time not set', note?.tv, started && 'Kicked off'].filter(Boolean).join(' · ')
 }
 
-function Big({ g, note, now }: { g: Game; note?: Preview; now: Date }) {
+function Big({ g, note, now, pictured }: { g: Game; note?: Preview; now: Date; pictured: boolean }) {
   return (
-    <li className="card">
+    <li>
+      {pictured && <Showdown game={g} />}
       <p className={css.when}>{when(g, note, now)}</p>
       {(['away', 'home'] as const).map((side) => (
         <p key={side} className={css.team}>
@@ -110,7 +126,7 @@ function Big({ g, note, now }: { g: Game; note?: Preview; now: Date }) {
   )
 }
 
-function Small({ g, note, now }: { g: Game; note?: Preview; now: Date }) {
+function Small({ g, note, now, dated }: { g: Game; note?: Preview; now: Date; dated?: boolean }) {
   const final = g.homeScore !== null
   return (
     <li>
@@ -118,7 +134,7 @@ function Small({ g, note, now }: { g: Game; note?: Preview; now: Date }) {
         <TeamBadge team={g.away} /> {nick(g.away)}{final && ` ${g.awayScore}`} <span>at</span>{' '}
         <TeamBadge team={g.home} /> {nick(g.home)}{final && ` ${g.homeScore}`}
       </p>
-      <p className={css.when}>{when(g, note, now)}</p>
+      <p className={css.when}>{dated ? kickoffLabel(g.kickoff) : when(g, note, now)}</p>
       {!final && note?.headline && <p className={css.line}>{note.headline}</p>}
     </li>
   )

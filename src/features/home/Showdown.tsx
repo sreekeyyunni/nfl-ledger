@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react'
-import { kickoffLabel } from '@/lib/nfl/kickoff'
-import type { Game } from '@/lib/nfl/types'
 import { getTeam } from '@/lib/teams'
-import { useFavoriteTeam } from '@/lib/theme'
+import type { Game } from '@/lib/nfl/types'
 import { useData } from '@/lib/useData'
 import { coverArt, type Art, type CoverData } from './coverArt'
 import css from './home.module.css'
@@ -17,41 +15,24 @@ function Portrait({ team, art }: { team: string; art?: Art }) {
   )
 }
 
-export function Showdown({ games, featured }: { games: Game[]; featured?: Game }) {
+/** The two teams in a game, side by side, with who is pictured and the photo credits. */
+export function Showdown({ game }: { game: Game }) {
   const cover = useData<CoverData>('cover')
-  const favorite = useFavoriteTeam()
-  const upcoming = games.filter(g => g.homeScore === null).sort((a, b) =>
-    a.week - b.week || a.kickoff.localeCompare(b.kickoff))
-  const game = favorite
-    ? upcoming.find(g => g.home === favorite || g.away === favorite)
-    : featured ?? upcoming[0]
-  const left = favorite ?? game?.away
-  const right = game && (game.home === left ? game.away : game.home)
-  if (!left) return <img className={css.fallback} src={`${import.meta.env.BASE_URL}covers/road.webp`} alt="" />
-  const stars = (game && cover.status === 'ready' && cover.data.games[game.id]) || {}
-  const leftArt = coverArt(left, stars[left])
-  const rightArt = right ? coverArt(right, stars[right]) : undefined
-  const shown = [leftArt, rightArt].filter((a) => a !== undefined)
-  const photos = shown.flatMap((a) => a.photo ? [a.photo] : [])
+  const stars = (cover.status === 'ready' && cover.data.games[game.id]) || {}
+  const art = [game.away, game.home].map((team) => ({ team, art: coverArt(team, stars[team]) }))
+  const shown = art.flatMap((a) => a.art ?? [])
+  const photos = shown.flatMap((a) => a.photo ?? [])
   return (
     <figure className={css.showdown}>
-      <div className={css.print}>
-        <Portrait team={left} art={leftArt} />
-        {right && <Portrait team={right} art={rightArt} />}
-      </div>
-      <figcaption>
-        {favorite && game && <span className={css.yours}>Your team’s next game</span>}
-        <strong>{getTeam(left).name}{right && ` ${left === game?.away ? 'at' : 'vs.'} ${getTeam(right).name}`}</strong>
-        {game && <span>{kickoffLabel(game.kickoff)}</span>}
-        {shown.length > 0 && <span className={css.pictured}>Pictured: {shown.map((a) => a.name).join(' and ')}</span>}
-        {photos.length > 0 && (
-          <span className={css.pictured}>
-            {photos.length > 1 ? 'Photos' : 'Photo'}: {photos.map((p, i) => (
-              <span key={p.source}>{i > 0 && '; '}<a href={p.source}>{p.by}</a>, <a href={p.licenseUrl}>{p.license}</a> (cropped)</span>
-            ))}
-          </span>
-        )}
-      </figcaption>
+      <div className={css.print}>{art.map((a) => <Portrait key={a.team} {...a} />)}</div>
+      {shown.length > 0 && (
+        <figcaption>
+          {shown.map((a) => a.name).join(' and ')}
+          {photos.length > 0 && <>. {photos.length > 1 ? 'Photos' : 'Photo'}: {photos.map((p, i) => (
+            <span key={p.source}>{i > 0 && '; '}<a href={p.source}>{p.by}</a>, <a href={p.licenseUrl}>{p.license}</a> (cropped)</span>
+          ))}</>}
+        </figcaption>
+      )}
     </figure>
   )
 }
