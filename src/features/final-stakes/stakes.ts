@@ -27,7 +27,6 @@ export interface GameStakes {
 
 export interface Rooting { game: Game; pick: string; over: string; gain: number }
 
-/** public/data/final-stakes.json */
 export interface Stakes {
   updatedAt: string
   runs: number
@@ -40,6 +39,12 @@ export interface Stakes {
   chances: Record<string, Record<Goal, number>>
   /** The first goal the last week can still swing for a team, and the results that help most */
   rooting: Record<string, { goal: Goal; chance: number; games: Rooting[] }>
+}
+
+/** public/data/final-stakes.json */
+export interface StakesFile extends Stakes {
+  /** How much each unplayed game in the next week and the last one decides, by game id */
+  weights: Record<string, number>
 }
 
 const TEAMS = TEAM_LIST.map((t) => t.abbr)
@@ -55,9 +60,10 @@ const reached = (f: Seeds): Record<Goal, string[]> => ({
 })
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((t) => b.includes(t))
 
-export function analyze(season: SeasonData, runs = 20000): Stakes {
+/** `week` is the last one unless you ask for another. */
+export function analyze(season: SeasonData, runs = 20000, week?: number): Stakes {
   const s = new Schedule(season.games)
-  const week = Math.max(...s.games.map((g) => g.week))
+  week ??= Math.max(...s.games.map((g) => g.week))
   const chance = gameChances(s, season)
   const open = [...s.final.keys()].filter((i) => s.final[i] === -1)
   const last = open.filter((i) => s.games[i].week === week)
@@ -139,6 +145,14 @@ export function analyze(season: SeasonData, runs = 20000): Stakes {
     before: open.length - last.length,
     done: s.games.filter((g) => g.week === week && g.homeScore !== null),
   }
+}
+
+/** How much each unplayed game in the next week decides, by game id, on the same scale as the last week's. */
+export function rankNext(season: SeasonData, last: Stakes, runs = 20000): Record<string, number> {
+  const open = season.games.filter((g) => g.type === 'REG' && g.homeScore === null).map((g) => g.week)
+  const week = Math.min(...open)
+  const next = open.length && week !== last.week ? analyze(season, runs, week).games : []
+  return Object.fromEntries([...next, ...last.games].map((g) => [g.game.id, weight(g)]))
 }
 
 /** A playoff spot matters most, then a division, then a bye, then seeding order. */

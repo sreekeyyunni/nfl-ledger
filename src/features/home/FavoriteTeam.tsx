@@ -52,12 +52,12 @@ function Mine({ team, outlook, onChange, onClear }: {
     <div className={`card ${css.mine}`}>
       <h2 className={css.who}><TeamBadge team={team} size="lg" /> <span><small>{t.city}</small>{t.name}</span></h2>
       {o && (
-        <dl className={css.odds}>
+        <dl className={css.numbers}>
           <div><dt>Playoffs</dt><dd>{percent(o.odds.berth)}</dd></div>
           <div><dt>Reach Super Bowl</dt><dd>{percent(o.odds.superBowl)}</dd></div>
         </dl>
       )}
-      {o && <p className={css.week}>{[o.out.includes('berth') ? 'Out of the playoff race' : status(team, o), week && `Week ${outlook.week}: ${week.text}`].filter(Boolean).join('. ')}</p>}
+      {o && <p className={css.week}>{[o.out.includes('berth') ? 'Out of the playoff race' : status(team, o), week && `Week ${outlook.week}: ${week}`].filter(Boolean).join('. ')}</p>}
       <div className={css.change}>
         <button type="button" className="button" onClick={onChange}>Change team</button>
         <button type="button" className="button" onClick={onClear}>Use NFL colors</button>
