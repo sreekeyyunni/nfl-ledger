@@ -1,0 +1,15 @@
+name: Film Room channel check
+# Confirms the chosen videos come from official channels. Uses no Gemini requests and no secrets.
+on:
+  push:
+    branches: [claude/project-thread-4vvewy]
+    paths: [scripts/film-room/films.json, .github/workflows/film-room-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B scripts/film-room/build.py --check

@@ -34,7 +34,8 @@ class FilmTest(unittest.TestCase):
             os.environ, GITHUB_ACTIONS='true', GEMINI_API_KEY='dummy'
         ), patch.object(build, 'WORK', Path(folder)), patch.object(
             build, 'DATA', Path(folder) / 'snapshot.json'
-        ), patch.object(build, 'load_game', return_value={}) as load, patch(
+        ), patch.object(build, 'official', return_value=True), \
+                patch.object(build, 'load_game', return_value={}) as load, patch(
             'urllib.request.urlopen', side_effect=urllib.error.HTTPError(
                 'url', 429, 'quota', {}, io.BytesIO(b'{"error":{"status":"RESOURCE_EXHAUSTED"}}'))
         ) as send:
@@ -42,7 +43,7 @@ class FilmTest(unittest.TestCase):
             old = json.dumps({'films': [{'video': a}]})
             build.DATA.write_text(old)
             build.main()
-            load.assert_called_once_with(build.FILMS[b][0])
+            load.assert_called_once_with(build.FILMS[b]['game'])
             send.assert_called_once()
             self.assertEqual(build.DATA.read_text(), old)
             build.DATA.write_text(json.dumps({'films': [{'video': a}, {'video': b}]}))
@@ -64,6 +65,23 @@ class FilmTest(unittest.TestCase):
 
     def test_two_films_fit_the_daily_request_limit(self):
         self.assertLessEqual(2 * (1 + build.MAX_CLIPS), 20)
+
+    def test_unofficial_channels_never_reach_gemini(self):
+        body = lambda handle: io.BytesIO(json.dumps(
+            {'title': 't', 'author_url': f'https://www.youtube.com/{handle}'}).encode())
+        with patch('urllib.request.urlopen', side_effect=[body('@nfl'), body('@FootballGameplays'), OSError()]):
+            self.assertEqual([build.official('x') for _ in range(3)], [True, False, False])
+
+    def test_turnovers_and_fourth_down_stops_are_candidates(self):
+        base = dict(game_id='g', play_type='run', penalty='0', interception='0', fumble='0', fumble_lost='0',
+                    down='1', yards_gained='5', touchdown='0', td_team='', sack='0', complete_pass='0',
+                    fourth_down_failed='0', passer_player_name='', receiver_player_name='', rusher_player_name='A.Back',
+                    qtr='4', time='01:49', posteam='BAL', defteam='CLE', posteam_score='20', defteam_score='13', ydstogo='10')
+        rows = [dict(base, play_id=i, **extra) for i, extra in enumerate((
+            {}, dict(fumble='1', fumble_lost='1', touchdown='1', td_team='CLE'), dict(fumble='1'),
+            dict(down='4', yards_gained='0', fourth_down_failed='1'), dict(touchdown='1', td_team='BAL')))]
+        self.assertEqual({k: v['result'] for k, v in build.candidates('g', rows).items()},
+                         {1: 'Fumble lost · defensive TD', 3: 'Stopped on 4th down', 4: 'Run · 5 yd · TD'})
 
     def test_pacing_waits_for_oldest_response_to_expire(self):
         with patch.object(build, 'recent', build.deque([(1, 150000), (9, 30000)])), \
