@@ -69,14 +69,14 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--on-band); }
 .menu-button { margin-left: auto; min-height: 48px; padding: 0 var(--s3); margin-right: calc(var(--s3) * -1); background: none; border: 0; color: inherit; font-weight: 600; }
 .site-header :focus-visible { outline-color: var(--on-band); box-shadow: none; }
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .site-nav { display: none; }
   .site-nav[data-open='true'] { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s3); padding: 0 var(--s4) var(--s5); }
   .site-nav a { border-top: 1px solid color-mix(in srgb, var(--on-band) 24%, transparent); }
   .site-nav a[aria-current='page'] { font-weight: 700; }
   .site-nav a[aria-current='page']::before { content: ''; width: 8px; height: 16px; margin-right: 8px; background: var(--band-pop); }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .menu-button { display: none; }
   .site-header__wrap { display: flex; align-items: center; justify-content: space-between; }
   .site-nav { display: flex; gap: var(--s5); padding-right: var(--s4); }
