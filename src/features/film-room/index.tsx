@@ -70,7 +70,7 @@ function Breakdown({ film }: { film: Film }) {
     <article className={css.film}>
       <header className={css.header}>
         <div>
-          <p className={css.eyebrow}>{year} season · {film.title}</p>
+          <p className={css.meta}>{year} season · {film.title}</p>
           <h2 className={css.line}>
             <span><TeamBadge team={away} /> {name(away)}</span>
             <span>vs.</span>
@@ -78,7 +78,7 @@ function Breakdown({ film }: { film: Film }) {
           </h2>
           <p>{film.summary}</p>
         </div>
-        <a className="button" href={url}>Watch NFL highlights ↗</a>
+        <a className="button" href={url}>Watch the highlights ↗</a>
       </header>
       <aside className={css.watch}>
         <strong>Week {week} · {name(visitor)} at {name(host)}</strong>
@@ -100,8 +100,8 @@ export function FilmRoomPage() {
         : !state.data?.films?.length ? <p className="notice" role="status">No film breakdowns are available this week.</p>
         : <>
           {state.data.films.map(film => <Breakdown key={film.video} film={film} />)}
-          <p className={css.meta}>Timestamps open the NFL’s original YouTube videos. Scores, downs and results come from nflverse. Confidence describes the AI’s interpretation of the footage.</p>
-          <UpdatedThrough at={state.data.updatedAt} source="nflverse · NFL on YouTube" />
+          <p className={css.meta}>Timestamps open the official NFL or team video on YouTube. Scores, downs and results come from nflverse. Confidence describes the AI’s interpretation of the footage.</p>
+          <UpdatedThrough at={state.data.updatedAt} source="nflverse · official YouTube highlights" />
         </>}
     </Page>
   )
