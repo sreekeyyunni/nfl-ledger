@@ -3,6 +3,7 @@ import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { kickoffLabel } from '@/lib/nfl/kickoff'
 import type { Game } from '@/lib/nfl/types'
 import { getTeam, TEAM_LIST } from '@/lib/teams'
+import { useFavoriteTeam } from '@/lib/theme'
 import { useData } from '@/lib/useData'
 import { goalText, pct, settles, writeBrief } from './brief'
 import type { GameStakes, Stakes, Swing } from './stakes'
@@ -98,7 +99,8 @@ function GameCard({ g }: { g: GameStakes }) {
 
 function RootFor({ s }: { s: Stakes }) {
   const [params, setParams] = useSearchParams()
-  const asked = params.get('team')?.toUpperCase() ?? ''
+  const favorite = useFavoriteTeam()
+  const asked = params.get('team')?.toUpperCase() ?? favorite ?? ''
   const team = TEAM_LIST.some((t) => t.abbr === asked) ? asked : s.games[0].own[0]?.team ?? Object.keys(s.rooting)[0] ?? TEAM_LIST[0].abbr
   const plan = s.rooting[team]
   const berth = s.chances[team].berth

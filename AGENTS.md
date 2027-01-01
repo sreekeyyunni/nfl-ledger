@@ -14,6 +14,7 @@ React, TypeScript and Vite, built to static files, with React Router. No backend
 | Shared components | `src/components/` |
 | Team names, colors, divisions | `src/lib/teams.ts` |
 | Design tokens | `src/styles/tokens.css` |
+| Favorite team and its colors | `src/lib/theme.ts` |
 
 Each feature exports one page component from `src/features/<name>/index.tsx`. The routes and
 menu already import it, so replace the placeholder and don't edit `src/app/`.
@@ -41,8 +42,13 @@ your pull request instead of copying or overriding it.
 
 - Use the tokens for color, type and space. Never hard-code a color, except team colors from
   `teams.ts`. Both light and dark themes come from the tokens; check both.
-- `--turf` is for actions. `--flag` (yellow) marks the one thing on a page to notice.
-- Headings use the condensed display face. Body text is never smaller than `--text-xs` (13px).
+- The default colors are NFL navy, red and white. Picking a favorite team on the home page swaps
+  the brand tokens for that team's colors (`src/lib/theme.ts`), so anything brand-colored must use them.
+- `--accent` is for links, selected states and bars. `--pop` marks the one thing on a page to
+  notice. On a `--band` background, use `--on-band` for text and `--band-pop` instead of `--pop`.
+- One font everywhere, Inter (`--font`), in three weights: 400 for text, 600 for emphasis, 800 for
+  headings and big numbers. Only page titles are heavier. Body text is never smaller than
+  `--text-xs` (13px).
 - Team badges, not logos: we don't have rights to the logos.
 - Design for a 390px phone first. Wide tables scroll inside their own container; the page never
   scrolls sideways. Touch targets are at least 44px.

@@ -136,7 +136,7 @@ function Play({ season, outlook }: { season: SeasonData; outlook: OutlookData })
         {left > 0
           ? <div className="notice">
               <p>{left === 1 ? 'One game is' : `${left} games are`} still unpicked, so the seeds can move. Pick {left === 1 ? 'it' : 'them'} to open the bracket.</p>
-              {!locked && <button className={`button button--flag ${css.unlock}`} onClick={() => fillGames(false)}>Let the favorites win the rest</button>}
+              {!locked && <button className={`button button--pop ${css.unlock}`} onClick={() => fillGames(false)}>Let the favorites win the rest</button>}
             </div>
           : <>
               {bracket.champion && <Champion key={bracket.champion} reveal={touched} team={bracket.champion} bracket={bracket} season={season.season} share={`/play?${encode(state, season.games)}`} />}

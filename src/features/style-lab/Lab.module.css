@@ -8,7 +8,7 @@
 .toolbar { flex-wrap: wrap; }
 .toolbar, .note, .stat { color: var(--ink-2); font-size: var(--text-sm); }
 .tabs { gap: var(--s1); }
-.controls { color: var(--ink-2); font-family: var(--font-display); }
+.controls { color: var(--ink-2); font-family: var(--font); }
 .picker {
   flex: 1;
   max-width: 50%;
@@ -26,20 +26,20 @@
   background: var(--surface);
   color: var(--ink);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 800;
   border: none;
   cursor: pointer;
 }
 .edge {
-  background: var(--field);
-  color: var(--on-field);
+  background: var(--band);
+  color: var(--on-band);
   border-radius: var(--radius);
   padding: var(--s4);
   gap: var(--s4);
 }
 .edge b {
-  background: var(--flag);
-  color: var(--on-flag);
+  background: var(--band-pop);
+  color: var(--on-band-pop);
   padding: var(--s1) var(--s2);
   font-size: var(--text-xs);
   text-transform: uppercase;
@@ -57,9 +57,9 @@
 }
 .row { row-gap: var(--s1); }
 .row h3 { grid-column: 1 / -1; }
-.row small { font: 600 var(--text-sm) var(--font-body); color: var(--turf); }
+.row small { font: 600 var(--text-sm) var(--font); color: var(--accent); }
 .score { font-variant-numeric: tabular-nums; }
-.score strong { font: 700 var(--text-xl) var(--font-display); color: var(--ink); }
+.score strong { font: 800 var(--text-xl) var(--font); color: var(--ink); }
 .score b { color: var(--ink); }
 .track {
   height: var(--s2);
@@ -67,11 +67,11 @@
   border-radius: var(--radius);
   margin: var(--s2) 0 var(--s1);
 }
-.track div { height: 100%; background: var(--turf); border-radius: inherit; }
+.track div { height: 100%; background: var(--accent); border-radius: inherit; }
 .title ~ .stat { display: grid; grid-template-columns: 1fr auto; align-items: center; }
 .title ~ .stat > span:first-child { font-weight: 600; color: var(--ink); }
 .title ~ .stat > span:last-child, .title ~ .stat .track { grid-column: 1 / -1; }
-.note summary { color: var(--turf); font-weight: 600; cursor: pointer; padding: var(--s3) 0; }
+.note summary { color: var(--accent); font-weight: 600; cursor: pointer; padding: var(--s3) 0; }
 .note p + p { margin-top: var(--s2); }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }

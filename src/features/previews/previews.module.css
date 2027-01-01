@@ -1,6 +1,6 @@
 .bar { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; justify-content: space-between; margin-bottom: var(--s5); }
 .tabs { display: flex; gap: var(--s2); }
-.tabs a[aria-current] { background: var(--turf); border-color: var(--turf); color: var(--on-turf); }
+.tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .day { margin-bottom: var(--s6); display: grid; gap: var(--s4); }
 .round { color: var(--ink-2); font-size: var(--text-lg); font-weight: 400; }
 .latest { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
@@ -13,7 +13,7 @@
 .stakes { background: var(--surface-2); border-radius: var(--radius); padding: var(--s3); font-size: var(--text-sm); }
 .stakes b { display: block; }
 .more { border-top: 1px solid var(--line); margin: 0 calc(var(--s4) * -1) calc(var(--s4) * -1); }
-.more summary { min-height: 48px; padding: var(--s3) var(--s4); font-weight: 600; color: var(--turf); cursor: pointer; }
+.more summary { min-height: 48px; padding: var(--s3) var(--s4); font-weight: 600; color: var(--accent); cursor: pointer; }
 .moreBody { display: grid; gap: var(--s4); padding: 0 var(--s4) var(--s4); }
 .moreBody h4 { margin: 0 0 var(--s1); font-size: var(--text-md); }
 .moreBody > :global(.button) { justify-self: start; }

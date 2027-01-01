@@ -1,13 +1,13 @@
 .bar { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; justify-content: space-between; margin-bottom: var(--s5); }
 .filters { display: flex; gap: var(--s2); }
-.filters button[aria-pressed='true'] { background: var(--turf); border-color: var(--turf); color: var(--on-turf); }
+.filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .team { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
 .team h2 { display: flex; align-items: center; gap: var(--s3); }
-.record, .pos { color: var(--ink-2); font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); }
+.record, .pos { color: var(--ink-2); font-family: var(--font); font-weight: 400; font-size: var(--text-sm); }
 .grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .card { display: grid; gap: var(--s3); align-content: space-between; grid-template-rows: auto 1fr auto; }
 .stats { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); }
 .stats dt { color: var(--ink-2); font-size: var(--text-xs); }
-.stats dd { margin: 0; font: 700 var(--text-lg)/1.1 var(--font-display); }
-.rank { display: block; font: 600 var(--text-xs)/1.4 var(--font-body); color: var(--good); }
+.stats dd { margin: 0; font: 800 var(--text-lg)/1.1 var(--font); }
+.rank { display: block; font: 600 var(--text-xs)/1.4 var(--font); color: var(--good); }
 .foot { color: var(--ink-2); font-size: var(--text-sm); }
