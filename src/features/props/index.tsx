@@ -70,7 +70,7 @@ export function PropsPage() {
             {data.games.map((g) => <option key={key(g)} value={key(g)}>{nick(g.away)} at {nick(g.home)}</option>)}
           </select>
         </label>
-        <p className={styles.quiet}>{dayLabel(game.kickoff)}, {timeLabel(game.kickoff)}</p>
+        <p className={styles.quiet}>{game.kickoff.includes('T') ? `${dayLabel(game.kickoff)}, ${timeLabel(game.kickoff)}` : 'Day and time not set yet'}</p>
         <p className={styles.legend}>
           <span><i className={styles.keyBand} /> Likely range</span>
           <span><i className={styles.keyTick} /> Projection</span>

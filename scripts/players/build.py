@@ -1,7 +1,7 @@
 """public/data/players.json: three players to watch on every team still in the race.
 
 Names and reasons are ours (picks.json). Every number comes from nflverse player stats.
-To drop an eliminated team, remove it from picks.json.
+Teams drop off by themselves once they're eliminated.
 """
 import pathlib
 import sys
@@ -38,15 +38,19 @@ def main():
     totals = pd.DataFrame({k: by[c].sum().sum(axis=1) for k, (_, c) in COLS.items()})
     ranks = totals.rank(ascending=False, method='min')
     played = by.week.nunique()
-    done = g[g.home_score.notna()]
+    done = nd.regular(g[g.home_score.notna()])
+    gone = nd.knocked_out(g)
 
     teams = []
     for team, picks in nd.curated('players/picks.json').items():
+        if team in gone:
+            continue
         players = []
         for name, pos, why in picks:
             m = roster[(roster.full_name == name) & (roster.team == team) & roster.position.isin(GROUP[pos])]
             if len(m) != 1:
-                sys.exit(f'{name} ({team} {pos}): expected one roster match, found {len(m)}')
+                print(f'{name} ({team} {pos}): expected one roster match, found {len(m)}. Left out.')
+                continue
             pid = m.gsis_id.iloc[0]
             keys = COVERAGE_LB if pos == 'LB' and totals.sacks.get(pid, 0) < 4 else SHOW[pos]
             stats = []

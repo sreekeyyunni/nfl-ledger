@@ -1,6 +1,7 @@
 """Shared nflverse loading for the previews, players and props scripts."""
 import json
 import pathlib
+import re
 import urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -38,13 +39,38 @@ def read(name):
 
 
 def games():
+    """Every game on the schedule, playoffs included. `kickoff` is a bare date until the league sets a time."""
     g = read('games.csv')
-    return g[(g.season == SEASON) & (g.game_type == 'REG')].copy()
+    g = g[g.season == SEASON].copy()
+    g['kickoff'] = [kickoff_iso(r) for r in g.itertuples()]
+    # Before Week 18 is scheduled, every game in it carries the same stand-in time
+    last = g.week == 18
+    if g[last].kickoff.nunique() == 1:
+        g.loc[last, 'kickoff'] = g[last].gameday
+    return g
 
 
-def player_weeks():
+def player_weeks(playoffs=False):
     p = read(f'stats_player_week_{SEASON}.csv')
-    return p[p.season_type == 'REG'].copy()
+    return p.copy() if playoffs else p[p.season_type == 'REG'].copy()
+
+
+def regular(g):
+    return g[g.game_type == 'REG']
+
+
+def knocked_out(g):
+    """Teams whose season is over: out of the race, or beaten in the playoffs."""
+    path = ROOT / 'public' / 'data' / 'outlook.json'
+    out = {t for t, o in json.loads(path.read_text())['teams'].items() if 'berth' in o['out']}
+    post = g[(g.game_type != 'REG') & g.home_score.notna()]
+    return out | {r.away_team if r.home_score > r.away_score else r.home_team for r in post.itertuples()}
+
+
+def teams():
+    """Abbreviation -> name, conf and div, read from the site's own list."""
+    rows = re.findall(r"row\('(\w+)', '[^']+', '([^']+)', '(\w+)', '(\w+)'", (ROOT / 'src/lib/teams.ts').read_text())
+    return {abbr: {'name': name, 'conf': conf, 'div': div} for abbr, name, conf, div in rows}
 
 
 def current_week(g):
@@ -54,6 +80,8 @@ def current_week(g):
 
 
 def kickoff_iso(row):
+    if not isinstance(row.gametime, str):
+        return row.gameday
     local = datetime.fromisoformat(f'{row.gameday}T{row.gametime}').replace(tzinfo=ZoneInfo('America/New_York'))
     return local.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
@@ -89,7 +117,9 @@ def availability(week):
         if notes['week'] == week and n['team'] not in official:
             out[n['id']] = {'status': n['status'], 'note': n['note'], 'source': n['source']}
     for r in inj[inj.report_status.notna()].itertuples():
-        status = {'Out': 'out', 'Doubtful': 'unlikely', 'Questionable': 'questionable'}[r.report_status]
+        status = {'Out': 'out', 'Doubtful': 'unlikely', 'Questionable': 'questionable'}.get(r.report_status)
+        if not status:
+            continue
         injury = r.report_primary_injury if isinstance(r.report_primary_injury, str) else 'not disclosed'
         out[r.gsis_id] = {'status': status, 'note': injury.capitalize()}
     roster = read(f'roster_{SEASON}.csv').drop_duplicates('gsis_id')

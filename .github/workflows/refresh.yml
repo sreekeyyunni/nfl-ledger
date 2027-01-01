@@ -6,6 +6,9 @@ on:
     - cron: '7,37 0-6 * * 0,1,2'
     # Once each morning for schedule and point-spread changes
     - cron: '17 12 * * *'
+    # Late morning for box scores, early evening for injury reports
+    - cron: '47 15 * * *'
+    - cron: '47 22 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,9 +34,23 @@ jobs:
           # Skip the commit when only the build time changed
           git diff --quiet -I '"updatedAt"' -- public/data/style-lab.json && git checkout -- public/data/style-lab.json
           python3 -B scripts/style-lab/test_build.py || { git checkout -- public/data/style-lab.json; exit 1; }
+      - name: Refresh previews, results, players and prop ideas
+        # Skipped on a game-day check that found no new score
+        # One failed script must not hold up scores; its page keeps the last good data.
+        continue-on-error: true
+        run: |
+          case '${{ github.event.schedule }}' in
+            '7,37 '*) git diff --quiet -- public/data/season.json && exit 0 ;;
+          esac
+          python3 -m pip install --quiet --break-system-packages 'pandas>=2.2,<4'
+          failed=0
+          for name in previews players props; do
+            python3 "scripts/$name/build.py" || { git checkout -- "public/data/$name.json"; failed=1; }
+          done
+          exit $failed
       - name: Commit if anything changed
         run: |
-          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json
+          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json public/data/previews.json public/data/players.json public/data/props.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

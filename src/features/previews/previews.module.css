@@ -1,7 +1,10 @@
 .bar { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; justify-content: space-between; margin-bottom: var(--s5); }
 .tabs { display: flex; gap: var(--s2); }
-.tabs button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .day { margin-bottom: var(--s6); display: grid; gap: var(--s4); }
+.round { color: var(--ink-2); font-size: var(--text-lg); font-weight: 400; }
+.latest { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
+.next { margin-bottom: var(--s5); }
 .games { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); align-items: start; }
 .game { display: grid; gap: var(--s3); align-content: start; }
 .meta, .quiet, .rec, .at, .sources { color: var(--ink-2); font-size: var(--text-sm); }

@@ -1,15 +1,17 @@
 """public/data/previews.json: this week's previews and recaps of finished games.
 
 Ranks, records, injuries, box scores and turning points come from nflverse. The headline, stakes,
-story and key matchups come from notes.json, which is hand-written for one week and ignored after it.
+story and key matchups come from notes.json when someone has written them for the week; auto.py writes
+them from the data otherwise. Hand-written headlines and stakes stop showing once newer results are in.
 """
+import json
 import pathlib
-import re
 import sys
 
 import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import auto  # noqa: E402
 import nfldata as nd  # noqa: E402
 
 UNITS = [('pass', 'Passing'), ('rush', 'Running'), ('explosive', 'Big plays'), ('sack', 'Protection vs. pass rush')]
@@ -112,51 +114,63 @@ def turning_points(pbp, names, nicknames):
     return sorted(({k: v for k, v in o.items() if k != 'i'} | {'_i': o['i']} for o in out), key=lambda o: o['_i'])
 
 
-def recap(row, pbp, weeks, names, nicknames, stories):
+def recap(row, pbp, weeks, names, teams, stories):
+    nicknames = {t: x['name'] for t, x in teams.items()}
     p = pbp[pbp.game_id == row.game_id].sort_values('play_id') if len(pbp) else pbp
     w = weeks[weeks.game_id == row.game_id]
-    if not len(p) or not len(w):
-        return None  # the score is in, but the play-by-play isn't yet
+    base = {'id': row.game_id, 'type': row.game_type, 'week': int(row.week), 'away': row.away_team, 'home': row.home_team, 'kickoff': row.kickoff,
+            'awayScore': int(row.away_score), 'homeScore': int(row.home_score), 'overtime': bool(row.overtime == 1),
+            'story': stories.get(row.game_id), 'comeback': 0, 'quarters': [], 'turning': [], 'leaders': None}
+    if not len(p) or set(w.team) != {row.away_team, row.home_team}:
+        return base  # the score is in, but the play-by-play and box score come overnight
     line, a0, h0 = [], 0, 0
     for q, x in p[p.qtr.notna()].groupby('qtr'):
         a, h = int(x.total_away_score.max()), int(x.total_home_score.max())
         line.append({'q': 'OT' if q > 4 else str(int(q)), 'away': a - a0, 'home': h - h0})
         a0, h0 = a, h
     if (a0, h0) != (int(row.away_score), int(row.home_score)):
-        sys.exit(f'{row.game_id}: quarter scores add to {a0}-{h0}, final is {row.away_score}-{row.home_score}')
+        print(f'{row.game_id}: quarter scores add to {a0}-{h0}, final is {row.away_score}-{row.home_score}. Showing the score alone.')
+        return base
     points = turning_points(p, names, nicknames)
     for t in points:
         del t['_i']
     lead = (p.total_home_score - p.total_away_score) * (1 if row.home_score > row.away_score else -1)
-    return {'id': row.game_id, 'week': int(row.week), 'away': row.away_team, 'home': row.home_team, 'kickoff': nd.kickoff_iso(row),
-            'awayScore': int(row.away_score), 'homeScore': int(row.home_score), 'overtime': bool(row.overtime == 1),
-            'story': stories.get(row.game_id),
+    winner = row.home_team if row.home_score > row.away_score else row.away_team
+    return {**base, 'story': base['story'] or auto.recap_story(row, p, auto.star_line(w, winner), teams),
             'comeback': int(max(0, -lead.min())), 'quarters': line, 'turning': points,
             'leaders': {'away': leaders(w, row.away_team), 'home': leaders(w, row.home_team)}}
 
 
 def main():
-    g, weeks = nd.games(), nd.player_weeks()
+    g, weeks = nd.games(), nd.player_weeks(playoffs=True)
     pbp = nd.read(f'play_by_play_{nd.SEASON}.csv.gz')
     week = nd.current_week(g)
     done = g[g.home_score.notna()]
+    season = nd.regular(done)  # records don't count playoff games
     status, missed = nd.availability(week), nd.practice_watch(week)
     roster = nd.read(f'roster_{nd.SEASON}.csv').drop_duplicates('gsis_id')
     names = dict(zip(roster.gsis_id, roster.full_name))
-    nicknames = dict(re.findall(r"row\('(\w+)', '[^']+', '([^']+)'", (nd.ROOT / 'src/lib/teams.ts').read_text()))
+    teams = nd.teams()
+    outlook = json.loads((nd.ROOT / 'public/data/outlook.json').read_text())
     ratings = nd.team_ratings(pbp)
     notes = nd.curated('previews/notes.json')
     by_game = {(n['away'], n['home']): n for n in notes['games']} if notes['week'] == week else {}
+    stale = bool((done.gameday >= notes['written']).any())
 
     previews = []
     for r in g[(g.week == week) & g.home_score.isna()].sort_values(['gameday', 'gametime']).itertuples():
         n = by_game.get((r.away_team, r.home_team), {})
+        headline, stakes = auto.stakes(r.game_type, r.away_team, r.home_team, outlook, week, teams)
+        if not stale:
+            headline, stakes = n.get('headline') or headline, n.get('stakes') or stakes
+        form = [auto.form(auto.results(done, t), teams[t]['name']) for t in (r.away_team, r.home_team)]
         past = done[((done.home_team == r.home_team) & (done.away_team == r.away_team)) | ((done.home_team == r.away_team) & (done.away_team == r.home_team))]
         previews.append({
-            'id': r.game_id, 'away': r.away_team, 'home': r.home_team, 'kickoff': nd.kickoff_iso(r),
-            'records': {'away': record(done, r.away_team), 'home': record(done, r.home_team)},
-            'tv': n.get('tv'), 'big': n.get('big', False), 'headline': n.get('headline'), 'stakes': n.get('stakes'),
-            'story': n.get('story'), 'matchups': n.get('matchups', []),
+            'id': r.game_id, 'away': r.away_team, 'home': r.home_team, 'kickoff': r.kickoff, 'type': r.game_type,
+            'records': {'away': record(season, r.away_team), 'home': record(season, r.home_team)},
+            'tv': n.get('tv'), 'headline': headline, 'stakes': stakes,
+            'story': n.get('story') or ' '.join(f for f in form if f) or None,
+            'matchups': n.get('matchups') or auto.matchups(ratings, r.away_team, r.home_team, teams),
             'units': {'away': unit_ranks(ratings, r.away_team, r.home_team), 'home': unit_ranks(ratings, r.home_team, r.away_team)},
             'overall': {t: {'off': int(ratings.at[t, 'off_epa_rank']), 'def': int(ratings.at[t, 'def_epa_rank'])} for t in (r.away_team, r.home_team)},
             'injuries': {'away': injuries(status, missed, r.away_team, roster, weeks, week), 'home': injuries(status, missed, r.home_team, roster, weeks, week)},
@@ -166,10 +180,10 @@ def main():
     if unused:
         sys.exit(f'notes.json names games that are not on the schedule: {unused}')
 
-    recaps = [recap(r, pbp, weeks, names, nicknames, notes.get('recaps', {})) for r in done[done.week >= week - 1].sort_values(['gameday', 'gametime'], ascending=False).itertuples()]
+    recaps = [recap(r, pbp, weeks, names, teams, notes.get('recaps', {})) for r in done[done.week >= week - 1].sort_values(['gameday', 'gametime'], ascending=False).itertuples()]
     nd.write('previews', {'updatedAt': nd.now_iso(), 'week': week, 'sources': notes['sources'] if by_game else [],
-                          'previews': previews, 'recaps': [r for r in recaps if r]})
-    pending = [r.game_id for r, c in zip(done[done.week >= week - 1].sort_values(['gameday', 'gametime'], ascending=False).itertuples(), recaps) if not c]
+                          'previews': previews, 'recaps': recaps})
+    pending = [r['id'] for r in recaps if not r['quarters']]
     if pending:
         print('score in, play-by-play pending:', pending)
 
