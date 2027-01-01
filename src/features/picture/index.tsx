@@ -47,7 +47,7 @@ function Picture({ season, outlook }: { season: SeasonData; outlook: OutlookData
       <section className={css.section}>
         <h2>{over ? 'The bracket' : 'If the season ended today'}</h2>
         <BracketView bracket={bracket} />
-        {!over && <p><Link className="button button--flag" to="/play">Play it out from here</Link></p>}
+        {!over && <p><Link className="button button--pop" to="/play">Play it out from here</Link></p>}
       </section>
 
       <section className={css.section}>

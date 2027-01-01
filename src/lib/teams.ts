@@ -60,11 +60,16 @@ export function getTeam(abbr: string): Team {
   return team
 }
 
-/** Black or white, whichever reads better on the team's color. */
-export function textOn(hex: string): string {
+/** How bright a color looks, from 0 (black) to 1 (white), by the WCAG formula. */
+export function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
   })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? '#000000' : '#ffffff'
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/** Black or white, whichever reads better on the team's color. */
+export function textOn(hex: string): string {
+  return luminance(hex) > 0.18 ? '#000000' : '#ffffff'
 }

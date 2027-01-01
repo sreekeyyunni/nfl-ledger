@@ -1,14 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import '@fontsource/barlow/400.css'
-import '@fontsource/barlow/500.css'
-import '@fontsource/barlow/600.css'
-import '@fontsource/barlow-condensed/600.css'
-import '@fontsource/barlow-condensed/700.css'
+import '@fontsource-variable/inter'
 import './styles/tokens.css'
 import './styles/base.css'
 import { App } from './app/App'
+import { applyTheme, favoriteTeam } from './lib/theme'
+
+applyTheme(favoriteTeam())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

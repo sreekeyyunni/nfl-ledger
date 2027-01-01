@@ -2,22 +2,13 @@ import { Link } from 'react-router'
 import { DataNotice, TeamBadge, UpdatedThrough } from '@/components'
 import { DriveChart } from '@/components/playoffs/DriveChart'
 import { kickoffLabel } from '@/lib/nfl/kickoff'
-import { goalName, percent, type OutlookData } from '@/lib/nfl/outlook'
+import type { OutlookData } from '@/lib/nfl/outlook'
 import type { Game, SeasonData } from '@/lib/nfl/types'
 import { getTeam } from '@/lib/teams'
 import { useData } from '@/lib/useData'
+import { FavoriteTeam } from './FavoriteTeam'
+import { stake } from './stake'
 import css from './home.module.css'
-
-/** What a team plays for this week: what a win locks up, or how far its chances move. */
-function stake(team: string, o: OutlookData['teams'][string]): { weight: number; text: string } | null {
-  const name = getTeam(team).name
-  const lock = (['top', 'division', 'berth'] as const).find((g) =>
-    o.clinch[g]?.some((set) => set.length === 1 && set[0].team === team && set[0].result === 'wins'))
-  const swing = o.swing ? o.swing.win - o.swing.loss : 0
-  if (lock) return { weight: swing + 0.5, text: `${name} clinch ${lock === 'berth' ? 'a playoff spot' : `the ${goalName(lock, team)}`} with a win` }
-  if (swing > 0.03) return { weight: swing, text: `${name} make it ${percent(o.swing!.win)} of the time with a win, ${percent(o.swing!.loss)} with a loss` }
-  return null
-}
 
 function Stakes({ season, outlook }: { season: SeasonData; outlook: OutlookData }) {
   const games = season.games
@@ -76,19 +67,20 @@ export function HomePage() {
           <h1>Who wins it all?</h1>
           <p>Pick the games left on the schedule. The seeds move as you go, and the bracket takes you to a champion.</p>
           <div className={css.actions}>
-            <Link className="button button--flag" to="/play">Play it out</Link>
-            <Link className="button" to="/picture">See the playoff picture</Link>
+            <Link className={`button ${css.go}`} to="/play">Play it out</Link>
+            <Link className={`button ${css.ghost}`} to="/picture">See the playoff picture</Link>
           </div>
         </div>
         {outlook.status === 'ready'
-          ? <div className="card">
+          ? <div className={`card ${css.chart}`}>
               <DriveChart rows={leaders} label="Chance to reach the Super Bowl" />
               <p className={`updated ${css.source}`}>
                 Our projection, from {outlook.data.sims.toLocaleString()} simulated finishes.
               </p>
             </div>
-          : <DataNotice status={outlook.status} what="the projections" />}
+          : <div className={css.chart}><DataNotice status={outlook.status} what="the projections" /></div>}
       </div>
+      <FavoriteTeam outlook={outlook.status === 'ready' ? outlook.data : null} />
       <Link className={css.feature} to="/final-stakes">
         <strong>The Final Stakes</strong>
         <span>Week 18, game by game: who's playing for a spot, a seed or nothing at all.</span>

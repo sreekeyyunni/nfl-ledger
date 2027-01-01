@@ -26,7 +26,7 @@ export function App() {
       <header className="site-header">
         <div className="site-header__wrap">
           <div className="site-header__bar">
-            <Link className="site-header__brand" to="/">Cover <span>Zero</span></Link>
+            <Link className="site-header__brand" to="/">Cover Zero</Link>
             <button className="menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
               {open ? 'Close' : 'Menu'}
             </button>
@@ -35,7 +35,6 @@ export function App() {
             {routes.map((r) => <NavLink key={r.path} to={r.path} end>{r.label}</NavLink>)}
           </nav>
         </div>
-        <div className="hash-marks" aria-hidden />
       </header>
       <main>
         <PageBoundary key={pathname}>
