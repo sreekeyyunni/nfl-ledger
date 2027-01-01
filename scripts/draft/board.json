@@ -1,0 +1,48 @@
+{
+  "asOf": "2027-01-01",
+  "boards": [
+    { "name": "CBS Sports", "url": "https://www.cbssports.com/nfl/draft/prospect-rankings/" },
+    { "name": "Draft Countdown", "url": "https://www.draftcountdown.com/rankings/2027-nfl-draft-big-board-top-175-prospect-rankings-updated/" },
+    { "name": "DraftTek", "url": "https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp" },
+    { "name": "ESPN", "url": "https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects" },
+    { "name": "Pro Football Network", "url": "https://www.profootballnetwork.com/nfl-draft-hq/big-board" },
+    { "name": "Sports Illustrated", "url": "https://www.si.com/nfl/2027-nfl-draft-top-50-prospects-after-college-football-regular-season" }
+  ],
+  "prospects": [
+    { "id": "smith", "name": "Jeremiah Smith", "pos": "WR", "school": "Ohio State", "ranks": [1, 1, 1, 1, 1, 1],
+      "status": "expected", "note": "Won the Heisman Trophy with 94 catches, 1,572 yards and 20 touchdowns this season." },
+    { "id": "simmons", "name": "Colin Simmons", "pos": "EDGE", "school": "Texas", "ranks": [9, 2, 2, 5, 2, 2],
+      "status": "undecided", "note": "Won the Lombardi Award with 10.5 sacks, and has 31.5 in three seasons." },
+    { "id": "mestemaker", "name": "Drew Mestemaker", "pos": "QB", "school": "Oklahoma State", "ranks": [3, 7, 4, 2, 7, 3],
+      "status": "declared", "note": "Threw for 3,926 yards and 34 touchdowns after transferring from North Texas." },
+    { "id": "moore", "name": "Leonard Moore", "pos": "CB", "school": "Notre Dame", "ranks": [2, 4, 3, 4, 4, 5],
+      "status": "undecided", "note": "A unanimous All-American two years running, with eight career interceptions." },
+    { "id": "becker", "name": "Charlie Becker", "pos": "WR", "school": "Indiana", "ranks": [5, 5, 5, 6, 3, 4],
+      "status": "declared", "note": "Caught 73 passes for 1,409 yards and 15 touchdowns this season." }
+  ],
+  "next": [
+    { "name": "Dylan Stewart", "pos": "EDGE", "school": "South Carolina", "ranks": [6, 3, 6, 14, 5, 6], "status": "declared" },
+    { "name": "CJ Carr", "pos": "QB", "school": "Notre Dame", "ranks": [7, 11, null, 3, 10, 10], "status": "undecided" }
+  ],
+  "needSources": [
+    { "name": "ESPN", "url": "https://www.espn.com/nfl/story/_/id/50726494/2027-nfl-offseason-needs-free-agency-draft-prospects" },
+    { "name": "Sports Illustrated", "url": "https://www.si.com/nfl/draft/onsi/news/2027-nfl-draft-order-3-biggest-roster-needs-for-every-top-10-team" },
+    { "name": "The Big Board", "url": "https://www.thebigboard.gg/nfl-team-needs-2027" },
+    { "name": "WalterFootball", "url": "https://walterfootball.com/draft2027.php" }
+  ],
+  "needs": {
+    "MIA": ["QB", "EDGE", "WR", "CB"],
+    "TEN": ["EDGE", "WR", "CB"],
+    "LAC": ["EDGE", "IOL", "WR", "CB"],
+    "NYJ": ["QB", "CB", "DT"],
+    "PHI": ["EDGE", "IOL", "S"],
+    "ARI": ["QB", "CB", "EDGE"],
+    "ATL": ["QB", "OT", "WR"],
+    "NO": ["EDGE", "CB", "IOL"],
+    "BAL": ["WR", "CB", "OT"],
+    "HOU": ["OT", "EDGE", "LB"],
+    "TB": ["EDGE", "DT", "WR"],
+    "LV": ["WR", "DT", "EDGE"],
+    "DAL": ["CB", "WR", "DT"]
+  }
+}
