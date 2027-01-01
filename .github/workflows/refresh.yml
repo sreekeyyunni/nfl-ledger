@@ -22,9 +22,18 @@ jobs:
           node-version: 22
       - run: npm run data:season
       - run: npm run data:stakes
+      - name: Refresh the style lab (mornings and manual runs)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 12 * * *'
+        # A late or incomplete stats feed must not hold up scores; the page keeps its last good data.
+        continue-on-error: true
+        run: |
+          python3 scripts/style-lab/build.py
+          # Skip the commit when only the build time changed
+          git diff --quiet -I '"updatedAt"' -- public/data/style-lab.json && git checkout -- public/data/style-lab.json
+          python3 -B scripts/style-lab/test_build.py || { git checkout -- public/data/style-lab.json; exit 1; }
       - name: Commit if anything changed
         run: |
-          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json
+          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
