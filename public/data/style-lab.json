@@ -1,0 +1,1481 @@
+{
+  "season": 2026,
+  "updatedAt": "2027-01-01T18:07:03+00:00",
+  "updatedThrough": "2026-12-31",
+  "chartedThrough": "2026-12-28",
+  "pressureThrough": "2026-12-28",
+  "teams": {
+    "ARI": {
+      "passRate": {
+        "value": 0.619048,
+        "rank": 10
+      },
+      "passEPA": {
+        "value": -0.093434,
+        "rank": 29
+      },
+      "passEPAAllowed": {
+        "value": 0.240142,
+        "rank": 32
+      },
+      "explosive": {
+        "value": 0.06455,
+        "rank": 31
+      },
+      "explosiveAllowed": {
+        "value": 0.093407,
+        "rank": 19
+      },
+      "playAction": {
+        "value": 0.158974,
+        "rank": 31
+      },
+      "blitz": {
+        "value": 0.33125,
+        "rank": 12
+      },
+      "pace": {
+        "value": 29.759287,
+        "rank": 6
+      },
+      "runEPA": {
+        "value": -0.042075,
+        "rank": 16
+      },
+      "runEPAAllowed": {
+        "value": -0.04437,
+        "rank": 13
+      },
+      "pressure": {
+        "value": 0.18125,
+        "rank": 30
+      }
+    },
+    "ATL": {
+      "passRate": {
+        "value": 0.585698,
+        "rank": 21
+      },
+      "passEPA": {
+        "value": -0.137998,
+        "rank": 31
+      },
+      "passEPAAllowed": {
+        "value": 0.107235,
+        "rank": 26
+      },
+      "explosive": {
+        "value": 0.088536,
+        "rank": 12
+      },
+      "explosiveAllowed": {
+        "value": 0.101387,
+        "rank": 27
+      },
+      "playAction": {
+        "value": 0.205426,
+        "rank": 22
+      },
+      "blitz": {
+        "value": 0.26422,
+        "rank": 25
+      },
+      "pace": {
+        "value": 31.342995,
+        "rank": 18
+      },
+      "runEPA": {
+        "value": -0.007683,
+        "rank": 12
+      },
+      "runEPAAllowed": {
+        "value": -0.039901,
+        "rank": 14
+      },
+      "pressure": {
+        "value": 0.236697,
+        "rank": 8
+      }
+    },
+    "BAL": {
+      "passRate": {
+        "value": 0.575726,
+        "rank": 22
+      },
+      "passEPA": {
+        "value": 0.015418,
+        "rank": 21
+      },
+      "passEPAAllowed": {
+        "value": 0.059475,
+        "rank": 20
+      },
+      "explosive": {
+        "value": 0.10166,
+        "rank": 4
+      },
+      "explosiveAllowed": {
+        "value": 0.071636,
+        "rank": 5
+      },
+      "playAction": {
+        "value": 0.261538,
+        "rank": 9
+      },
+      "blitz": {
+        "value": 0.296741,
+        "rank": 16
+      },
+      "pace": {
+        "value": 32.311728,
+        "rank": 26
+      },
+      "runEPA": {
+        "value": -0.048564,
+        "rank": 18
+      },
+      "runEPAAllowed": {
+        "value": -0.047854,
+        "rank": 11
+      },
+      "pressure": {
+        "value": 0.233276,
+        "rank": 13
+      }
+    },
+    "BUF": {
+      "passRate": {
+        "value": 0.563636,
+        "rank": 28
+      },
+      "passEPA": {
+        "value": 0.200347,
+        "rank": 2
+      },
+      "passEPAAllowed": {
+        "value": 0.03863,
+        "rank": 16
+      },
+      "explosive": {
+        "value": 0.109091,
+        "rank": 2
+      },
+      "explosiveAllowed": {
+        "value": 0.095445,
+        "rank": 22
+      },
+      "playAction": {
+        "value": 0.237192,
+        "rank": 13
+      },
+      "blitz": {
+        "value": 0.334443,
+        "rank": 10
+      },
+      "pace": {
+        "value": 31.365672,
+        "rank": 20
+      },
+      "runEPA": {
+        "value": 0.03551,
+        "rank": 4
+      },
+      "runEPAAllowed": {
+        "value": -0.017629,
+        "rank": 25
+      },
+      "pressure": {
+        "value": 0.229617,
+        "rank": 16
+      }
+    },
+    "CAR": {
+      "passRate": {
+        "value": 0.607803,
+        "rank": 14
+      },
+      "passEPA": {
+        "value": 0.113462,
+        "rank": 9
+      },
+      "passEPAAllowed": {
+        "value": 0.026061,
+        "rank": 14
+      },
+      "explosive": {
+        "value": 0.097536,
+        "rank": 7
+      },
+      "explosiveAllowed": {
+        "value": 0.087093,
+        "rank": 16
+      },
+      "playAction": {
+        "value": 0.27027,
+        "rank": 7
+      },
+      "blitz": {
+        "value": 0.27907,
+        "rank": 20
+      },
+      "pace": {
+        "value": 28.734286,
+        "rank": 2
+      },
+      "runEPA": {
+        "value": 0.035698,
+        "rank": 3
+      },
+      "runEPAAllowed": {
+        "value": 0.000888,
+        "rank": 28
+      },
+      "pressure": {
+        "value": 0.20598,
+        "rank": 25
+      }
+    },
+    "CHI": {
+      "passRate": {
+        "value": 0.572289,
+        "rank": 24
+      },
+      "passEPA": {
+        "value": 0.078216,
+        "rank": 13
+      },
+      "passEPAAllowed": {
+        "value": -0.023825,
+        "rank": 8
+      },
+      "explosive": {
+        "value": 0.090361,
+        "rank": 10
+      },
+      "explosiveAllowed": {
+        "value": 0.094186,
+        "rank": 20
+      },
+      "playAction": {
+        "value": 0.331579,
+        "rank": 1
+      },
+      "blitz": {
+        "value": 0.314545,
+        "rank": 13
+      },
+      "pace": {
+        "value": 31.326843,
+        "rank": 17
+      },
+      "runEPA": {
+        "value": 0.0068,
+        "rank": 11
+      },
+      "runEPAAllowed": {
+        "value": -0.025904,
+        "rank": 20
+      },
+      "pressure": {
+        "value": 0.250909,
+        "rank": 4
+      }
+    },
+    "CIN": {
+      "passRate": {
+        "value": 0.664622,
+        "rank": 1
+      },
+      "passEPA": {
+        "value": 0.18184,
+        "rank": 3
+      },
+      "passEPAAllowed": {
+        "value": 0.063911,
+        "rank": 23
+      },
+      "explosive": {
+        "value": 0.09407,
+        "rank": 9
+      },
+      "explosiveAllowed": {
+        "value": 0.112474,
+        "rank": 32
+      },
+      "playAction": {
+        "value": 0.145763,
+        "rank": 32
+      },
+      "blitz": {
+        "value": 0.201049,
+        "rank": 32
+      },
+      "pace": {
+        "value": 32.116046,
+        "rank": 25
+      },
+      "runEPA": {
+        "value": -0.04205,
+        "rank": 15
+      },
+      "runEPAAllowed": {
+        "value": -0.01868,
+        "rank": 24
+      },
+      "pressure": {
+        "value": 0.236014,
+        "rank": 10
+      }
+    },
+    "CLE": {
+      "passRate": {
+        "value": 0.636166,
+        "rank": 5
+      },
+      "passEPA": {
+        "value": 0.009708,
+        "rank": 22
+      },
+      "passEPAAllowed": {
+        "value": -0.002322,
+        "rank": 12
+      },
+      "explosive": {
+        "value": 0.077342,
+        "rank": 27
+      },
+      "explosiveAllowed": {
+        "value": 0.105946,
+        "rank": 31
+      },
+      "playAction": {
+        "value": 0.207192,
+        "rank": 21
+      },
+      "blitz": {
+        "value": 0.291071,
+        "rank": 19
+      },
+      "pace": {
+        "value": 31.5072,
+        "rank": 21
+      },
+      "runEPA": {
+        "value": -0.096833,
+        "rank": 26
+      },
+      "runEPAAllowed": {
+        "value": -0.051322,
+        "rank": 9
+      },
+      "pressure": {
+        "value": 0.242857,
+        "rank": 7
+      }
+    },
+    "DAL": {
+      "passRate": {
+        "value": 0.626305,
+        "rank": 7
+      },
+      "passEPA": {
+        "value": 0.160259,
+        "rank": 5
+      },
+      "passEPAAllowed": {
+        "value": 0.174471,
+        "rank": 29
+      },
+      "explosive": {
+        "value": 0.083507,
+        "rank": 18
+      },
+      "explosiveAllowed": {
+        "value": 0.104121,
+        "rank": 29
+      },
+      "playAction": {
+        "value": 0.235,
+        "rank": 14
+      },
+      "blitz": {
+        "value": 0.240234,
+        "rank": 29
+      },
+      "pace": {
+        "value": 29.184814,
+        "rank": 3
+      },
+      "runEPA": {
+        "value": 0.01828,
+        "rank": 7
+      },
+      "runEPAAllowed": {
+        "value": 0.062359,
+        "rank": 32
+      },
+      "pressure": {
+        "value": 0.246094,
+        "rank": 6
+      }
+    },
+    "DEN": {
+      "passRate": {
+        "value": 0.605322,
+        "rank": 15
+      },
+      "passEPA": {
+        "value": 0.028243,
+        "rank": 20
+      },
+      "passEPAAllowed": {
+        "value": 0.015741,
+        "rank": 13
+      },
+      "explosive": {
+        "value": 0.079823,
+        "rank": 25
+      },
+      "explosiveAllowed": {
+        "value": 0.084375,
+        "rank": 12
+      },
+      "playAction": {
+        "value": 0.239927,
+        "rank": 12
+      },
+      "blitz": {
+        "value": 0.352542,
+        "rank": 6
+      },
+      "pace": {
+        "value": 30.846154,
+        "rank": 13
+      },
+      "runEPA": {
+        "value": -0.033364,
+        "rank": 13
+      },
+      "runEPAAllowed": {
+        "value": -0.037969,
+        "rank": 15
+      },
+      "pressure": {
+        "value": 0.250847,
+        "rank": 5
+      }
+    },
+    "DET": {
+      "passRate": {
+        "value": 0.56059,
+        "rank": 29
+      },
+      "passEPA": {
+        "value": 0.173396,
+        "rank": 4
+      },
+      "passEPAAllowed": {
+        "value": 0.046612,
+        "rank": 17
+      },
+      "explosive": {
+        "value": 0.109589,
+        "rank": 1
+      },
+      "explosiveAllowed": {
+        "value": 0.08046,
+        "rank": 11
+      },
+      "playAction": {
+        "value": 0.306391,
+        "rank": 3
+      },
+      "blitz": {
+        "value": 0.276336,
+        "rank": 22
+      },
+      "pace": {
+        "value": 31.313584,
+        "rank": 16
+      },
+      "runEPA": {
+        "value": 0.03036,
+        "rank": 5
+      },
+      "runEPAAllowed": {
+        "value": -0.030981,
+        "rank": 17
+      },
+      "pressure": {
+        "value": 0.229008,
+        "rank": 17
+      }
+    },
+    "GB": {
+      "passRate": {
+        "value": 0.637989,
+        "rank": 3
+      },
+      "passEPA": {
+        "value": 0.135053,
+        "rank": 6
+      },
+      "passEPAAllowed": {
+        "value": -0.003618,
+        "rank": 11
+      },
+      "explosive": {
+        "value": 0.098324,
+        "rank": 5
+      },
+      "explosiveAllowed": {
+        "value": 0.074035,
+        "rank": 8
+      },
+      "playAction": {
+        "value": 0.185639,
+        "rank": 27
+      },
+      "blitz": {
+        "value": 0.388788,
+        "rank": 4
+      },
+      "pace": {
+        "value": 30.031008,
+        "rank": 8
+      },
+      "runEPA": {
+        "value": -0.123292,
+        "rank": 30
+      },
+      "runEPAAllowed": {
+        "value": -0.028288,
+        "rank": 18
+      },
+      "pressure": {
+        "value": 0.216998,
+        "rank": 19
+      }
+    },
+    "HOU": {
+      "passRate": {
+        "value": 0.64,
+        "rank": 2
+      },
+      "passEPA": {
+        "value": 0.083977,
+        "rank": 11
+      },
+      "passEPAAllowed": {
+        "value": -0.016842,
+        "rank": 10
+      },
+      "explosive": {
+        "value": 0.083158,
+        "rank": 19
+      },
+      "explosiveAllowed": {
+        "value": 0.089422,
+        "rank": 18
+      },
+      "playAction": {
+        "value": 0.202303,
+        "rank": 23
+      },
+      "blitz": {
+        "value": 0.264259,
+        "rank": 24
+      },
+      "pace": {
+        "value": 31.351632,
+        "rank": 19
+      },
+      "runEPA": {
+        "value": -0.123902,
+        "rank": 32
+      },
+      "runEPAAllowed": {
+        "value": -0.025585,
+        "rank": 21
+      },
+      "pressure": {
+        "value": 0.250951,
+        "rank": 3
+      }
+    },
+    "IND": {
+      "passRate": {
+        "value": 0.571123,
+        "rank": 25
+      },
+      "passEPA": {
+        "value": -0.159108,
+        "rank": 32
+      },
+      "passEPAAllowed": {
+        "value": 0.052855,
+        "rank": 18
+      },
+      "explosive": {
+        "value": 0.082353,
+        "rank": 23
+      },
+      "explosiveAllowed": {
+        "value": 0.104358,
+        "rank": 30
+      },
+      "playAction": {
+        "value": 0.282772,
+        "rank": 5
+      },
+      "blitz": {
+        "value": 0.206478,
+        "rank": 31
+      },
+      "pace": {
+        "value": 32.09538,
+        "rank": 24
+      },
+      "runEPA": {
+        "value": 0.01668,
+        "rank": 8
+      },
+      "runEPAAllowed": {
+        "value": 0.012285,
+        "rank": 29
+      },
+      "pressure": {
+        "value": 0.216599,
+        "rank": 20
+      }
+    },
+    "JAX": {
+      "passRate": {
+        "value": 0.54355,
+        "rank": 31
+      },
+      "passEPA": {
+        "value": 0.112761,
+        "rank": 10
+      },
+      "passEPAAllowed": {
+        "value": -0.073816,
+        "rank": 3
+      },
+      "explosive": {
+        "value": 0.089305,
+        "rank": 11
+      },
+      "explosiveAllowed": {
+        "value": 0.072153,
+        "rank": 6
+      },
+      "playAction": {
+        "value": 0.251521,
+        "rank": 11
+      },
+      "blitz": {
+        "value": 0.333333,
+        "rank": 11
+      },
+      "pace": {
+        "value": 33.247649,
+        "rank": 32
+      },
+      "runEPA": {
+        "value": 0.008597,
+        "rank": 10
+      },
+      "runEPAAllowed": {
+        "value": -0.171479,
+        "rank": 1
+      },
+      "pressure": {
+        "value": 0.233677,
+        "rank": 12
+      }
+    },
+    "KC": {
+      "passRate": {
+        "value": 0.598477,
+        "rank": 17
+      },
+      "passEPA": {
+        "value": 0.120228,
+        "rank": 7
+      },
+      "passEPAAllowed": {
+        "value": -0.086931,
+        "rank": 1
+      },
+      "explosive": {
+        "value": 0.095756,
+        "rank": 8
+      },
+      "explosiveAllowed": {
+        "value": 0.065875,
+        "rank": 3
+      },
+      "playAction": {
+        "value": 0.285455,
+        "rank": 4
+      },
+      "blitz": {
+        "value": 0.276673,
+        "rank": 21
+      },
+      "pace": {
+        "value": 30.439577,
+        "rank": 10
+      },
+      "runEPA": {
+        "value": 0.04748,
+        "rank": 2
+      },
+      "runEPAAllowed": {
+        "value": -0.090136,
+        "rank": 4
+      },
+      "pressure": {
+        "value": 0.209765,
+        "rank": 23
+      }
+    },
+    "LA": {
+      "passRate": {
+        "value": 0.570093,
+        "rank": 26
+      },
+      "passEPA": {
+        "value": 0.054342,
+        "rank": 16
+      },
+      "passEPAAllowed": {
+        "value": -0.026441,
+        "rank": 7
+      },
+      "explosive": {
+        "value": 0.083074,
+        "rank": 21
+      },
+      "explosiveAllowed": {
+        "value": 0.074505,
+        "rank": 9
+      },
+      "playAction": {
+        "value": 0.269581,
+        "rank": 8
+      },
+      "blitz": {
+        "value": 0.291262,
+        "rank": 18
+      },
+      "pace": {
+        "value": 31.586156,
+        "rank": 22
+      },
+      "runEPA": {
+        "value": 0.057419,
+        "rank": 1
+      },
+      "runEPAAllowed": {
+        "value": -0.069466,
+        "rank": 6
+      },
+      "pressure": {
+        "value": 0.176699,
+        "rank": 31
+      }
+    },
+    "LAC": {
+      "passRate": {
+        "value": 0.599338,
+        "rank": 16
+      },
+      "passEPA": {
+        "value": -0.093853,
+        "rank": 30
+      },
+      "passEPAAllowed": {
+        "value": 0.091323,
+        "rank": 25
+      },
+      "explosive": {
+        "value": 0.077263,
+        "rank": 28
+      },
+      "explosiveAllowed": {
+        "value": 0.09436,
+        "rank": 21
+      },
+      "playAction": {
+        "value": 0.219153,
+        "rank": 18
+      },
+      "blitz": {
+        "value": 0.269155,
+        "rank": 23
+      },
+      "pace": {
+        "value": 30.374224,
+        "rank": 9
+      },
+      "runEPA": {
+        "value": -0.121409,
+        "rank": 29
+      },
+      "runEPAAllowed": {
+        "value": -0.021319,
+        "rank": 23
+      },
+      "pressure": {
+        "value": 0.200393,
+        "rank": 28
+      }
+    },
+    "LV": {
+      "passRate": {
+        "value": 0.61879,
+        "rank": 11
+      },
+      "passEPA": {
+        "value": 0.070218,
+        "rank": 14
+      },
+      "passEPAAllowed": {
+        "value": 0.162746,
+        "rank": 28
+      },
+      "explosive": {
+        "value": 0.084233,
+        "rank": 17
+      },
+      "explosiveAllowed": {
+        "value": 0.10307,
+        "rank": 28
+      },
+      "playAction": {
+        "value": 0.256545,
+        "rank": 10
+      },
+      "blitz": {
+        "value": 0.31028,
+        "rank": 14
+      },
+      "pace": {
+        "value": 29.952959,
+        "rank": 7
+      },
+      "runEPA": {
+        "value": -0.1236,
+        "rank": 31
+      },
+      "runEPAAllowed": {
+        "value": -0.009401,
+        "rank": 27
+      },
+      "pressure": {
+        "value": 0.231776,
+        "rank": 15
+      }
+    },
+    "MIA": {
+      "passRate": {
+        "value": 0.597877,
+        "rank": 18
+      },
+      "passEPA": {
+        "value": -0.089355,
+        "rank": 28
+      },
+      "passEPAAllowed": {
+        "value": 0.174517,
+        "rank": 30
+      },
+      "explosive": {
+        "value": 0.086085,
+        "rank": 15
+      },
+      "explosiveAllowed": {
+        "value": 0.097973,
+        "rank": 24
+      },
+      "playAction": {
+        "value": 0.22288,
+        "rank": 16
+      },
+      "blitz": {
+        "value": 0.230444,
+        "rank": 30
+      },
+      "pace": {
+        "value": 30.528205,
+        "rank": 11
+      },
+      "runEPA": {
+        "value": -0.103088,
+        "rank": 27
+      },
+      "runEPAAllowed": {
+        "value": -0.024949,
+        "rank": 22
+      },
+      "pressure": {
+        "value": 0.221987,
+        "rank": 18
+      }
+    },
+    "MIN": {
+      "passRate": {
+        "value": 0.610056,
+        "rank": 13
+      },
+      "passEPA": {
+        "value": -0.057746,
+        "rank": 24
+      },
+      "passEPAAllowed": {
+        "value": -0.080461,
+        "rank": 2
+      },
+      "explosive": {
+        "value": 0.087151,
+        "rank": 14
+      },
+      "explosiveAllowed": {
+        "value": 0.085352,
+        "rank": 13
+      },
+      "playAction": {
+        "value": 0.313187,
+        "rank": 2
+      },
+      "blitz": {
+        "value": 0.672764,
+        "rank": 1
+      },
+      "pace": {
+        "value": 32.502439,
+        "rank": 28
+      },
+      "runEPA": {
+        "value": -0.079784,
+        "rank": 23
+      },
+      "runEPAAllowed": {
+        "value": -0.033724,
+        "rank": 16
+      },
+      "pressure": {
+        "value": 0.317073,
+        "rank": 1
+      }
+    },
+    "NE": {
+      "passRate": {
+        "value": 0.590857,
+        "rank": 20
+      },
+      "passEPA": {
+        "value": 0.058743,
+        "rank": 15
+      },
+      "passEPAAllowed": {
+        "value": 0.080439,
+        "rank": 24
+      },
+      "explosive": {
+        "value": 0.088,
+        "rank": 13
+      },
+      "explosiveAllowed": {
+        "value": 0.099567,
+        "rank": 26
+      },
+      "playAction": {
+        "value": 0.187621,
+        "rank": 26
+      },
+      "blitz": {
+        "value": 0.341463,
+        "rank": 8
+      },
+      "pace": {
+        "value": 31.261011,
+        "rank": 15
+      },
+      "runEPA": {
+        "value": -0.08,
+        "rank": 24
+      },
+      "runEPAAllowed": {
+        "value": -0.050932,
+        "rank": 10
+      },
+      "pressure": {
+        "value": 0.210131,
+        "rank": 22
+      }
+    },
+    "NO": {
+      "passRate": {
+        "value": 0.63627,
+        "rank": 4
+      },
+      "passEPA": {
+        "value": 0.030439,
+        "rank": 19
+      },
+      "passEPAAllowed": {
+        "value": 0.029095,
+        "rank": 15
+      },
+      "explosive": {
+        "value": 0.07582,
+        "rank": 29
+      },
+      "explosiveAllowed": {
+        "value": 0.096567,
+        "rank": 23
+      },
+      "playAction": {
+        "value": 0.191626,
+        "rank": 25
+      },
+      "blitz": {
+        "value": 0.342803,
+        "rank": 7
+      },
+      "pace": {
+        "value": 29.216901,
+        "rank": 4
+      },
+      "runEPA": {
+        "value": -0.086965,
+        "rank": 25
+      },
+      "runEPAAllowed": {
+        "value": 0.02219,
+        "rank": 31
+      },
+      "pressure": {
+        "value": 0.206439,
+        "rank": 24
+      }
+    },
+    "NYG": {
+      "passRate": {
+        "value": 0.594092,
+        "rank": 19
+      },
+      "passEPA": {
+        "value": 0.041837,
+        "rank": 17
+      },
+      "passEPAAllowed": {
+        "value": 0.061628,
+        "rank": 22
+      },
+      "explosive": {
+        "value": 0.083151,
+        "rank": 20
+      },
+      "explosiveAllowed": {
+        "value": 0.086957,
+        "rank": 15
+      },
+      "playAction": {
+        "value": 0.195212,
+        "rank": 24
+      },
+      "blitz": {
+        "value": 0.376648,
+        "rank": 5
+      },
+      "pace": {
+        "value": 31.805994,
+        "rank": 23
+      },
+      "runEPA": {
+        "value": -0.056354,
+        "rank": 20
+      },
+      "runEPAAllowed": {
+        "value": -0.054689,
+        "rank": 8
+      },
+      "pressure": {
+        "value": 0.216573,
+        "rank": 21
+      }
+    },
+    "NYJ": {
+      "passRate": {
+        "value": 0.554945,
+        "rank": 30
+      },
+      "passEPA": {
+        "value": 0.082149,
+        "rank": 12
+      },
+      "passEPAAllowed": {
+        "value": 0.056981,
+        "rank": 19
+      },
+      "explosive": {
+        "value": 0.097802,
+        "rank": 6
+      },
+      "explosiveAllowed": {
+        "value": 0.085938,
+        "rank": 14
+      },
+      "playAction": {
+        "value": 0.213861,
+        "rank": 20
+      },
+      "blitz": {
+        "value": 0.335283,
+        "rank": 9
+      },
+      "pace": {
+        "value": 32.413522,
+        "rank": 27
+      },
+      "runEPA": {
+        "value": -0.063158,
+        "rank": 21
+      },
+      "runEPAAllowed": {
+        "value": -0.044506,
+        "rank": 12
+      },
+      "pressure": {
+        "value": 0.231969,
+        "rank": 14
+      }
+    },
+    "PHI": {
+      "passRate": {
+        "value": 0.635514,
+        "rank": 6
+      },
+      "passEPA": {
+        "value": -0.083475,
+        "rank": 27
+      },
+      "passEPAAllowed": {
+        "value": 0.121414,
+        "rank": 27
+      },
+      "explosive": {
+        "value": 0.064252,
+        "rank": 32
+      },
+      "explosiveAllowed": {
+        "value": 0.087133,
+        "rank": 17
+      },
+      "playAction": {
+        "value": 0.180147,
+        "rank": 28
+      },
+      "blitz": {
+        "value": 0.250457,
+        "rank": 27
+      },
+      "pace": {
+        "value": 29.752508,
+        "rank": 5
+      },
+      "runEPA": {
+        "value": -0.116302,
+        "rank": 28
+      },
+      "runEPAAllowed": {
+        "value": 0.014657,
+        "rank": 30
+      },
+      "pressure": {
+        "value": 0.1883,
+        "rank": 29
+      }
+    },
+    "PIT": {
+      "passRate": {
+        "value": 0.621413,
+        "rank": 8
+      },
+      "passEPA": {
+        "value": -0.083049,
+        "rank": 26
+      },
+      "passEPAAllowed": {
+        "value": -0.027824,
+        "rank": 6
+      },
+      "explosive": {
+        "value": 0.081678,
+        "rank": 24
+      },
+      "explosiveAllowed": {
+        "value": 0.073753,
+        "rank": 7
+      },
+      "playAction": {
+        "value": 0.159858,
+        "rank": 30
+      },
+      "blitz": {
+        "value": 0.309932,
+        "rank": 15
+      },
+      "pace": {
+        "value": 30.7824,
+        "rank": 12
+      },
+      "runEPA": {
+        "value": -0.04835,
+        "rank": 17
+      },
+      "runEPAAllowed": {
+        "value": -0.126754,
+        "rank": 2
+      },
+      "pressure": {
+        "value": 0.167808,
+        "rank": 32
+      }
+    },
+    "SEA": {
+      "passRate": {
+        "value": 0.524076,
+        "rank": 32
+      },
+      "passEPA": {
+        "value": 0.118083,
+        "rank": 8
+      },
+      "passEPAAllowed": {
+        "value": -0.06246,
+        "rank": 4
+      },
+      "explosive": {
+        "value": 0.082867,
+        "rank": 22
+      },
+      "explosiveAllowed": {
+        "value": 0.056948,
+        "rank": 1
+      },
+      "playAction": {
+        "value": 0.279915,
+        "rank": 6
+      },
+      "blitz": {
+        "value": 0.246296,
+        "rank": 28
+      },
+      "pace": {
+        "value": 33.110211,
+        "rank": 31
+      },
+      "runEPA": {
+        "value": -0.075457,
+        "rank": 22
+      },
+      "runEPAAllowed": {
+        "value": -0.098705,
+        "rank": 3
+      },
+      "pressure": {
+        "value": 0.275926,
+        "rank": 2
+      }
+    },
+    "SF": {
+      "passRate": {
+        "value": 0.573696,
+        "rank": 23
+      },
+      "passEPA": {
+        "value": 0.25604,
+        "rank": 1
+      },
+      "passEPAAllowed": {
+        "value": -0.01812,
+        "rank": 9
+      },
+      "explosive": {
+        "value": 0.108844,
+        "rank": 3
+      },
+      "explosiveAllowed": {
+        "value": 0.059783,
+        "rank": 2
+      },
+      "playAction": {
+        "value": 0.221344,
+        "rank": 17
+      },
+      "blitz": {
+        "value": 0.293132,
+        "rank": 17
+      },
+      "pace": {
+        "value": 32.94164,
+        "rank": 30
+      },
+      "runEPA": {
+        "value": 0.022267,
+        "rank": 6
+      },
+      "runEPAAllowed": {
+        "value": -0.084369,
+        "rank": 5
+      },
+      "pressure": {
+        "value": 0.236181,
+        "rank": 9
+      }
+    },
+    "TB": {
+      "passRate": {
+        "value": 0.568586,
+        "rank": 27
+      },
+      "passEPA": {
+        "value": -0.059617,
+        "rank": 25
+      },
+      "passEPAAllowed": {
+        "value": -0.061798,
+        "rank": 5
+      },
+      "explosive": {
+        "value": 0.078534,
+        "rank": 26
+      },
+      "explosiveAllowed": {
+        "value": 0.077289,
+        "rank": 10
+      },
+      "playAction": {
+        "value": 0.176796,
+        "rank": 29
+      },
+      "blitz": {
+        "value": 0.396617,
+        "rank": 3
+      },
+      "pace": {
+        "value": 32.624242,
+        "rank": 29
+      },
+      "runEPA": {
+        "value": 0.010232,
+        "rank": 9
+      },
+      "runEPAAllowed": {
+        "value": -0.026188,
+        "rank": 19
+      },
+      "pressure": {
+        "value": 0.202247,
+        "rank": 27
+      }
+    },
+    "TEN": {
+      "passRate": {
+        "value": 0.620422,
+        "rank": 9
+      },
+      "passEPA": {
+        "value": -0.006543,
+        "rank": 23
+      },
+      "passEPAAllowed": {
+        "value": 0.181987,
+        "rank": 31
+      },
+      "explosive": {
+        "value": 0.071032,
+        "rank": 30
+      },
+      "explosiveAllowed": {
+        "value": 0.098843,
+        "rank": 25
+      },
+      "playAction": {
+        "value": 0.223614,
+        "rank": 15
+      },
+      "blitz": {
+        "value": 0.260323,
+        "rank": 26
+      },
+      "pace": {
+        "value": 28.01497,
+        "rank": 1
+      },
+      "runEPA": {
+        "value": -0.054363,
+        "rank": 19
+      },
+      "runEPAAllowed": {
+        "value": -0.011979,
+        "rank": 26
+      },
+      "pressure": {
+        "value": 0.204668,
+        "rank": 26
+      }
+    },
+    "WAS": {
+      "passRate": {
+        "value": 0.617214,
+        "rank": 12
+      },
+      "passEPA": {
+        "value": 0.030659,
+        "rank": 18
+      },
+      "passEPAAllowed": {
+        "value": 0.059666,
+        "rank": 21
+      },
+      "explosive": {
+        "value": 0.08607,
+        "rank": 16
+      },
+      "explosiveAllowed": {
+        "value": 0.068298,
+        "rank": 4
+      },
+      "playAction": {
+        "value": 0.216514,
+        "rank": 19
+      },
+      "blitz": {
+        "value": 0.43543,
+        "rank": 2
+      },
+      "pace": {
+        "value": 31.102439,
+        "rank": 14
+      },
+      "runEPA": {
+        "value": -0.034,
+        "rank": 14
+      },
+      "runEPAAllowed": {
+        "value": -0.067546,
+        "rank": 7
+      },
+      "pressure": {
+        "value": 0.235099,
+        "rank": 11
+      }
+    }
+  }
+}
