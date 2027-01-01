@@ -1,0 +1,42 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { TEAMS } from '@/lib/teams'
+import { ordinal, qbColumns, signed, SIGNS, type BlueprintData } from './blueprint'
+
+const data: BlueprintData = JSON.parse(readFileSync('public/data/blueprint.json', 'utf8'))
+
+describe('blueprint data', () => {
+  it('has four deep teams and one champion for every season', () => {
+    for (let y = data.first; y <= data.last; y++) {
+      const teams = data.deep.filter((t) => t.season === y)
+      expect(teams).toHaveLength(4)
+      expect(teams.filter((t) => t.result === 'champion')).toHaveLength(1)
+      expect(teams.filter((t) => t.result === 'finalist')).toHaveLength(1)
+    }
+  })
+  it('accounts for every playoff team in the record by signs', () => {
+    expect(data.record.reduce((n, r) => n + r.teams, 0)).toBe(data.counts.deep + data.counts.early)
+    expect(data.record.reduce((n, r) => n + r.deep, 0)).toBe(data.counts.deep)
+  })
+  it('gives a team a sign only for a top-ten rank', () => {
+    for (const t of data.teams) {
+      expect(TEAMS[t.team]).toBeDefined()
+      expect(t.signs).toEqual(SIGNS.filter((s) => t.ranks[s] <= data.top))
+    }
+  })
+  it('carries no contract figures', () => {
+    expect(JSON.stringify(data)).not.toMatch(/"(cap|apy|worth|rookieCap|best|worst)"/)
+  })
+})
+
+describe('reading the numbers', () => {
+  it('puts every deep team in one quarterback column', () => {
+    expect(qbColumns(data.deep).flatMap((c) => c.teams)).toHaveLength(data.deep.length)
+  })
+  it('signs numbers', () => {
+    expect([4.2, -1.25, 0].map(signed)).toEqual(['+4.2', '−1.3', '0.0'])
+  })
+  it('writes ordinals', () => {
+    expect([1, 2, 3, 4, 11, 12, 21, 32].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '21st', '32nd'])
+  })
+})

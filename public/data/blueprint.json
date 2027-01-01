@@ -1,0 +1,879 @@
+{
+ "updatedAt": "2027-01-01T21:09:02Z",
+ "season": 2026,
+ "first": 2013,
+ "last": 2025,
+ "top": 10,
+ "counts": {
+  "deep": 52,
+  "early": 116,
+  "missed": 248
+ },
+ "rates": {
+  "margin": {
+   "deep": 50,
+   "early": 66,
+   "missed": 16
+  },
+  "scoring": {
+   "deep": 45,
+   "early": 60,
+   "missed": 27
+  },
+  "defense": {
+   "deep": 35,
+   "early": 60,
+   "missed": 36
+  }
+ },
+ "record": [
+  {
+   "signs": 0,
+   "teams": 28,
+   "deep": 0
+  },
+  {
+   "signs": 1,
+   "teams": 25,
+   "deep": 2
+  },
+  {
+   "signs": 2,
+   "teams": 54,
+   "deep": 22
+  },
+  {
+   "signs": 3,
+   "teams": 61,
+   "deep": 28
+  }
+ ],
+ "middle": {
+  "margin": [
+   5.6,
+   10.0
+  ],
+  "scoring": [
+   4.0,
+   7.0
+  ],
+  "defense": [
+   1.3,
+   4.3
+  ]
+ },
+ "young": {
+  "deep": 57.4,
+  "early": 56.0,
+  "missed": 57.7,
+  "range": [
+   -1.8,
+   2.4
+  ]
+ },
+ "deep": [
+  {
+   "season": 2013,
+   "team": "DEN",
+   "result": "finalist",
+   "qb": "Peyton Manning",
+   "qbSeason": 16
+  },
+  {
+   "season": 2013,
+   "team": "NE",
+   "result": "semifinalist",
+   "qb": "Tom Brady",
+   "qbSeason": 14
+  },
+  {
+   "season": 2013,
+   "team": "SEA",
+   "result": "champion",
+   "qb": "Russell Wilson",
+   "qbSeason": 2
+  },
+  {
+   "season": 2013,
+   "team": "SF",
+   "result": "semifinalist",
+   "qb": "Colin Kaepernick",
+   "qbSeason": 3
+  },
+  {
+   "season": 2014,
+   "team": "GB",
+   "result": "semifinalist",
+   "qb": "Aaron Rodgers",
+   "qbSeason": 10
+  },
+  {
+   "season": 2014,
+   "team": "IND",
+   "result": "semifinalist",
+   "qb": "Andrew Luck",
+   "qbSeason": 3
+  },
+  {
+   "season": 2014,
+   "team": "NE",
+   "result": "champion",
+   "qb": "Tom Brady",
+   "qbSeason": 15
+  },
+  {
+   "season": 2014,
+   "team": "SEA",
+   "result": "finalist",
+   "qb": "Russell Wilson",
+   "qbSeason": 3
+  },
+  {
+   "season": 2015,
+   "team": "ARI",
+   "result": "semifinalist",
+   "qb": "Carson Palmer",
+   "qbSeason": 13
+  },
+  {
+   "season": 2015,
+   "team": "CAR",
+   "result": "finalist",
+   "qb": "Cam Newton",
+   "qbSeason": 5
+  },
+  {
+   "season": 2015,
+   "team": "DEN",
+   "result": "champion",
+   "qb": "Peyton Manning",
+   "qbSeason": 18
+  },
+  {
+   "season": 2015,
+   "team": "NE",
+   "result": "semifinalist",
+   "qb": "Tom Brady",
+   "qbSeason": 16
+  },
+  {
+   "season": 2016,
+   "team": "ATL",
+   "result": "finalist",
+   "qb": "Matt Ryan",
+   "qbSeason": 9
+  },
+  {
+   "season": 2016,
+   "team": "GB",
+   "result": "semifinalist",
+   "qb": "Aaron Rodgers",
+   "qbSeason": 12
+  },
+  {
+   "season": 2016,
+   "team": "NE",
+   "result": "champion",
+   "qb": "Tom Brady",
+   "qbSeason": 17
+  },
+  {
+   "season": 2016,
+   "team": "PIT",
+   "result": "semifinalist",
+   "qb": "Ben Roethlisberger",
+   "qbSeason": 13
+  },
+  {
+   "season": 2017,
+   "team": "JAX",
+   "result": "semifinalist",
+   "qb": "Blake Bortles",
+   "qbSeason": 4
+  },
+  {
+   "season": 2017,
+   "team": "MIN",
+   "result": "semifinalist",
+   "qb": "Case Keenum",
+   "qbSeason": 6
+  },
+  {
+   "season": 2017,
+   "team": "NE",
+   "result": "finalist",
+   "qb": "Tom Brady",
+   "qbSeason": 18
+  },
+  {
+   "season": 2017,
+   "team": "PHI",
+   "result": "champion",
+   "qb": "Carson Wentz",
+   "qbSeason": 2
+  },
+  {
+   "season": 2018,
+   "team": "KC",
+   "result": "semifinalist",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 2
+  },
+  {
+   "season": 2018,
+   "team": "LA",
+   "result": "finalist",
+   "qb": "Jared Goff",
+   "qbSeason": 3
+  },
+  {
+   "season": 2018,
+   "team": "NE",
+   "result": "champion",
+   "qb": "Tom Brady",
+   "qbSeason": 19
+  },
+  {
+   "season": 2018,
+   "team": "NO",
+   "result": "semifinalist",
+   "qb": "Drew Brees",
+   "qbSeason": 18
+  },
+  {
+   "season": 2019,
+   "team": "GB",
+   "result": "semifinalist",
+   "qb": "Aaron Rodgers",
+   "qbSeason": 15
+  },
+  {
+   "season": 2019,
+   "team": "KC",
+   "result": "champion",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 3
+  },
+  {
+   "season": 2019,
+   "team": "SF",
+   "result": "finalist",
+   "qb": "Jimmy Garoppolo",
+   "qbSeason": 6
+  },
+  {
+   "season": 2019,
+   "team": "TEN",
+   "result": "semifinalist",
+   "qb": "Ryan Tannehill",
+   "qbSeason": 8
+  },
+  {
+   "season": 2020,
+   "team": "BUF",
+   "result": "semifinalist",
+   "qb": "Josh Allen",
+   "qbSeason": 3
+  },
+  {
+   "season": 2020,
+   "team": "GB",
+   "result": "semifinalist",
+   "qb": "Aaron Rodgers",
+   "qbSeason": 16
+  },
+  {
+   "season": 2020,
+   "team": "KC",
+   "result": "finalist",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 4
+  },
+  {
+   "season": 2020,
+   "team": "TB",
+   "result": "champion",
+   "qb": "Tom Brady",
+   "qbSeason": 21
+  },
+  {
+   "season": 2021,
+   "team": "CIN",
+   "result": "finalist",
+   "qb": "Joe Burrow",
+   "qbSeason": 2
+  },
+  {
+   "season": 2021,
+   "team": "KC",
+   "result": "semifinalist",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 5
+  },
+  {
+   "season": 2021,
+   "team": "LA",
+   "result": "champion",
+   "qb": "Matthew Stafford",
+   "qbSeason": 13
+  },
+  {
+   "season": 2021,
+   "team": "SF",
+   "result": "semifinalist",
+   "qb": "Jimmy Garoppolo",
+   "qbSeason": 8
+  },
+  {
+   "season": 2022,
+   "team": "CIN",
+   "result": "semifinalist",
+   "qb": "Joe Burrow",
+   "qbSeason": 3
+  },
+  {
+   "season": 2022,
+   "team": "KC",
+   "result": "champion",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 6
+  },
+  {
+   "season": 2022,
+   "team": "PHI",
+   "result": "finalist",
+   "qb": "Jalen Hurts",
+   "qbSeason": 3
+  },
+  {
+   "season": 2022,
+   "team": "SF",
+   "result": "semifinalist",
+   "qb": "Jimmy Garoppolo",
+   "qbSeason": 9
+  },
+  {
+   "season": 2023,
+   "team": "BAL",
+   "result": "semifinalist",
+   "qb": "Lamar Jackson",
+   "qbSeason": 6
+  },
+  {
+   "season": 2023,
+   "team": "DET",
+   "result": "semifinalist",
+   "qb": "Jared Goff",
+   "qbSeason": 8
+  },
+  {
+   "season": 2023,
+   "team": "KC",
+   "result": "champion",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 7
+  },
+  {
+   "season": 2023,
+   "team": "SF",
+   "result": "finalist",
+   "qb": "Brock Purdy",
+   "qbSeason": 2
+  },
+  {
+   "season": 2024,
+   "team": "BUF",
+   "result": "semifinalist",
+   "qb": "Josh Allen",
+   "qbSeason": 7
+  },
+  {
+   "season": 2024,
+   "team": "KC",
+   "result": "finalist",
+   "qb": "Patrick Mahomes",
+   "qbSeason": 8
+  },
+  {
+   "season": 2024,
+   "team": "PHI",
+   "result": "champion",
+   "qb": "Jalen Hurts",
+   "qbSeason": 5
+  },
+  {
+   "season": 2024,
+   "team": "WAS",
+   "result": "semifinalist",
+   "qb": "Jayden Daniels",
+   "qbSeason": 1
+  },
+  {
+   "season": 2025,
+   "team": "DEN",
+   "result": "semifinalist",
+   "qb": "Bo Nix",
+   "qbSeason": 2
+  },
+  {
+   "season": 2025,
+   "team": "LA",
+   "result": "semifinalist",
+   "qb": "Matthew Stafford",
+   "qbSeason": 17
+  },
+  {
+   "season": 2025,
+   "team": "NE",
+   "result": "finalist",
+   "qb": "Drake Maye",
+   "qbSeason": 2
+  },
+  {
+   "season": 2025,
+   "team": "SEA",
+   "result": "champion",
+   "qb": "Sam Darnold",
+   "qbSeason": 8
+  }
+ ],
+ "teams": [
+  {
+   "team": "JAX",
+   "ranks": {
+    "margin": 1,
+    "scoring": 7,
+    "defense": 4
+   },
+   "points": {
+    "margin": 9.9,
+    "scoring": 4.2,
+    "defense": 5.7
+   },
+   "signs": [
+    "margin",
+    "scoring",
+    "defense"
+   ],
+   "young": 56.4,
+   "qb": "Trevor Lawrence",
+   "qbSeason": 6,
+   "like": {
+    "season": 2020,
+    "team": "BAL",
+    "result": "early"
+   }
+  },
+  {
+   "team": "SF",
+   "ranks": {
+    "margin": 2,
+    "scoring": 2,
+    "defense": 7
+   },
+   "points": {
+    "margin": 9.1,
+    "scoring": 6.2,
+    "defense": 2.9
+   },
+   "signs": [
+    "margin",
+    "scoring",
+    "defense"
+   ],
+   "young": 45.2,
+   "qb": "Brock Purdy",
+   "qbSeason": 5,
+   "like": {
+    "season": 2015,
+    "team": "NE",
+    "result": "semifinalist"
+   }
+  },
+  {
+   "team": "BUF",
+   "ranks": {
+    "margin": 3,
+    "scoring": 1,
+    "defense": 13
+   },
+   "points": {
+    "margin": 7.9,
+    "scoring": 7.0,
+    "defense": 0.9
+   },
+   "signs": [
+    "margin",
+    "scoring"
+   ],
+   "young": 47.0,
+   "qb": "Josh Allen",
+   "qbSeason": 9,
+   "like": {
+    "season": 2014,
+    "team": "DAL",
+    "result": "early"
+   }
+  },
+  {
+   "team": "SEA",
+   "ranks": {
+    "margin": 4,
+    "scoring": 9,
+    "defense": 1
+   },
+   "points": {
+    "margin": 7.6,
+    "scoring": 1.1,
+    "defense": 6.5
+   },
+   "signs": [
+    "margin",
+    "scoring",
+    "defense"
+   ],
+   "young": 56.6,
+   "qb": "Sam Darnold",
+   "qbSeason": 9,
+   "like": {
+    "season": 2013,
+    "team": "SF",
+    "result": "semifinalist"
+   }
+  },
+  {
+   "team": "KC",
+   "ranks": {
+    "margin": 5,
+    "scoring": 10,
+    "defense": 3
+   },
+   "points": {
+    "margin": 7.3,
+    "scoring": 1.0,
+    "defense": 6.3
+   },
+   "signs": [
+    "margin",
+    "scoring",
+    "defense"
+   ],
+   "young": 57.4,
+   "qb": "Patrick Mahomes",
+   "qbSeason": 10,
+   "like": {
+    "season": 2025,
+    "team": "HOU",
+    "result": "early"
+   }
+  },
+  {
+   "team": "CHI",
+   "ranks": {
+    "margin": 6,
+    "scoring": 7,
+    "defense": 10
+   },
+   "points": {
+    "margin": 5.9,
+    "scoring": 4.2,
+    "defense": 1.7
+   },
+   "signs": [
+    "margin",
+    "scoring",
+    "defense"
+   ],
+   "young": 53.5,
+   "qb": "Caleb Williams",
+   "qbSeason": 3,
+   "like": {
+    "season": 2022,
+    "team": "CIN",
+    "result": "semifinalist"
+   }
+  },
+  {
+   "team": "DET",
+   "ranks": {
+    "margin": 6,
+    "scoring": 6,
+    "defense": 13
+   },
+   "points": {
+    "margin": 5.9,
+    "scoring": 5.0,
+    "defense": 0.9
+   },
+   "signs": [
+    "margin",
+    "scoring"
+   ],
+   "young": 50.4,
+   "qb": "Jared Goff",
+   "qbSeason": 11,
+   "like": {
+    "season": 2025,
+    "team": "BUF",
+    "result": "early"
+   }
+  },
+  {
+   "team": "CIN",
+   "ranks": {
+    "margin": 8,
+    "scoring": 4,
+    "defense": 20
+   },
+   "points": {
+    "margin": 5.4,
+    "scoring": 5.6,
+    "defense": -0.2
+   },
+   "signs": [
+    "margin",
+    "scoring"
+   ],
+   "young": 59.1,
+   "qb": "Joe Burrow",
+   "qbSeason": 7,
+   "like": {
+    "season": 2024,
+    "team": "WAS",
+    "result": "semifinalist"
+   }
+  },
+  {
+   "team": "LA",
+   "ranks": {
+    "margin": 9,
+    "scoring": 18,
+    "defense": 6
+   },
+   "points": {
+    "margin": 3.5,
+    "scoring": -0.3,
+    "defense": 3.7
+   },
+   "signs": [
+    "margin",
+    "defense"
+   ],
+   "young": 59.4,
+   "qb": "Matthew Stafford",
+   "qbSeason": 18,
+   "like": {
+    "season": 2024,
+    "team": "KC",
+    "result": "finalist"
+   }
+  },
+  {
+   "team": "MIN",
+   "ranks": {
+    "margin": 10,
+    "scoring": 25,
+    "defense": 1
+   },
+   "points": {
+    "margin": 2.9,
+    "scoring": -3.7,
+    "defense": 6.5
+   },
+   "signs": [
+    "margin",
+    "defense"
+   ],
+   "young": 54.1,
+   "qb": "Kirk Cousins",
+   "qbSeason": 15,
+   "like": {
+    "season": 2019,
+    "team": "BUF",
+    "result": "early"
+   }
+  },
+  {
+   "team": "CAR",
+   "ranks": {
+    "margin": 11,
+    "scoring": 5,
+    "defense": 21
+   },
+   "points": {
+    "margin": 2.8,
+    "scoring": 5.3,
+    "defense": -2.5
+   },
+   "signs": [
+    "scoring"
+   ],
+   "young": 49.2,
+   "qb": "Bryce Young",
+   "qbSeason": 4,
+   "like": {
+    "season": 2020,
+    "team": "TEN",
+    "result": "early"
+   }
+  },
+  {
+   "team": "DEN",
+   "ranks": {
+    "margin": 12,
+    "scoring": 11,
+    "defense": 11
+   },
+   "points": {
+    "margin": 2.3,
+    "scoring": 0.9,
+    "defense": 1.3
+   },
+   "signs": [],
+   "young": 40.9,
+   "qb": "Bo Nix",
+   "qbSeason": 3,
+   "like": {
+    "season": 2017,
+    "team": "CAR",
+    "result": "early"
+   }
+  },
+  {
+   "team": "GB",
+   "ranks": {
+    "margin": 14,
+    "scoring": 12,
+    "defense": 16
+   },
+   "points": {
+    "margin": 1.4,
+    "scoring": 0.9,
+    "defense": 0.5
+   },
+   "signs": [],
+   "young": 58.8,
+   "qb": "Jordan Love",
+   "qbSeason": 7,
+   "like": {
+    "season": 2019,
+    "team": "PHI",
+    "result": "early"
+   }
+  },
+  {
+   "team": "PIT",
+   "ranks": {
+    "margin": 15,
+    "scoring": 27,
+    "defense": 5
+   },
+   "points": {
+    "margin": 0.7,
+    "scoring": -4.1,
+    "defense": 4.7
+   },
+   "signs": [
+    "defense"
+   ],
+   "young": 49.4,
+   "qb": "Aaron Rodgers",
+   "qbSeason": 22,
+   "like": {
+    "season": 2020,
+    "team": "WAS",
+    "result": "early"
+   }
+  },
+  {
+   "team": "WAS",
+   "ranks": {
+    "margin": 18,
+    "scoring": 20,
+    "defense": 17
+   },
+   "points": {
+    "margin": -0.9,
+    "scoring": -1.2,
+    "defense": 0.3
+   },
+   "signs": [],
+   "young": 42.0,
+   "qb": "Jayden Daniels",
+   "qbSeason": 3,
+   "like": {
+    "season": 2016,
+    "team": "DET",
+    "result": "early"
+   }
+  },
+  {
+   "team": "CLE",
+   "ranks": {
+    "margin": 19,
+    "scoring": 25,
+    "defense": 8
+   },
+   "points": {
+    "margin": -1.0,
+    "scoring": -3.7,
+    "defense": 2.7
+   },
+   "signs": [
+    "defense"
+   ],
+   "young": 64.6,
+   "qb": "Deshaun Watson",
+   "qbSeason": 10,
+   "like": {
+    "season": 2023,
+    "team": "PIT",
+    "result": "early"
+   }
+  },
+  {
+   "team": "NYG",
+   "ranks": {
+    "margin": 21,
+    "scoring": 21,
+    "defense": 19
+   },
+   "points": {
+    "margin": -1.4,
+    "scoring": -1.3,
+    "defense": -0.1
+   },
+   "signs": [],
+   "young": 54.1,
+   "qb": "J.J. McCarthy",
+   "qbSeason": 3,
+   "like": {
+    "season": 2024,
+    "team": "LA",
+    "result": "early"
+   }
+  },
+  {
+   "team": "NE",
+   "ranks": {
+    "margin": 22,
+    "scoring": 22,
+    "defense": 18
+   },
+   "points": {
+    "margin": -1.7,
+    "scoring": -1.9,
+    "defense": 0.2
+   },
+   "signs": [],
+   "young": 61.8,
+   "qb": "Drake Maye",
+   "qbSeason": 3,
+   "like": {
+    "season": 2024,
+    "team": "LA",
+    "result": "early"
+   }
+  }
+ ]
+}
