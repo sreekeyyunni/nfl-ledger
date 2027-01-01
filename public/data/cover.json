@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T20:22:06Z",
+ "updatedAt": "2027-01-01T22:55:04Z",
  "week": 17,
  "games": {
   "2026_17_WAS_JAX": {
@@ -277,9 +277,9 @@
      "pos": "DL"
     },
     {
-     "id": null,
-     "name": "Chief Borders",
-     "pos": "LB"
+     "id": "00-0038400",
+     "name": "Tanner McKee",
+     "pos": "QB"
     }
    ],
    "SF": [
@@ -692,11 +692,6 @@
      "id": "00-0038386",
      "name": "Jalen Carter",
      "pos": "DL"
-    },
-    {
-     "id": null,
-     "name": "Chief Borders",
-     "pos": "LB"
     }
    ],
    "NYG": [

@@ -39,7 +39,7 @@ def main():
     first = nd.current_week(g)
     ranks = {p['id']: p['rank'] for p in nd.curated('cover/top100.json')['players']}
     overrides = nd.curated('cover/overrides.json')
-    roster = nd.read(f'roster_{nd.SEASON}.csv').drop_duplicates('gsis_id').set_index('gsis_id')
+    roster = nd.read(f'roster_{nd.SEASON}.csv').dropna(subset=['gsis_id']).drop_duplicates('gsis_id').set_index('gsis_id')
     out = {}
     for week in (first, first + 1):
         unavailable = {i for i, s in nd.availability(week).items() if s['status'] in ('out', 'unlikely')}
