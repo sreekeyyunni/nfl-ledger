@@ -1,0 +1,1698 @@
+{
+ "updatedAt": "2027-01-01T18:12:03Z",
+ "week": 17,
+ "teams": [
+  {
+   "team": "BUF",
+   "record": [
+    13,
+    2,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0034857",
+     "name": "Josh Allen",
+     "pos": "QB",
+     "why": "Everything runs through him, and he is as dangerous near the goal line as any running back. Turnovers are the one way he keeps opponents in it.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3668.0,
+       "rank": 10
+      },
+      {
+       "label": "Pass TDs",
+       "value": 27.0,
+       "rank": 8
+      },
+      {
+       "label": "Interceptions",
+       "value": 14.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 524.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0037248",
+     "name": "James Cook",
+     "pos": "RB",
+     "why": "He drives the most efficient run game in the league, which travels well in January weather.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 1497.0,
+       "rank": 2
+      },
+      {
+       "label": "Total yards",
+       "value": 1689.0,
+       "rank": 4
+      },
+      {
+       "label": "Touchdowns",
+       "value": 14.0,
+       "rank": 9
+      },
+      {
+       "label": "Catches",
+       "value": 24.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036914",
+     "name": "Greg Rousseau",
+     "pos": "LB",
+     "why": "Buffalo's defense has been ordinary. He is the one who can change a game by himself.",
+     "games": 13,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 12.0,
+       "rank": 5
+      },
+      {
+       "label": "QB hits",
+       "value": 35.0,
+       "rank": 1
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 13.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "SF",
+   "record": [
+    13,
+    2,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0037834",
+     "name": "Brock Purdy",
+     "pos": "QB",
+     "why": "He runs the league's most efficient offense, and he has plenty of ways to beat you when it's healthy.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3682.0,
+       "rank": 9
+      },
+      {
+       "label": "Pass TDs",
+       "value": 32.0,
+       "rank": 2
+      },
+      {
+       "label": "Interceptions",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 279.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0033280",
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "why": "The offense is built around him. A kidney issue has his Week 17 in doubt, so his health is one of the biggest questions in the NFC.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 846.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 1536.0,
+       "rank": 6
+      },
+      {
+       "label": "Touchdowns",
+       "value": 17.0,
+       "rank": 3
+      },
+      {
+       "label": "Catches",
+       "value": 67.0,
+       "rank": null
+      }
+     ],
+     "status": {
+      "status": "unlikely",
+      "note": "Kidney issue, not expected to play",
+      "source": "https://www.foxsports.com/stories/nfl/49ers-rb-christian-mccaffrey-kidney-injury-update"
+     }
+    },
+    {
+     "id": "00-0034815",
+     "name": "Fred Warner",
+     "pos": "LB",
+     "why": "He covers like a safety and keeps forcing the ball loose.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 1.0,
+       "rank": null
+      },
+      {
+       "label": "Passes defended",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Forced fumbles",
+       "value": 5.0,
+       "rank": 3
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "CHI",
+   "record": [
+    12,
+    3,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0039918",
+     "name": "Caleb Williams",
+     "pos": "QB",
+     "why": "His best plays often come when the first one breaks down. That is a hard thing to game-plan for.",
+     "games": 12,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3039.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 19.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 7.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 243.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036275",
+     "name": "D'Andre Swift",
+     "pos": "RB",
+     "why": "The Bears trust him at the goal line, and with Kyle Monangai hurt he should get even more work.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 815.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 1139.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 15.0,
+       "rank": 6
+      },
+      {
+       "label": "Catches",
+       "value": 39.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0035643",
+     "name": "Jeffery Simmons",
+     "pos": "DL",
+     "why": "A game-wrecker at defensive tackle, with a sack total most edge rushers would take.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 11.0,
+       "rank": 7
+      },
+      {
+       "label": "QB hits",
+       "value": 17.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 15.0,
+       "rank": 6
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "DET",
+   "record": [
+    12,
+    3,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0033106",
+     "name": "Jared Goff",
+     "pos": "QB",
+     "why": "Give him a clean pocket and he picks you apart, and he rarely gives the ball away.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 4015.0,
+       "rank": 5
+      },
+      {
+       "label": "Pass TDs",
+       "value": 25.0,
+       "rank": 10
+      },
+      {
+       "label": "Interceptions",
+       "value": 5.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 58.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0039139",
+     "name": "Jahmyr Gibbs",
+     "pos": "RB",
+     "why": "The league's leading rusher on its most explosive offense. Watch the ankle.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 1564.0,
+       "rank": 1
+      },
+      {
+       "label": "Total yards",
+       "value": 2135.0,
+       "rank": 1
+      },
+      {
+       "label": "Touchdowns",
+       "value": 23.0,
+       "rank": 1
+      },
+      {
+       "label": "Catches",
+       "value": 62.0,
+       "rank": null
+      }
+     ],
+     "status": {
+      "status": "questionable",
+      "note": "Ankle, day to day",
+      "source": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html"
+     }
+    },
+    {
+     "id": "00-0036624",
+     "name": "Alim McNeill",
+     "pos": "DL",
+     "why": "With Aidan Hutchinson out, more of the pressure has to come from the middle.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 9.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 18.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 10.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "DEN",
+   "record": [
+    11,
+    4,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0039732",
+     "name": "Bo Nix",
+     "pos": "QB",
+     "why": "The defense keeps Denver in games. How far they go depends on Nix turning field goals into touchdowns.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3333.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 20.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 10.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 135.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0041496",
+     "name": "Jonah Coleman",
+     "pos": "RB",
+     "why": "The finisher. Denver looks for him when it gets close.",
+     "games": 11,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 535.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 786.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 9.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 34.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0035248",
+     "name": "Zach Allen",
+     "pos": "DL",
+     "why": "He wrecks plays from the inside, where quarterbacks have nowhere to escape.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 7.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 29.0,
+       "rank": 3
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 9.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "JAX",
+   "record": [
+    11,
+    4,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0036971",
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "why": "With this defense he doesn't need to be a hero. He needs to protect the ball.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3308.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 25.0,
+       "rank": 10
+      },
+      {
+       "label": "Interceptions",
+       "value": 12.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 182.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0040719",
+     "name": "Bhayshul Tuten",
+     "pos": "RB",
+     "why": "A threat to score as a runner and as a receiver.",
+     "games": 13,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 846.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 1071.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 11.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 22.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0035642",
+     "name": "Josh Hines-Allen",
+     "pos": "DL",
+     "why": "The lead pass rusher on the league's most efficient defense.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 8.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 25.0,
+       "rank": 7
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 11.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "CIN",
+   "record": [
+    11,
+    5,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0036442",
+     "name": "Joe Burrow",
+     "pos": "QB",
+     "why": "Nobody wants to see him in a shootout. He just threw for 410 yards to win the AFC North.",
+     "games": 16,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 4543.0,
+       "rank": 1
+      },
+      {
+       "label": "Pass TDs",
+       "value": 40.0,
+       "rank": 1
+      },
+      {
+       "label": "Interceptions",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 148.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036900",
+     "name": "Ja'Marr Chase",
+     "pos": "WR",
+     "why": "Three touchdowns in the division clincher. Doubling him only opens the door for Tee Higgins.",
+     "games": 16,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 1512.0,
+       "rank": 2
+      },
+      {
+       "label": "Catches",
+       "value": 115.0,
+       "rank": 1
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 12.0,
+       "rank": 2
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0038133",
+     "name": "Boye Mafe",
+     "pos": "DL",
+     "why": "The defense gives up a lot, so his sacks are often what ends a drive.",
+     "games": 16,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 14.5,
+       "rank": 1
+      },
+      {
+       "label": "QB hits",
+       "value": 21.0,
+       "rank": 10
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 16.0,
+       "rank": 4
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "KC",
+   "record": [
+    10,
+    5,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0033873",
+     "name": "Patrick Mahomes",
+     "pos": "QB",
+     "why": "You know why. This year he also has one of the best defenses in the league behind him.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3746.0,
+       "rank": 8
+      },
+      {
+       "label": "Pass TDs",
+       "value": 26.0,
+       "rank": 9
+      },
+      {
+       "label": "Interceptions",
+       "value": 9.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 171.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0038134",
+     "name": "Kenneth Walker III",
+     "pos": "RB",
+     "why": "He makes defenses pay for playing back against Mahomes.",
+     "games": 12,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 1169.0,
+       "rank": 7
+      },
+      {
+       "label": "Total yards",
+       "value": 1418.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 15.0,
+       "rank": 6
+      },
+      {
+       "label": "Catches",
+       "value": 36.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0037192",
+     "name": "George Karlaftis",
+     "pos": "DL",
+     "why": "Constant pressure, even when it doesn't end in a sack.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 9.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 35.0,
+       "rank": 1
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 16.0,
+       "rank": 4
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "MIN",
+   "record": [
+    10,
+    5,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0036322",
+     "name": "Justin Jefferson",
+     "pos": "WR",
+     "why": "He draws the defense's full attention every week and keeps getting the ball anyway.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 1042.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 89.0,
+       "rank": 6
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 6.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0029604",
+     "name": "Kirk Cousins",
+     "pos": "QB",
+     "why": "He can light it up or hand it over, sometimes in the same quarter.",
+     "games": 16,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 4109.0,
+       "rank": 3
+      },
+      {
+       "label": "Pass TDs",
+       "value": 28.0,
+       "rank": 7
+      },
+      {
+       "label": "Interceptions",
+       "value": 17.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 23.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0039924",
+     "name": "Dallas Turner",
+     "pos": "LB",
+     "why": "A leader of the pass rush with the league's best sack rate.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 9.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 28.0,
+       "rank": 4
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 8.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "SEA",
+   "record": [
+    10,
+    5,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0038543",
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR",
+     "why": "The league's leading receiver. Everyone knows it's going to him, and it hasn't mattered.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 1734.0,
+       "rank": 1
+      },
+      {
+       "label": "Catches",
+       "value": 109.0,
+       "rank": 2
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 16.0,
+       "rank": 1
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0034869",
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "why": "He is the swing factor. The defense is good enough to win with a steady game from him.",
+     "games": 12,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 2454.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 20.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 11.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 108.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0039169",
+     "name": "Devon Witherspoon",
+     "pos": "DB",
+     "why": "He covers, blitzes and hits, which lets Seattle disguise what's coming.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 2.0,
+       "rank": null
+      },
+      {
+       "label": "Passes defended",
+       "value": 6.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 8.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "CAR",
+   "record": [
+    9,
+    6,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0039150",
+     "name": "Bryce Young",
+     "pos": "QB",
+     "why": "He is throwing touchdowns without giving the ball away, and it won the Panthers a division.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 4034.0,
+       "rank": 4
+      },
+      {
+       "label": "Pass TDs",
+       "value": 31.0,
+       "rank": 3
+      },
+      {
+       "label": "Interceptions",
+       "value": 7.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 76.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036555",
+     "name": "Chuba Hubbard",
+     "pos": "RB",
+     "why": "He finishes drives. Few backs in the league have scored more.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 1478.0,
+       "rank": 3
+      },
+      {
+       "label": "Total yards",
+       "value": 1832.0,
+       "rank": 2
+      },
+      {
+       "label": "Touchdowns",
+       "value": 20.0,
+       "rank": 2
+      },
+      {
+       "label": "Catches",
+       "value": 46.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0037244",
+     "name": "Devin Lloyd",
+     "pos": "LB",
+     "why": "He turns up around the ball, in coverage as much as against the run.",
+     "games": 13,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 4.0,
+       "rank": 10
+      },
+      {
+       "label": "Passes defended",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Forced fumbles",
+       "value": 0.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "PIT",
+   "record": [
+    8,
+    6,
+    1
+   ],
+   "players": [
+    {
+     "id": "00-0041565",
+     "name": "Drew Allar",
+     "pos": "QB",
+     "why": "A rookie making his first start in Week 17 of a playoff race. Nobody knows, which is the fun of it.",
+     "games": 1,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 62.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 0.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 1.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 3.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0037228",
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "why": "The safest path for a young quarterback is handing it to him and throwing it short to him.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 940.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 1325.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 3.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 42.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0033886",
+     "name": "T.J. Watt",
+     "pos": "LB",
+     "why": "Still the player who can win a playoff game from the defensive side.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 13.5,
+       "rank": 2
+      },
+      {
+       "label": "QB hits",
+       "value": 19.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 20.0,
+       "rank": 2
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "NYG",
+   "record": [
+    8,
+    6,
+    1
+   ],
+   "players": [
+    {
+     "id": "00-0031503",
+     "name": "Jameis Winston",
+     "pos": "QB",
+     "why": "The third quarterback to start for them this year, and never boring. He can win the division or throw it away.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 1054.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 6.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 75.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0039337",
+     "name": "Malik Nabers",
+     "pos": "WR",
+     "why": "The target on any down, whoever is throwing it.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 1045.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 87.0,
+       "rank": 8
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 4.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0040677",
+     "name": "Abdul Carter",
+     "pos": "LB",
+     "why": "He lives in the backfield. The sacks undersell how often he gets there.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 6.0,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 21.0,
+       "rank": 10
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 8.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "NE",
+   "record": [
+    8,
+    7,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0039851",
+     "name": "Drake Maye",
+     "pos": "QB",
+     "why": "The season hinges on his leg. If New England gets in and he gets back, they are a different team.",
+     "games": 10,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 2330.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 18.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 11.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 230.0,
+       "rank": null
+      }
+     ],
+     "status": {
+      "status": "out",
+      "note": "Broken fibula, ruled out",
+      "source": "https://www.x95radio.com/2026/12/29/new-england-patriots-rule-out-qb-drake-maye-vs-broncos-leave-week-18-return-open/"
+     }
+    },
+    {
+     "id": "00-0036875",
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "why": "He has carried the load on the ground and as a check-down target.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 744.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 1121.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 8.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 47.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0040574",
+     "name": "Elijah Ponder",
+     "pos": "LB",
+     "why": "The leading pass rusher on a front that is tough to run on.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 9.5,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 13.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 9.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "CLE",
+   "record": [
+    8,
+    7,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0040668",
+     "name": "Shedeur Sanders",
+     "pos": "QB",
+     "why": "Cleveland wins with defense. He has to keep them on schedule and avoid the big mistake.",
+     "games": 8,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 1183.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 6.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 2.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 162.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0040663",
+     "name": "Harold Fannin Jr.",
+     "pos": "TE",
+     "why": "The Browns' top target all season, whoever has been throwing.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 875.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 73.0,
+       "rank": null
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 5.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0034856",
+     "name": "Denzel Ward",
+     "pos": "DB",
+     "why": "He takes away one side of the field while the pass rush goes to work.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 4.0,
+       "rank": 10
+      },
+      {
+       "label": "Passes defended",
+       "value": 19.0,
+       "rank": 1
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 1.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "LA",
+   "record": [
+    8,
+    7,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0026498",
+     "name": "Matthew Stafford",
+     "pos": "QB",
+     "why": "He has won it all before, but he is doing this without his top two receivers.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 3496.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 22.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 15.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 23.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0039738",
+     "name": "Blake Corum",
+     "pos": "RB",
+     "why": "The lead back in one of the most efficient run games in the league.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 1136.0,
+       "rank": 8
+      },
+      {
+       "label": "Total yards",
+       "value": 1310.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 9.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 23.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0037841",
+     "name": "Quentin Lake",
+     "pos": "DB",
+     "why": "The safety who keeps finding the ball.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 4.0,
+       "rank": 10
+      },
+      {
+       "label": "Passes defended",
+       "value": 15.0,
+       "rank": 9
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 2.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "GB",
+   "record": [
+    8,
+    7,
+    0
+   ],
+   "players": [
+    {
+     "id": "00-0036264",
+     "name": "Jordan Love",
+     "pos": "QB",
+     "why": "With little help from the run game, he has thrown the Packers into the race.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 4147.0,
+       "rank": 2
+      },
+      {
+       "label": "Pass TDs",
+       "value": 31.0,
+       "rank": 3
+      },
+      {
+       "label": "Interceptions",
+       "value": 12.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 81.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0038124",
+     "name": "Christian Watson",
+     "pos": "WR",
+     "why": "The big-play receiver Love looks for near the end zone.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Receiving yards",
+       "value": 1245.0,
+       "rank": 6
+      },
+      {
+       "label": "Catches",
+       "value": 76.0,
+       "rank": null
+      },
+      {
+       "label": "Receiving TDs",
+       "value": 11.0,
+       "rank": 3
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036388",
+     "name": "Xavier McKinney",
+     "pos": "DB",
+     "why": "The league leader in interceptions. Throw deep at your own risk.",
+     "games": 15,
+     "stats": [
+      {
+       "label": "Interceptions",
+       "value": 8.0,
+       "rank": 1
+      },
+      {
+       "label": "Passes defended",
+       "value": 10.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 2.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  },
+  {
+   "team": "WAS",
+   "record": [
+    7,
+    7,
+    1
+   ],
+   "players": [
+    {
+     "id": "00-0039910",
+     "name": "Jayden Daniels",
+     "pos": "QB",
+     "why": "If Washington sneaks in, it's because his arm and his legs carried them.",
+     "games": 13,
+     "stats": [
+      {
+       "label": "Pass yards",
+       "value": 2437.0,
+       "rank": null
+      },
+      {
+       "label": "Pass TDs",
+       "value": 14.0,
+       "rank": null
+      },
+      {
+       "label": "Interceptions",
+       "value": 5.0,
+       "rank": null
+      },
+      {
+       "label": "Rush yards",
+       "value": 469.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0040242",
+     "name": "Jacory Croskey-Merritt",
+     "pos": "RB",
+     "why": "The best way to keep the other offense on the sideline.",
+     "games": 11,
+     "stats": [
+      {
+       "label": "Rush yards",
+       "value": 644.0,
+       "rank": null
+      },
+      {
+       "label": "Total yards",
+       "value": 732.0,
+       "rank": null
+      },
+      {
+       "label": "Touchdowns",
+       "value": 7.0,
+       "rank": null
+      },
+      {
+       "label": "Catches",
+       "value": 12.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    },
+    {
+     "id": "00-0036940",
+     "name": "Odafe Oweh",
+     "pos": "LB",
+     "why": "Washington has struggled to get to the quarterback. He is the best bet to do it.",
+     "games": 14,
+     "stats": [
+      {
+       "label": "Sacks",
+       "value": 7.0,
+       "rank": null
+      },
+      {
+       "label": "QB hits",
+       "value": 17.0,
+       "rank": null
+      },
+      {
+       "label": "Tackles for loss",
+       "value": 9.0,
+       "rank": null
+      }
+     ],
+     "status": null
+    }
+   ]
+  }
+ ]
+}

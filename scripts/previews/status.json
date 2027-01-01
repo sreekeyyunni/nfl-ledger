@@ -1,0 +1,29 @@
+{
+ "week": 17,
+ "checked": "2027-01-01",
+ "players": [
+  {"id": "00-0033280", "team": "SF", "name": "Christian McCaffrey", "status": "unlikely", "note": "Kidney issue, not expected to play", "source": "https://www.foxsports.com/stories/nfl/49ers-rb-christian-mccaffrey-kidney-injury-update"},
+  {"id": "00-0031408", "team": "SF", "name": "Mike Evans", "status": "unlikely", "note": "Achilles, coach doubts he plays", "source": "https://sports.yahoo.com/nfl/articles/shanahan-doubts-evans-samuel-face-082508681.html"},
+  {"id": "00-0035719", "team": "SF", "name": "Deebo Samuel Sr.", "status": "unlikely", "note": "Shoulder, coach doubts he plays", "source": "https://sports.yahoo.com/nfl/articles/shanahan-doubts-evans-samuel-face-082508681.html"},
+  {"id": "00-0036358", "team": "DAL", "name": "CeeDee Lamb", "status": "unlikely", "note": "Concussion, not expected to play", "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-ceedee-lamb-christian-mccaffrey-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-dealing-with-ankle-injury-174604653.html"},
+  {"id": "00-0039851", "team": "NE", "name": "Drake Maye", "status": "out", "note": "Broken fibula, ruled out", "source": "https://www.x95radio.com/2026/12/29/new-england-patriots-rule-out-qb-drake-maye-vs-broncos-leave-week-18-return-open/"},
+  {"id": "00-0039923", "team": "NYG", "name": "J.J. McCarthy", "status": "out", "note": "Broken thumb", "source": "https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/"},
+  {"id": "00-0040236", "team": "CHI", "name": "Kyle Monangai", "status": "out", "note": "Knee sprain, listed out", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0031898", "team": "DEN", "name": "Alex Singleton", "status": "out", "note": "Ankle, listed out", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0039139", "team": "DET", "name": "Jahmyr Gibbs", "status": "questionable", "note": "Ankle, day to day", "source": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html"},
+  {"id": "00-0035700", "team": "GB", "name": "Josh Jacobs", "status": "questionable", "note": "Quad, missing practice", "source": "https://www.rotoballer.com/player-news/josh-jacobs-wont-practice-again-friday-hc-lafleur-notes-some-concern/2035874"},
+  {"id": "00-0034827", "team": "BUF", "name": "DJ Moore", "status": "questionable", "note": "Knee, missing practice", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0038933", "team": "BUF", "name": "Dalton Kincaid", "status": "questionable", "note": "Hip", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0035689", "team": "BUF", "name": "Dawson Knox", "status": "questionable", "note": "Ankle", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0031610", "team": "CAR", "name": "Darren Waller", "status": "questionable", "note": "Knee, missing practice", "source": "https://www.cbssports.com/nfl/injuries/"},
+  {"id": "00-0030565", "team": "NYJ", "name": "Geno Smith", "status": "questionable", "note": "Knee, limited in practice", "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"},
+  {"id": "00-0038476", "team": "NE", "name": "Tommy DeVito", "status": "questionable", "note": "Ribs, expected to start", "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"},
+  {"id": "00-0036912", "team": "PHI", "name": "DeVonta Smith", "status": "questionable", "note": "Calf, missing practice", "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"},
+  {"id": "00-0041438", "team": "TEN", "name": "Carnell Tate", "status": "questionable", "note": "Ankle, missing practice", "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"}
+ ],
+ "starters": {
+  "NYG": {"id": "00-0031503", "name": "Jameis Winston"},
+  "PIT": {"id": "00-0041565", "name": "Drew Allar"},
+  "NYJ": {"id": "00-0030565", "name": "Geno Smith"}
+ }
+}
