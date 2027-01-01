@@ -26,6 +26,11 @@ teams with every conference finalist since 2013. After each season, run it once 
 add the finished season's rosters. It uses no contract or snap-count data, because the sites those
 come from don't allow it to be republished.
 
+`npm run data:draft` rebuilds `draft.json`, the race for a top 5 draft pick, from the same schedule. The
+workflow runs it with the others. Who owns each traded pick is in `src/features/draft/race.ts`. The
+prospects and team needs in `scripts/draft/board.json` are kept by hand: when one changes, edit the file,
+move its `asOf` date and run the command again.
+
 ## Hosting
 
 The site is live at https://nfl-ledger.sreekar-e.workers.dev.
