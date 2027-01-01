@@ -21,9 +21,10 @@ jobs:
         with:
           node-version: 22
       - run: npm run data:season
+      - run: npm run data:stakes
       - name: Commit if anything changed
         run: |
-          git add public/data/season.json public/data/outlook.json
+          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "data:season": "node --disable-warning=ExperimentalWarning scripts/season/update.ts",
+    "data:stakes": "node --disable-warning=ExperimentalWarning scripts/final-stakes/build.ts",
     "test": "vitest run"
   },
   "dependencies": {

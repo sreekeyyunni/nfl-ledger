@@ -16,7 +16,8 @@ Read [AGENTS.md](AGENTS.md) before changing anything.
 
 `npm run data:season` downloads the schedule and scores from nflverse, then rebuilds
 `public/data/season.json` and `public/data/outlook.json` (odds and clinching scenarios). The
-"Refresh season data" workflow runs it on game days and commits any change to `main`. You can
+`npm run data:stakes` then rebuilds `final-stakes.json` from that schedule. The
+"Refresh season data" workflow runs both on game days and commits any change to `main`. You can
 also start it by hand from the repository's Actions tab.
 
 ## Hosting
