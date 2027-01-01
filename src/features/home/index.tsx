@@ -8,6 +8,7 @@ import type { Game, SeasonData } from '@/lib/nfl/types'
 import { getTeam } from '@/lib/teams'
 import { useData } from '@/lib/useData'
 import { FavoriteTeam } from './FavoriteTeam'
+import { LastNight } from './LastNight'
 import { NextMatchups } from './NextMatchups'
 import { stake } from './stake'
 import css from './home.module.css'
@@ -66,6 +67,7 @@ export function HomePage() {
     <div className="page">
       <title>Cover Zero: who wins it all?</title>
       <NextMatchups season={season} />
+      {season.status === 'ready' && outlook.status !== 'loading' && <LastNight season={season.data} outlook={outlook.status === 'ready' ? outlook.data : null} />}
       <FavoriteTeam outlook={outlook.status === 'ready' ? outlook.data : null} />
       <section className={css.odds}>
         <div className={css.pitch}>
