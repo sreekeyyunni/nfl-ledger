@@ -70,7 +70,7 @@ export function HomePage() {
 
   return (
     <div className="page">
-      <title>NFL Ledger: who wins it all?</title>
+      <title>Cover Zero: who wins it all?</title>
       <div className={css.hero}>
         <div className={css.pitch}>
           <h1>Who wins it all?</h1>
@@ -89,6 +89,10 @@ export function HomePage() {
             </div>
           : <DataNotice status={outlook.status} what="the projections" />}
       </div>
+      <Link className={css.feature} to="/final-stakes">
+        <strong>The Final Stakes</strong>
+        <span>Week 18, game by game: who's playing for a spot, a seed or nothing at all.</span>
+      </Link>
       {ready && <Stakes season={season.data} outlook={outlook.data} />}
       <section className={css.section}>
         <h2>Go deeper</h2>

@@ -1,5 +1,7 @@
 # Working in this repo
 
+The site is called **Cover Zero**. The repository and the Cloudflare project stay `nfl-ledger`.
+
 React, TypeScript and Vite, built to static files, with React Router. No backend.
 
 ## Where things go
@@ -20,6 +22,7 @@ menu already import it, so replace the placeholder and don't edit `src/app/`.
 | --- | --- | --- |
 | `home`, `picture`, `play` | `HomePage`, `PicturePage`, `PlayPage` | `/`, `/picture`, `/play` |
 | `players`, `previews`, `props` | `PlayersPage`, `PreviewsPage`, `PropsPage` | `/players`, `/previews`, `/props` |
+| `final-stakes` | `FinalStakesPage` | `/final-stakes` |
 | `style-lab` | `StyleLabPage` | `/style-lab` |
 
 Stay inside your feature's folders. If you need a shared component or token changed, say so in
