@@ -1,0 +1,29 @@
+name: Inspect saved public film notes
+on:
+  push:
+    branches: [codex/film-room]
+    paths: [.github/workflows/film-room-audit.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-notes
+          github-token: ${{ github.token }}
+          run-id: 53199764459
+          path: film-notes
+      - name: Review verified plays for publication
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for name in ('016LXFHpFCk', 'n1dp2ZKi0cc'):
+              path = pathlib.Path('film-notes', name + '-checked.json')
+              if path.exists():
+                  for play in json.loads(path.read_text()):
+                      fields = ['playId','second','offense','defense','why','confidence']
+                      print('VerifiedPlay', name, json.dumps({k:play[k] for k in fields}))
+          PY
