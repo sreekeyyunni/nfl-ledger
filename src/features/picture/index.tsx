@@ -1,17 +1,20 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router'
 import { DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { BracketView } from '@/components/playoffs/BracketView'
 import { buildBracket, pairKey, playedPlayoffs } from '@/lib/nfl/bracket'
 import type { Goal } from '@/lib/nfl/clinching'
-import { describe, goalName, percent, status, type OutlookData } from '@/lib/nfl/outlook'
+import { describe, describePath, goalName, percent, status, type OutlookData } from '@/lib/nfl/outlook'
+import type { GoalPaths, Path } from '@/lib/nfl/paths'
 import { record, Schedule, seed, type ConferenceSeeds, type TieNote } from '@/lib/nfl/seeding'
 import type { SeasonData } from '@/lib/nfl/types'
 import { getTeam, type Conference } from '@/lib/teams'
+import { useFavoriteTeam } from '@/lib/theme'
 import { useData } from '@/lib/useData'
 import css from './picture.module.css'
 
 const CONFS = ['AFC', 'NFC'] as const
+const GOAL_ORDER = ['berth', 'division', 'top'] as const
 
 /** The league publishes its own list each week; we link the ones we've checked ours against. */
 const LEAGUE_LIST: Record<number, string> = {
@@ -38,19 +41,28 @@ function Picture({ season, outlook }: { season: SeasonData; outlook: OutlookData
     return { seeds, bracket, over: !s.final.includes(-1) }
   }, [season])
 
+  // The sections arrive after the data does, too late for the browser to follow a link to one itself.
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView() }, [])
+
   return (
     <Page cover="road"
       title="Playoff picture"
       intro={over ? 'The seeds are set. Here is the bracket.' : `Where things stand in Week ${outlook.week}, and what each team needs.`}
     >
       <UpdatedThrough at={outlook.updatedAt} source="nflverse" />
+      {!over && (
+        <nav className={css.jump} aria-label="On this page">
+          <a className="button" href="#needs">What each team needs</a>
+          <a className="button" href="#race">The race</a>
+        </nav>
+      )}
       <section className={css.section}>
         <h2>{over ? 'The bracket' : 'If the season ended today'}</h2>
         <BracketView bracket={bracket} />
         {!over && <p><Link className="button button--pop" to="/play">Play it out from here</Link></p>}
       </section>
 
-      <section className={css.section}>
+      <section className={css.section} id="race">
         <h2>The race</h2>
         <div className={css.pair}>
           {CONFS.map((c) => <Standings key={c} conf={c} seeds={seeds[c]} outlook={outlook} />)}
@@ -62,12 +74,14 @@ function Picture({ season, outlook }: { season: SeasonData; outlook: OutlookData
       </section>
 
       {outlook.week !== null && (
-        <section className={css.section}>
-          <h2>What clinches in Week {outlook.week}</h2>
-          <div className={css.pair}>{CONFS.map((c) => <Clinching key={c} conf={c} seeds={seeds[c]} outlook={outlook} />)}</div>
+        <section className={css.section} id="needs">
+          <h2>What each team needs</h2>
+          <Needs season={season} seeds={seeds} outlook={outlook} />
           <p className="updated">
-            We work these out by testing thousands of finishes against the league's tiebreakers. Paths that need an exact tie are left out.
-            {LEAGUE_LIST[outlook.week] && <> Compare with <a href={LEAGUE_LIST[outlook.week]}>the NFL's own list</a>.</>}
+            The simplest ways come first, and every one is checked against thousands of finishes using the league's tiebreakers.
+            “Tiebreaker” means the team can end up level with a rival and still go through. Ways that need a tie game are left out,
+            {' '}except where the Week {outlook.week} lists say so.
+            {LEAGUE_LIST[outlook.week] && <> Compare Week {outlook.week} with <a href={LEAGUE_LIST[outlook.week]}>the NFL's own list</a>.</>}
           </p>
         </section>
       )}
@@ -101,7 +115,7 @@ function Standings({ conf, seeds, outlook }: { conf: Conference; seeds: Conferen
                   <td>{r.seed ?? '–'}</td>
                   <th scope="row"><div>
                     <TeamBadge team={r.team} />
-                    <span>{getTeam(r.team).name}
+                    <span>{Object.keys(o.paths).length > 0 ? <a href={`#needs-${r.team}`}>{getTeam(r.team).name}</a> : getTeam(r.team).name}
                       <small>{record(r)}, {(status(r.team, o) ?? (r.seed ? 'Holding a spot' : 'In the hunt')).replace(/^(Clinched|Holding|In)/, (w) => w.toLowerCase()).replace(/^Won/, 'won')}</small></span>
                   </div></th>
                   <td>{cell('berth')}</td><td>{cell('division')}</td><td>{cell('top')}</td>
@@ -116,29 +130,86 @@ function Standings({ conf, seeds, outlook }: { conf: Conference; seeds: Conferen
   )
 }
 
-function Clinching({ conf, seeds, outlook }: { conf: Conference; seeds: ConferenceSeeds; outlook: OutlookData }) {
-  const teams = seeds.rows.filter((r) => {
-    const o = outlook.teams[r.team]
-    return Object.keys(o.clinch).length > 0 || o.eliminated.length > 0
-  })
+function Needs({ season, seeds, outlook }: { season: SeasonData; seeds: Record<Conference, ConferenceSeeds>; outlook: OutlookData }) {
+  const favorite = useFavoriteTeam()
+  const racing = (team: string) => Object.keys(outlook.teams[team].paths).length > 0
+  const card = (team: string, yours = false) => <Need key={team} team={team} yours={yours} season={season} outlook={outlook} />
   return (
-    <div className={css.stack}>
-      <h3>{conf}</h3>
-      {teams.length === 0 && <p className="notice">Nothing left to clinch this week.</p>}
-      {teams.map(({ team }) => {
-        const o = outlook.teams[team]
-        // A playoff spot that only ever comes with the division is the same list twice.
-        const goals = (['top', 'division', 'berth'] as const).filter((g) =>
-          o.clinch[g] && !(g === 'berth' && JSON.stringify(o.clinch.berth) === JSON.stringify(o.clinch.division)))
-        return (
-          <article key={team} className="card">
-            <h4 className={css.team}><TeamBadge team={team} /> {getTeam(team).name}</h4>
-            {goals.map((g) => <Paths key={g} title={`${goalName(g, team)} if`} sets={o.clinch[g]!} />)}
-            {o.eliminated.length > 0 && <Paths title="Out if" sets={o.eliminated} bad />}
-          </article>
-        )
-      })}
-    </div>
+    <>
+      {favorite && (racing(favorite)
+        ? card(favorite, true)
+        : <p className="notice">Your {getTeam(favorite).name} have nothing left to play for in the standings: {status(favorite, outlook.teams[favorite])?.toLowerCase().replace(/no\. 1/, 'No. 1')}.</p>)}
+      <div className={css.pair}>
+        {CONFS.map((c) => {
+          const rows = seeds[c].rows
+          const settled = rows.filter((r) => !racing(r.team) && outlook.teams[r.team].clinched.length > 0)
+          const out = rows.filter((r) => outlook.teams[r.team].out.includes('berth'))
+          return (
+            <div key={c} className={css.stack}>
+              <h3>{c}</h3>
+              {rows.filter((r) => racing(r.team) && r.team !== favorite).map((r) => card(r.team))}
+              {settled.length > 0 && <p className={css.out}><strong>Settled:</strong> {settled.map((r) => `${getTeam(r.team).name} (${status(r.team, outlook.teams[r.team])!.replace(/^[WC]/, (x) => x.toLowerCase())})`).join(', ')}</p>}
+              {out.length > 0 && <p className={css.out}><strong>Out:</strong> {out.map((r) => getTeam(r.team).name).join(', ')}</p>}
+            </div>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+function Need({ team, yours, season, outlook }: { team: string; yours: boolean; season: SeasonData; outlook: OutlookData }) {
+  const o = outlook.teams[team]
+  const same = (a: unknown, b: unknown) => a !== undefined && JSON.stringify(a) === JSON.stringify(b)
+  // For some teams the division is the only way in, so both goals need the same things.
+  const together = same(o.paths.berth, o.paths.division)
+  const rows = GOAL_ORDER.filter((g) => o.paths[g] && !(together && g === 'division'))
+  const names = (goals: Goal[]) => GOAL_ORDER.filter((g) => goals.includes(g)).map((g) => (g === 'berth' ? 'Playoffs' : goalName(g, team))).join(', ')
+  const week = (['berth', 'division', 'top'] as const).filter((g) => o.clinch[g] && !(g === 'division' && same(o.clinch.berth, o.clinch.division)))
+  return (
+    <article className="card" id={`needs-${team}`} data-need>
+      <h4 className={css.team}><TeamBadge team={team} /> {getTeam(team).name}{yours && <span className={css.yours}>Your team</span>}</h4>
+      <dl className={css.needs}>
+        {rows.map((g) => (
+          <div key={g}>
+            <dt>{g === 'berth' ? (together ? `Playoffs and ${goalName('division', team)}` : 'Playoffs') : goalName(g, team)}</dt>
+            <dd><Ways team={team} goal={o.paths[g]} games={season.games} /></dd>
+          </div>
+        ))}
+        {o.clinched.length > 0 && <div><dt className={css.locked}>Locked up</dt><dd>{names(o.clinched)}</dd></div>}
+        {o.out.length > 0 && <div><dt>Out of reach</dt><dd className={css.record}>{names(o.out)}</dd></div>}
+      </dl>
+      {(week.length > 0 || o.eliminated.length > 0) && (
+        <details className={css.more}>
+          <summary>What can settle it in Week {outlook.week}</summary>
+          {week.map((g) => <Paths key={g} title={`${g === 'berth' && same(o.clinch.berth, o.clinch.division) ? `Playoff spot and ${goalName('division', team)}` : goalName(g, team)} if`} sets={o.clinch[g]!} />)}
+          {o.eliminated.length > 0 && <Paths title="Out if" sets={o.eliminated} bad />}
+        </details>
+      )}
+    </article>
+  )
+}
+
+const lower = (x: string) => x[0].toLowerCase() + x.slice(1)
+
+function Ways({ team, goal, games }: { team: string; goal?: GoalPaths; games: SeasonData['games'] }) {
+  if (!goal?.paths.length) return <>Still possible, but it takes more than three other results.</>
+  const line = (p: Path, i: number) => (
+    <li key={i}>{i > 0 ? <><em>or</em> {lower(describePath(team, p, games))}</> : describePath(team, p, games)}{p.tiebreak && <> <span className={css.tag}>Tiebreaker</span></>}</li>
+  )
+  const rest = goal.paths.slice(3)
+  return (
+    <>
+      <ul>{goal.paths.slice(0, 3).map(line)}</ul>
+      {rest.length > 0 && (
+        <details className={css.more}>
+          <summary>{rest.length} more {rest.length === 1 ? 'way' : 'ways'}</summary>
+          <ul>{rest.map((p, i) => line(p, i + 3))}</ul>
+          {goal.more && <p className={css.record}>Longer combinations work too.</p>}
+        </details>
+      )}
+      {rest.length === 0 && goal.more && <p className={css.record}>Longer combinations work too.</p>}
+    </>
   )
 }
 

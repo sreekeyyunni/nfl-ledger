@@ -1,11 +1,12 @@
 /**
  * Rebuilds public/data/season.json (schedule, scores, ratings) and public/data/outlook.json
- * (odds and clinching scenarios) from nflverse. Run with `npm run data:season`.
+ * (odds, clinching scenarios and what each team needs) from nflverse. Run with `npm run data:season`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { playedPlayoffs, pairKey } from '../../src/lib/nfl/bracket.ts'
 import { findOutlooks } from '../../src/lib/nfl/clinching.ts'
+import { findPaths } from '../../src/lib/nfl/paths.ts'
 import { Schedule } from '../../src/lib/nfl/seeding.ts'
 import { simulate } from '../../src/lib/nfl/simulate.ts'
 import type { Game, SeasonData } from '../../src/lib/nfl/types.ts'
@@ -144,12 +145,14 @@ async function main() {
   })
   const round = (x: number) => Math.round(x * 1000) / 1000
   const outlooks = findOutlooks(s, week ?? 0)
+  const paths = findPaths(s, outlooks)
   const teams = Object.fromEntries(TEAM_LIST.map(({ abbr }) => {
     const { win, loss } = split[abbr]
     return [abbr, {
       odds: Object.fromEntries(Object.entries(odds[abbr]).map(([k, v]) => [k, round(v)])),
       swing: win[1] && loss[1] ? { win: round(win[0] / win[1]), loss: round(loss[0] / loss[1]) } : null,
       ...outlooks[abbr],
+      paths: paths[abbr],
     }]
   }))
 

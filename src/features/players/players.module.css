@@ -4,7 +4,7 @@
 .team { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
 .team h2 { display: flex; align-items: center; gap: var(--s3); }
 .record, .pos { color: var(--ink-2); font-family: var(--font); font-weight: 400; font-size: var(--text-sm); }
-.grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.grid { display: grid; gap: var(--s4) var(--s5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .card { display: grid; gap: var(--s3); align-content: space-between; grid-template-rows: auto 1fr auto; }
 .stats { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); }
 .stats dt { color: var(--ink-2); font-size: var(--text-xs); }
@@ -12,5 +12,5 @@
 .rank { display: block; font: 600 var(--text-xs)/1.4 var(--font); color: var(--good); }
 .foot { color: var(--ink-2); font-size: var(--text-sm); }
 .card h3 { scroll-margin-top: var(--s6); }
-.card:has(:target) { border-color: var(--accent); box-shadow: inset 0 3px var(--accent); }
-.vote { display: inline-block; margin-top: var(--s1); font-size: var(--text-xs); color: var(--accent); font-weight: 800; }
+.card:has(:target) { box-shadow: inset 0 8px var(--pop); padding-top: var(--s5); }
+.vote { display: block; margin-top: var(--s1); font-size: var(--text-xs); color: var(--accent); font-weight: 800; }

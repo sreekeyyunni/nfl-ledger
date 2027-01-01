@@ -25,6 +25,7 @@ jobs:
           node-version: 22
       - run: npm run data:season
       - run: npm run data:stakes
+      - run: npm run data:draft
       - name: Refresh the style lab (mornings and manual runs)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 12 * * *'
         # A late or incomplete stats feed must not hold up scores; the page keeps its last good data.
@@ -48,9 +49,16 @@ jobs:
             python3 "scripts/$name/build.py" || { git checkout -- "public/data/$name.json"; failed=1; }
           done
           exit $failed
+      - name: Refresh the blueprint (mornings and manual runs)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 12 * * *'
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet --break-system-packages 'pandas>=2.2,<4'
+          python3 -B scripts/blueprint/test_build.py && python3 -B scripts/blueprint/build.py || { git checkout -- public/data/blueprint.json; exit 1; }
+          git diff --quiet -I '"updatedAt"' -- public/data/blueprint.json && git checkout -- public/data/blueprint.json || true
       - name: Commit if anything changed
         run: |
-          git add public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json public/data/previews.json public/data/players.json public/data/props.json public/data/cover.json
+          git add public/data/draft.json public/data/season.json public/data/outlook.json public/data/final-stakes.json public/data/style-lab.json public/data/previews.json public/data/players.json public/data/props.json public/data/cover.json public/data/blueprint.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
