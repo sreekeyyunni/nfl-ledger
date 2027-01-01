@@ -32,10 +32,12 @@ export interface NextDay {
   rest: Game[]
 }
 
+const isOpen = (g: Game, now: Date) => g.homeScore === null
+  && (isSet(g) ? now.getTime() - Date.parse(g.kickoff) < LONGEST_GAME : g.kickoff >= easternDay(now))
+
 /** The next day with a game still to finish, by Eastern time. */
 export function nextDay(games: Game[], weights: Record<string, number>, now: Date): NextDay | null {
-  const open = (g: Game) => g.homeScore === null
-    && (isSet(g) ? now.getTime() - Date.parse(g.kickoff) < LONGEST_GAME : g.kickoff >= easternDay(now))
+  const open = (g: Game) => isOpen(g, now)
   const key = (g: Game) => `${dayOf(g)}${isSet(g) ? 'T' : ''}`
   const day = games.filter(open).map(key).sort()[0]
   if (!day) return null
@@ -56,6 +58,24 @@ export function nextDay(games: Game[], weights: Record<string, number>, now: Dat
     date: eastern(noon, { weekday: 'long', month: 'long', day: 'numeric' }),
     featured, rest,
   }
+}
+
+export interface LastNight { title: string; games: Game[] }
+
+/**
+ * Yesterday's finals, by Eastern time, or today's once every game today is over and the next matchups
+ * have moved on. Null on days after nobody played.
+ */
+export function lastNight(games: Game[], now: Date): LastNight | null {
+  const today = easternDay(now)
+  const yesterday = easternDay(new Date(Date.parse(`${today}T17:00:00Z`) - 24 * 60 * 60 * 1000))
+  const on = (day: string) => games.filter((g) => isSet(g) && dayOf(g) === day)
+  const done = on(today).some((g) => g.homeScore !== null) && !on(today).some((g) => isOpen(g, now))
+  const finals = on(done ? today : yesterday).filter((g) => g.homeScore !== null).sort((a, b) => a.kickoff.localeCompare(b.kickoff))
+  if (!finals.length) return null
+  const hour = Number(new Date(finals.at(-1)!.kickoff).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }))
+  const night = hour >= 17
+  return { title: done ? (night ? 'Tonight' : 'Earlier today') : night ? 'Last night' : 'Yesterday', games: finals }
 }
 
 /** "8:20 PM ET", so it agrees with the Eastern day above it. */
