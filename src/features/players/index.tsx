@@ -4,11 +4,13 @@ import { formatRecord, ordinal, type Record3 } from '@/features/previews/format'
 import { StatusTag, type Status } from '@/features/previews/StatusTag'
 import { getTeam, type Conference } from '@/lib/teams'
 import { useData } from '@/lib/useData'
+import { Gallery } from './Gallery'
+import { printRank } from './prints'
 import styles from './players.module.css'
 
 interface Stat { label: string; value: number; rank: number | null }
 interface Player { id: string; name: string; pos: string; why: string; games: number; stats: Stat[]; status: Status | null }
-interface PlayerData { updatedAt: string; week: number; teams: { team: string; record: Record3; players: Player[] }[] }
+export interface PlayerData { updatedAt: string; week: number; teams: { team: string; record: Record3; players: Player[] }[] }
 
 const FILTERS: ('All' | Conference)[] = ['All', 'AFC', 'NFC']
 
@@ -25,11 +27,12 @@ export function PlayersPage() {
           {FILTERS.map((f) => <button key={f} className="button" aria-pressed={conf === f} onClick={() => setConf(f)}>{f}</button>)}
         </div>
         <UpdatedThrough at={data.updatedAt} source="nflverse" />
+        <Gallery teams={data.teams} conf={conf} />
       </div>
       {data.teams.filter((t) => conf === 'All' || getTeam(t.team).conf === conf).map((t) => (
         <section key={t.team} className={styles.team}>
           <h2><TeamBadge team={t.team} size="lg" /> {getTeam(t.team).name} <span className={styles.record}>{formatRecord(t.record)}</span></h2>
-          <div className={styles.grid}>{t.players.map((p) => <PlayerCard key={p.id} player={p} />)}</div>
+          <div className={styles.grid}>{t.players.map((p) => <PlayerCard key={p.id} team={t.team} player={p} />)}</div>
         </section>
       ))}
       <p className={styles.foot}>Season totals. A league rank shows when the player is in the top 10. Who made the list and why is our opinion.</p>
@@ -37,11 +40,13 @@ export function PlayersPage() {
   )
 }
 
-function PlayerCard({ player: p }: { player: Player }) {
+function PlayerCard({ player: p, team }: { player: Player; team: string }) {
+  const rank = printRank(p.id, team)
   return (
     <Card className={styles.card}>
       <div>
-        <h3>{p.name} <span className={styles.pos}>{p.pos}</span></h3>
+        <h3 id={`player-${p.id}`} tabIndex={-1}>{p.name} <span className={styles.pos}>{p.pos}</span></h3>
+        {rank && <span className={styles.vote}>2026 NFL Top 100 · #{rank}</span>}
         {p.status && <StatusTag status={p.status} note />}
       </div>
       <p>{p.why}</p>

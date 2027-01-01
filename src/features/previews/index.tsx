@@ -1,3 +1,4 @@
+import { Spotlight } from '@/features/players/Spotlight'
 import { Link, useSearchParams } from 'react-router'
 import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { getTeam } from '@/lib/teams'
@@ -68,7 +69,7 @@ export function PreviewsPage() {
           {groupBy(data.previews, (p) => gameDay(p.kickoff, now)).map(([day, games]) => (
             <section key={day} className={styles.day}>
               <h2>{day} <span className={styles.round}>{roundName(games[0].type, data.week)}</span></h2>
-              <div className={styles.games}>{games.map((g) => <PreviewCard key={g.id} game={g} now={now} />)}</div>
+              <div className={styles.games}>{games.map((g) => <PreviewCard key={g.id} game={g} now={now} week={data.week} />)}</div>
             </section>
           ))}
           <p className={styles.sources}>
@@ -88,7 +89,7 @@ export function PreviewsPage() {
   )
 }
 
-function PreviewCard({ game: g, now }: { game: Preview; now: Date }) {
+function PreviewCard({ game: g, now, week }: { game: Preview; now: Date; week: number }) {
   const timed = g.kickoff.includes('T')
   return (
     <Card className={styles.game}>
@@ -110,6 +111,7 @@ function PreviewCard({ game: g, now }: { game: Preview; now: Date }) {
       <details className={styles.more}>
         <summary>Key matchups, ranks and injuries</summary>
         <div className={styles.moreBody}>
+          <Spotlight away={g.away} home={g.home} week={week} injuries={[...g.injuries.away, ...g.injuries.home]} />
           {g.matchups.map((m) => <div key={m.title}><h4>{m.title}</h4><p>{m.text}</p></div>)}
           <UnitTable off={g.away} def={g.home} units={g.units.away} />
           <UnitTable off={g.home} def={g.away} units={g.units.home} />
