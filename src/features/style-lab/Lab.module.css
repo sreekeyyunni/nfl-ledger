@@ -78,3 +78,6 @@
   .tabs { width: 100%; }
   .tabs button { flex: 1; }
 }
+.scout { margin-top: var(--s3); }
+.scout p { margin-bottom: var(--s3); }
+.snap > p { margin-bottom: var(--s3); }

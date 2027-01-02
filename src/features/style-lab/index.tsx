@@ -3,6 +3,7 @@ import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { getTeam, TEAM_LIST } from '@/lib/teams'
 import { useData } from '@/lib/useData'
 import { defense, describe, matchup, offense, type Metric, type Profile, type Snapshot } from './model'
+import { Explain, Guide } from './Concept'
 import s from './Lab.module.css'
 
 const options = [...TEAM_LIST].sort((a, b) => a.city.localeCompare(b.city))
@@ -48,6 +49,14 @@ function Matchups({ teams, a, b }: { teams: Snapshot['teams']; a: string; b: str
           {' '}{best.defend} ranks #{teams[best.defend][best.right].rank} {counter}.</p>
       </div>
     </section>}
+    <div className={s.snap} key={a + b}>
+      <p><strong>Watch the snap</strong> · {best.name === 'Rushing'
+        ? `Can ${best.defend} force ${best.attack}’s runner back inside?`
+        : best.name === 'Passing'
+          ? `Can ${best.attack} stretch one side of ${best.defend}’s coverage with routes at different depths?`
+          : `If ${best.attack} fakes a handoff, does ${best.defend} leave space behind the linebackers?`}</p>
+      <Explain topic={best.name === 'Rushing' ? 'zone' : best.name === 'Passing' ? 'flood' : 'fake'} />
+    </div>
     <div className={s.grid}>
       {groups.map(group => {
         const { attack, defend } = group[0]
@@ -64,6 +73,20 @@ function Matchups({ teams, a, b }: { teams: Snapshot['teams']; a: string; b: str
     </div>
     <p className={s.note}>Passing and rushing show expected points added (EPA) per dropback and per run. Big plays show the share of snaps gaining 20+ yards on a dropback or 10+ on a run. Lower is better for the defense.</p>
   </>
+}
+
+function ScoutingRead({ code, profile, attack }: { code: string; profile: Profile; attack: boolean }) {
+  const runFirst = profile.passRate.rank > 24
+  const pressure = profile.blitz.rank <= 8
+  const metric = attack ? (runFirst ? 'passRate' : 'playAction') : 'blitz'
+  const stat = describe(metric, profile[metric])
+  return <div className={s.scout} key={code}>
+    <p><strong>{stat.name} · {stat.number}</strong> · {attack
+      ? runFirst ? 'Track the guards to see where the run is headed.' : 'On a run fake, check which linebacker steps forward.'
+      : `Pressure rate ranks #${profile.pressure.rank}. Count the rushers to see how the pressure develops.`}</p>
+    <Explain topic={attack ? runFirst ? 'pull' : 'fake' : pressure ? 'blitz' : 'sim'} />
+    <Explain topic={attack ? runFirst ? 'zone' : 'flood' : 'two'} />
+  </div>
 }
 
 function Lab({ data, codes }: { data: Snapshot; codes: string[] }) {
@@ -91,9 +114,12 @@ function Lab({ data, codes }: { data: Snapshot; codes: string[] }) {
       <div className={s.grid}>
         {[offense, defense].map(metrics => <Card key={metrics[0]}>
           <h2 className={s.title}><TeamBadge team={a} /> {getTeam(a).name} {metrics === offense ? 'offense' : 'defense'}</h2>
+          <ScoutingRead code={a} profile={data.teams[a]} attack={metrics === offense} />
           {metrics.map(metric => <Stat key={metric} metric={metric} profile={data.teams[a]} full />)}
         </Card>)}
       </div>}
+    <p className={s.note}>Diagrams illustrate what to look for. Season ranks alone can’t identify a team’s play calls. Explore more schemes at <a href="https://coaching-tree.app/schemes">Coaching Tree</a>.</p>
+    <Guide />
     <details className={s.note}>
       <summary>How to read the numbers</summary>
       <p>Longer bars mean higher league ranks. Fastest pace and lowest EPA and big-play rate allowed rank first. Other stats rank highest first. Labels group the top eight, middle 16 and bottom eight.</p>
