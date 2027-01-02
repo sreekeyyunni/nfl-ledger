@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T00:32:29Z",
+ "updatedAt": "2027-01-02T02:20:24Z",
  "week": 17,
  "sources": [
   "https://www.nfl.com/news/playoff-clinching-scenarios-for-week-17-of-2026-nfl-season",
@@ -2479,6 +2479,26 @@
       "line": "2 sacks"
      }
     ]
+   },
+   "star": {
+    "id": "00-0036900",
+    "name": "Ja'Marr Chase",
+    "team": "CIN",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "12",
+      "label": "catches"
+     },
+     {
+      "value": "185",
+      "label": "receiving yards"
+     },
+     {
+      "value": "3",
+      "label": "touchdowns"
+     }
+    ]
    }
   },
   {
@@ -2578,6 +2598,26 @@
       "role": "Defense",
       "name": "Roger McCreary",
       "line": "3 passes defended"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0039139",
+    "name": "Jahmyr Gibbs",
+    "team": "DET",
+    "pos": "RB",
+    "stats": [
+     {
+      "value": "25",
+      "label": "carries"
+     },
+     {
+      "value": "94",
+      "label": "rushing yards"
+     },
+     {
+      "value": "2",
+      "label": "touchdowns"
      }
     ]
    }
@@ -2681,6 +2721,22 @@
       "line": "1 interception"
      }
     ]
+   },
+   "star": {
+    "id": "00-0037313",
+    "name": "Montaric Brown",
+    "team": "JAX",
+    "pos": "CB",
+    "stats": [
+     {
+      "value": "2",
+      "label": "interceptions"
+     },
+     {
+      "value": "4",
+      "label": "passes defended"
+     }
+    ]
    }
   },
   {
@@ -2780,6 +2836,26 @@
       "role": "Defense",
       "name": "Ashton Gillotte",
       "line": "2 sacks, 1 forced fumble, 1 pass defended"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0039067",
+    "name": "Rashee Rice",
+    "team": "KC",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "8",
+      "label": "catches"
+     },
+     {
+      "value": "56",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }
@@ -2883,6 +2959,30 @@
       "line": "2 sacks, 1 forced fumble"
      }
     ]
+   },
+   "star": {
+    "id": "00-0040122",
+    "name": "Ashton Jeanty",
+    "team": "LV",
+    "pos": "RB",
+    "stats": [
+     {
+      "value": "19",
+      "label": "carries"
+     },
+     {
+      "value": "101",
+      "label": "rushing yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
+     },
+     {
+      "value": "56",
+      "label": "receiving yards"
+     }
+    ]
    }
   },
   {
@@ -2970,6 +3070,26 @@
       "role": "Defense",
       "name": "Cameron Thomas",
       "line": "1 sack"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0040129",
+    "name": "Emeka Egbuka",
+    "team": "TB",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "8",
+      "label": "catches"
+     },
+     {
+      "value": "89",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }
@@ -3078,6 +3198,26 @@
       "line": "3 sacks, 1 forced fumble, 1 pass defended"
      }
     ]
+   },
+   "star": {
+    "id": "00-0026190",
+    "name": "Calais Campbell",
+    "team": "BAL",
+    "pos": "DE",
+    "stats": [
+     {
+      "value": "3",
+      "label": "sacks"
+     },
+     {
+      "value": "1",
+      "label": "forced fumble"
+     },
+     {
+      "value": "3",
+      "label": "tackles for loss"
+     }
+    ]
    }
   },
   {
@@ -3177,6 +3317,30 @@
       "role": "Defense",
       "name": "Kenneth Grant",
       "line": "1 sack, 1 forced fumble"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0036355",
+    "name": "Justin Herbert",
+    "team": "LAC",
+    "pos": "QB",
+    "stats": [
+     {
+      "value": "21/31",
+      "label": "passing"
+     },
+     {
+      "value": "213",
+      "label": "passing yards"
+     },
+     {
+      "value": "1",
+      "label": "passing touchdown"
+     },
+     {
+      "value": "1",
+      "label": "rushing touchdown"
      }
     ]
    }
@@ -3280,6 +3444,26 @@
       "line": "2 interceptions"
      }
     ]
+   },
+   "star": {
+    "id": "00-0039376",
+    "name": "Spencer Rattler",
+    "team": "NO",
+    "pos": "QB",
+    "stats": [
+     {
+      "value": "18/27",
+      "label": "passing"
+     },
+     {
+      "value": "293",
+      "label": "passing yards"
+     },
+     {
+      "value": "3",
+      "label": "passing touchdowns"
+     }
+    ]
    }
   },
   {
@@ -3373,6 +3557,26 @@
       "role": "Defense",
       "name": "Kingsley Enagbare",
       "line": "2 sacks"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0037740",
+    "name": "Garrett Wilson",
+    "team": "NYJ",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "7",
+      "label": "catches"
+     },
+     {
+      "value": "126",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }
@@ -3476,6 +3680,22 @@
       "line": "2 sacks, 1 forced fumble, 1 pass defended"
      }
     ]
+   },
+   "star": {
+    "id": "00-0040124",
+    "name": "Tetairoa McMillan",
+    "team": "CAR",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "10",
+      "label": "catches"
+     },
+     {
+      "value": "117",
+      "label": "receiving yards"
+     }
+    ]
    }
   },
   {
@@ -3575,6 +3795,26 @@
       "role": "Defense",
       "name": "Jalen Redmond",
       "line": "1 sack"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0041040",
+    "name": "Antonio Williams",
+    "team": "WAS",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "5",
+      "label": "catches"
+     },
+     {
+      "value": "103",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }
@@ -3678,6 +3918,30 @@
       "line": "1 sack"
      }
     ]
+   },
+   "star": {
+    "id": "00-0033526",
+    "name": "Samaje Perine",
+    "team": "CIN",
+    "pos": "RB",
+    "stats": [
+     {
+      "value": "20",
+      "label": "carries"
+     },
+     {
+      "value": "137",
+      "label": "rushing yards"
+     },
+     {
+      "value": "2",
+      "label": "touchdowns"
+     },
+     {
+      "value": "29",
+      "label": "receiving yards"
+     }
+    ]
    }
   },
   {
@@ -3777,6 +4041,26 @@
       "role": "Defense",
       "name": "Ty Okada",
       "line": "1 interception"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0038543",
+    "name": "Jaxon Smith-Njigba",
+    "team": "SEA",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "9",
+      "label": "catches"
+     },
+     {
+      "value": "121",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }
@@ -3880,6 +4164,26 @@
       "line": "0.5 sacks, 1 forced fumble"
      }
     ]
+   },
+   "star": {
+    "id": "00-0034857",
+    "name": "Josh Allen",
+    "team": "BUF",
+    "pos": "QB",
+    "stats": [
+     {
+      "value": "26/39",
+      "label": "passing"
+     },
+     {
+      "value": "291",
+      "label": "passing yards"
+     },
+     {
+      "value": "3",
+      "label": "passing touchdowns"
+     }
+    ]
    }
   },
   {
@@ -3973,6 +4277,26 @@
       "role": "Defense",
       "name": "Cam Lewis",
       "line": "1 interception"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0036275",
+    "name": "D'Andre Swift",
+    "team": "CHI",
+    "pos": "RB",
+    "stats": [
+     {
+      "value": "19",
+      "label": "carries"
+     },
+     {
+      "value": "63",
+      "label": "rushing yards"
+     },
+     {
+      "value": "2",
+      "label": "touchdowns"
      }
     ]
    }
@@ -4074,6 +4398,26 @@
       "role": "Defense",
       "name": "Kenny Moore II",
       "line": "1 forced fumble"
+     }
+    ]
+   },
+   "star": {
+    "id": "00-0039849",
+    "name": "Marvin Harrison Jr.",
+    "team": "HOU",
+    "pos": "WR",
+    "stats": [
+     {
+      "value": "6",
+      "label": "catches"
+     },
+     {
+      "value": "66",
+      "label": "receiving yards"
+     },
+     {
+      "value": "1",
+      "label": "touchdown"
      }
     ]
    }

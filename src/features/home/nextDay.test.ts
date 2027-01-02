@@ -71,6 +71,12 @@ describe('lastNight', () => {
     expect(at([final(saturday[0])], '2027-01-03T14:00:00Z')![0]).toBe('Yesterday')
     expect(at([...saturday.map(final)], '2027-01-06T14:00:00Z')).toBeNull()
   })
+  it('reaches back over one day off, but only on a game day', () => {
+    const thursday = final(game('thu', '2027-01-01T01:15:00Z'))
+    expect(at([thursday, ...saturday], '2027-01-01T20:00:00Z')![0]).toBe('Last night')
+    expect(at([thursday, ...saturday], '2027-01-02T14:00:00Z')).toEqual(['Thursday night', ['thu']])
+    expect(at([thursday, ...sunday], '2027-01-02T14:00:00Z')).toBeNull()
+  })
   it('leaves out a game whose score is not in yet', () => {
     expect(at([final(saturday[0]), saturday[1]], '2027-01-03T14:00:00Z')![1]).toEqual(['sat-early'])
   })
