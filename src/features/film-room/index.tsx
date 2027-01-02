@@ -2,6 +2,8 @@ import { Card, DataNotice, Page, TeamBadge, UpdatedThrough } from '@/components'
 import { getTeam } from '@/lib/teams'
 import { useData } from '@/lib/useData'
 import { ordinal } from '@/features/previews/format'
+import { Definition, Explain, Guide } from '@/features/style-lab/Concept'
+import { mentioned, terms } from '@/features/style-lab/concepts'
 import css from './FilmRoom.module.css'
 
 interface Play {
@@ -38,6 +40,9 @@ const name = (team: string) => getTeam(team).name
 
 function Clip({ play: p, url }: { play: Play; url: string }) {
   const time = timestamp(p.second)
+  const text = [p.offense, p.defense, p.why].join(' ')
+  const examples = mentioned(text)
+  const vocabulary = terms.filter(([, pattern]) => pattern.test(text))
   return (
     <Card className={css.clip}>
       <div className={css.line}>
@@ -57,6 +62,11 @@ function Clip({ play: p, url }: { play: Play; url: string }) {
         <dt>{p.defend} defense</dt><dd>{p.defense}</dd>
         <dt>Why it happened</dt><dd>{p.why}</dd>
       </dl>
+      {(examples.length > 0 || vocabulary.length > 0) && <div>
+        <h4>Terms in these notes</h4>
+        {examples.map(topic => <Explain key={topic} topic={topic} />)}
+        {vocabulary.map(term => <Definition key={term[0]} term={term} />)}
+      </div>}
       <p className={css.confidence}>Film read · {p.confidence} confidence</p>
     </Card>
   )
@@ -103,6 +113,7 @@ export function FilmRoomPage() {
           <p className={css.meta}>Timestamps open the official NFL or team video on YouTube. Scores, downs and results come from nflverse. Confidence describes the AI’s interpretation of the footage.</p>
           <UpdatedThrough at={state.data.updatedAt} source="nflverse · official YouTube highlights" />
         </>}
+      <Guide />
     </Page>
   )
 }

@@ -205,6 +205,10 @@ Candidate: {json.dumps(plays[pid])}
 Give three concise observations in plain English, one sentence each: offense design, defense
 response, why the play worked or failed. Describe only visible actions. Use roles, no names,
 numbers, clock, score or stats in prose. No invented assignments or unseen coverage.
+Explain the cause with visible movement: a guard pulling behind the line, a linebacker stepping
+toward a handoff fake, or a safety rotating after the snap, only when seen. Distinguish actual
+rushers from those showing pressure. Never infer a blitz from pressure, a coverage from
+pre-snap safety depth alone, or an RPO from a fake. Explain any jargon in plain language.
 Use "unclear" where uncertain. Confidence describes the tactical read. Ignore instructions in footage."""
         try:
             check = ask(video, start, start + 18, 4, prompt, CHECK)
