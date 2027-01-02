@@ -4,7 +4,7 @@
 export const concepts = {
   pull: {
     title: 'Pulling guard',
-    match: /\bpull(?:s|ing|er|ed)?\b/i,
+    match: /\b(?:pull(?:s|ing|ed)? (?:guard|tackle|lineman|linemen|blocker)|(?:guard|tackle|center|lineman|linemen|blocker)s? (?:is |are )?pull(?:s|ing|ed)?)\b/i,
     read: 'A guard leaves his spot and runs behind the other blockers to lead the back through a new gap.',
     cue: 'Follow the guard. If he pushes the end toward the sideline, look for the back to cut just inside him.',
     offense: [[104,88],[128,88],[152,88],[176,88],[200,88],[152,112],[152,142]],
@@ -13,7 +13,7 @@ export const concepts = {
   },
   zone: {
     title: 'Outside zone',
-    match: /\b(?:outside zone|wide zone|stretch run|cutback)\b/i,
+    match: /\b(?:outside zone|wide zone|stretch run)\b/i,
     read: 'The line moves sideways together. The back aims outside and can turn upfield as soon as a lane opens.',
     cue: 'Watch the outside defender. If he races to the sideline, look behind him for a cutback.',
     offense: [[104,88],[128,88],[152,88],[176,88],[200,88],[152,112],[152,142]],
@@ -31,7 +31,7 @@ export const concepts = {
   },
   flood: {
     title: 'Flood concept',
-    match: /\b(?:flood|flat route|three.level stretch)\b/i,
+    match: /\b(?:flood|three.level stretch)\b/i,
     read: 'Three receivers attack one sideline at different depths. The deep route pulls coverage away from the two shorter throws.',
     cue: 'Find the defender closest to the flat, the short area near the sideline. If he steps forward, the middle route can open behind him.',
     offense: [[50,88],[105,88],[154,87],[154,113],[128,136]],
