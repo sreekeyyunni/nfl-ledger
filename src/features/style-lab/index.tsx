@@ -49,7 +49,7 @@ function Matchups({ teams, a, b }: { teams: Snapshot['teams']; a: string; b: str
           {' '}{best.defend} ranks #{teams[best.defend][best.right].rank} {counter}.</p>
       </div>
     </section>}
-    <div key={a + b}>
+    <div className={s.snap} key={a + b}>
       <p><strong>Watch the snap</strong> · {best.name === 'Rushing'
         ? `Can ${best.defend} force ${best.attack}’s runner back inside?`
         : best.name === 'Passing'
