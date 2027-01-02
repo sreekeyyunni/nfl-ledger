@@ -1,4 +1,95 @@
 {
-  "updatedAt": "2027-01-01T21:15:00Z",
-  "films": []
+  "updatedAt": "2027-01-02T08:24:55.680799+00:00",
+  "films": [
+    {
+      "video": "caPXQE-lA8c",
+      "game": "2026_17_BAL_CIN",
+      "title": "Week 17",
+      "matchup": "2026_18_CLE_CIN",
+      "summary": "Cincinnati beat Baltimore 37–30 in overtime to win the AFC North. The Bengals tied it with 3:05 left, and Burrow’s touchdown pass to Iosivas won it after a 31-yard throw to Chase on fourth down.",
+      "hook": "Cincinnati finishes the regular season at home against Cleveland.",
+      "plays": [
+        {
+          "quarter": 1,
+          "clock": "06:41",
+          "attack": "CIN",
+          "defend": "BAL",
+          "score": "0–0",
+          "down": 3,
+          "distance": 7,
+          "players": [
+            "J.Burrow",
+            "J.Chase"
+          ],
+          "result": "Pass · 13 yd · TD",
+          "second": 12,
+          "offense": "The quarterback drops back and scrambles to his right, buying time as a wide receiver runs a deep route into the right corner of the end zone.",
+          "defense": "The defensive line pushes the pocket, forcing the quarterback to scramble, while a defensive back trails the receiver toward the sideline.",
+          "why": "The quarterback extends the play by moving out of the pocket and delivers a pass to the receiver, who makes a contested catch along the back right boundary of the end zone.",
+          "confidence": "high",
+          "playId": 420
+        },
+        {
+          "quarter": 2,
+          "clock": "07:38",
+          "attack": "CIN",
+          "defend": "BAL",
+          "score": "7–10",
+          "down": 3,
+          "distance": 10,
+          "players": [
+            "J.Burrow",
+            "T.Higgins"
+          ],
+          "result": "Pass · 22 yd",
+          "second": 54,
+          "offense": "The offense drops the quarterback back to pass and sends a wide receiver deep down the sideline.",
+          "defense": "The defense rushes four linemen while the remaining defenders drop into coverage.",
+          "why": "The quarterback avoids pressure in the pocket and completes a pass to the wide receiver along the sideline for a first down.",
+          "confidence": "high",
+          "playId": 1404
+        },
+        {
+          "quarter": 2,
+          "clock": "01:21",
+          "attack": "CIN",
+          "defend": "BAL",
+          "score": "10–17",
+          "down": 2,
+          "distance": 4,
+          "players": [
+            "J.Burrow",
+            "T.Higgins"
+          ],
+          "result": "Pass · 38 yd",
+          "second": 73,
+          "offense": "The quarterback drops back in the pocket as a receiver runs a deep route down the right sideline.",
+          "defense": "A defensive back stays close in coverage down the field while the defensive line rushes the passer.",
+          "why": "The quarterback buys time and lofts a deep pass that the receiver catches despite close coverage from the defender.",
+          "confidence": "high",
+          "playId": 1851
+        },
+        {
+          "quarter": 2,
+          "clock": "00:29",
+          "attack": "CIN",
+          "defend": "BAL",
+          "score": "10–17",
+          "down": 1,
+          "distance": 7,
+          "players": [
+            "J.Burrow",
+            "J.Chase"
+          ],
+          "result": "Pass · 7 yd · TD",
+          "second": 91,
+          "offense": "The quarterback drops back from shotgun and holds the ball while the outside receiver runs across the back of the end zone.",
+          "defense": "The defenders rush with four linemen and drop the remaining defenders into the end zone to track the receivers.",
+          "why": "The quarterback lofts a high pass over a jumping defender to the receiver in the back of the end zone for a touchdown.",
+          "confidence": "high",
+          "playId": 1954
+        }
+      ]
+    }
+  ]
 }
