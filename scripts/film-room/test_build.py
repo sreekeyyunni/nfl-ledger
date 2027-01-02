@@ -54,18 +54,36 @@ class FilmTest(unittest.TestCase):
     def test_quota_keeps_a_film_with_enough_checked_plays(self):
         ok = dict.fromkeys(('teams', 'score', 'down', 'distance', 'players', 'result'), 'match')
         plays = {i: {'attack': 'KC'} for i in range(8)}
-        scan = {'plays': [{'play': i, 'second': 100 * i + 10} for i in plays]}
+        scan = {'plays': [{'play': i, 'second': 80 * i + 10} for i in plays]}
         for checked in (3, 4):
-            clips = [dict(ok, snap=100 * i + 10, offense='', defense='', why='', confidence='high')
+            clips = [dict(ok, snap=80 * i + 10, offense='', defense='', why='', confidence='high')
                      for i in range(checked)]
             with tempfile.TemporaryDirectory() as folder, patch.object(build, 'WORK', Path(folder)), \
                  patch.object(build, 'load_game', return_value=plays), \
-                 patch.object(build, 'ask', side_effect=[scan, *clips, build.QuotaReached]):
+                 patch.object(build, 'ask', side_effect=[scan, build.NoAnswer('TimeoutError'), *clips, build.QuotaReached]):
                 film = build.review(next(iter(build.FILMS)))
             self.assertEqual(len(film['plays']) if film else None, 4 if checked == 4 else None)
 
+    def test_one_unanswered_clip_does_not_lose_the_film(self):
+        ok = dict.fromkeys(('teams', 'score', 'down', 'distance', 'players', 'result'), 'match')
+        plays = {i: {'attack': 'KC'} for i in range(5)}
+        scan = {'plays': [{'play': i, 'second': 80 * i + 10} for i in plays]}
+        clips = [dict(ok, snap=80 * i + 10, offense='', defense='', why='', confidence='high') for i in plays]
+        clips[1] = build.NoAnswer('TimeoutError')
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, 'WORK', Path(folder)), \
+             patch.object(build, 'load_game', return_value=plays), \
+             patch.object(build, 'ask', side_effect=[scan, build.NoAnswer('TimeoutError'), *clips]):
+            film = build.review(next(iter(build.FILMS)))
+        self.assertEqual([p['playId'] for p in film['plays']], [0, 2, 3, 4])
+
+    def test_scan_halves_alternate_and_stay_in_range(self):
+        first = {'plays': [{'play': 1, 'second': 20}, {'play': 2, 'second': 900}]}
+        second = {'plays': [{'play': 3, 'second': 700}, {'play': 4, 'second': 30}]}
+        with patch.object(build, 'ask', side_effect=[first, second]):
+            self.assertEqual([(h['play'], h['second']) for h in build.locate('v', {})], [(1, 20), (3, 700), (4, 705)])
+
     def test_two_films_fit_the_daily_request_limit(self):
-        self.assertLessEqual(2 * (1 + build.MAX_CLIPS), 20)
+        self.assertLessEqual(2 * (len(build.SCANS) + build.MAX_CLIPS), 20)
 
     def test_unofficial_channels_never_reach_gemini(self):
         body = lambda handle: io.BytesIO(json.dumps(
