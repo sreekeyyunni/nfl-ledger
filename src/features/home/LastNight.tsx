@@ -1,11 +1,13 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { TeamBadge } from '@/components'
-import { formatRecord, groupBy, recapHeadline, roundName, type Record3 } from '@/features/previews/format'
+import { formatRecord, recapHeadline, roundName, type Record3 } from '@/features/previews/format'
 import { percent, status, type OutlookData } from '@/lib/nfl/outlook'
 import type { Game, SeasonData } from '@/lib/nfl/types'
-import { getTeam } from '@/lib/teams'
+import { getTeam, textOn } from '@/lib/teams'
 import { useFavoriteTeam } from '@/lib/theme'
 import { useData } from '@/lib/useData'
+import { coverArt } from './coverArt'
 import css from './home.module.css'
 import { lastNight } from './nextDay'
 import { useNow } from './NextMatchups'
@@ -13,16 +15,17 @@ import { useNow } from './NextMatchups'
 /** The parts of a recap in previews.json shown here */
 interface Recap {
   id: string; overtime: boolean; comeback: number; story: string | null
-  turning: { team: string; when: string; text: string; swing: number }[]
-  leaders: Record<'away' | 'home', { role: string; name: string; line: string }[]> | null
+  /** The biggest box score on the winning team. Null until the play-by-play is in. */
+  star: Star | null
 }
+interface Star { id: string; name: string; team: string; pos: string; stats: { value: string; label: string }[] }
 
 /** Nights with more games than this get one short entry each */
 const FEW = 3
 const SIDES = ['away', 'home'] as const
 const nick = (team: string) => getTeam(team).name
 
-/** What happened the day before. Gone on days after nobody played. */
+/** What happened the last time anyone played: see lastNight for when it shows. */
 export function LastNight({ season, outlook }: { season: SeasonData; outlook: OutlookData | null }) {
   const now = useNow()
   const favorite = useFavoriteTeam()
@@ -63,13 +66,10 @@ function Score({ g }: { g: Game }) {
 }
 
 function Told({ g, recap, season, outlook }: { g: Game; recap?: Recap; season: SeasonData; outlook: OutlookData | null }) {
-  const key = recap?.turning.length ? recap.turning.reduce((a, b) => (b.swing > a.swing ? b : a)) : null
   const after = g.type === 'REG' ? SIDES.flatMap((side) => standing(g[side], season, outlook) ?? []) : playoff(g)
-  const stars = recap?.leaders
-    ? groupBy(SIDES.flatMap((side) => recap.leaders![side].filter((l) => l.role === 'Passing' || l.role === 'Receiving').map((l) => ({ ...l, team: g[side] }))), (l) => l.team)
-    : []
   return (
     <li>
+      {recap?.star && <KeyPlayer star={recap.star} />}
       <div className={css.score}>
         <p className={css.when}>Final{recap?.overtime && ', overtime'}</p>
         <Score g={g} />
@@ -78,21 +78,51 @@ function Told({ g, recap, season, outlook }: { g: Game; recap?: Recap; season: S
       <div className={css.story}>
         <h3>{headline(g, recap)}</h3>
         {recap?.story && <p>{recap.story}</p>}
-        {!recap?.leaders && <p className={css.quiet}>The full recap follows when the play-by-play is in, usually the next morning.</p>}
-        {recap?.leaders && <dl>
-          {key && <div><dt>The biggest play</dt><dd>{key.text}, {key.when}. The {nick(key.team)}’ win chance went up {key.swing} points.</dd></div>}
-          {stars.length > 0 && <div><dt>Top performers</dt>{stars.map(([team, lines]) => lines.map((l) => <dd key={team + l.role}><b>{l.name}</b>, {nick(team)}: {l.line}</dd>))}</div>}
-        </dl>}
+        {!recap?.star && <p className={css.quiet}>The full recap follows when the play-by-play is in, usually the next morning.</p>}
       </div>
     </li>
   )
 }
 
+/** A real photo first, then our drawn portrait, then the team's city print, in the team's colors. */
+function Picture({ star }: { star: Star }) {
+  const art = coverArt(star.team, [star])
+  const t = getTeam(star.team)
+  const style = { '--primary': t.color, '--secondary': t.color2 } as CSSProperties
+  return <div className={`${css.portrait} ${art ? css.photo : ''}`} style={style}><img src={`${import.meta.env.BASE_URL}${art?.src ?? `covers/${star.team}.webp`}`} width="408" height="408" alt="" loading="lazy" /></div>
+}
+
+function KeyPlayer({ star }: { star: Star }) {
+  const t = getTeam(star.team)
+  const photo = coverArt(star.team, [star])?.photo
+  return (
+    <figure className={css.star} style={{ '--team': t.color, '--team-2': t.color2, '--on-team': textOn(t.color) } as CSSProperties}>
+      <div className={css.poster}>
+        <Picture star={star} />
+        <div>
+          <p>Key player</p>
+          <p className={css.starName}>{star.name}</p>
+          <p>{t.name} {star.pos}</p>
+          <ul>{star.stats.map((s) => <li key={s.label}><b>{s.value}</b> {s.label}</li>)}</ul>
+        </div>
+      </div>
+      {photo && <figcaption>Photo: <a href={photo.source}>{photo.by}</a>, <a href={photo.licenseUrl}>{photo.license}</a> (cropped)</figcaption>}
+    </figure>
+  )
+}
+
 function Brief({ g, recap }: { g: Game; recap?: Recap }) {
+  const photo = recap?.star && coverArt(recap.star.team, [recap.star])?.photo
   return (
     <li>
       <h3>{headline(g, recap)}</h3>
-      {recap?.story && <p>{recap.story}</p>}
+      {recap?.star && (
+        <div className={css.starLine}>
+          <Picture star={recap.star} />
+          <p><b>{recap.star.name}</b><br />{recap.star.stats.map((s) => `${s.value} ${s.label}`).join(', ')}</p>
+        </div>
+      )}
+      {photo && <p className={css.credit}>Photo: <a href={photo.source}>{photo.by}</a>, <a href={photo.licenseUrl}>{photo.license}</a> (cropped)</p>}
     </li>
   )
 }

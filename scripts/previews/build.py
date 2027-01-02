@@ -73,6 +73,45 @@ def leaders(w, team):
     return out
 
 
+def key_player(w, teams):
+    """The biggest box score on the winning team (either team after a tie), with the stats behind it.
+
+    Offense is ranked by PPR fantasy points. Defense uses 5 a sack, 6 an interception or touchdown,
+    3 a forced fumble and 1 a tackle for loss or pass defended, so a takeover game can beat a good one on offense.
+    """
+    t = w[w.team.isin(teams)]
+    d = (t.def_sacks * 5 + (t.def_interceptions + t.def_tds) * 6 + t.def_fumbles_forced * 3
+         + t.def_tackles_for_loss + t.def_pass_defended).fillna(0)
+    off = t.fantasy_points_ppr.fillna(0)
+    best = (off.clip(lower=0) + d).idxmax()
+    p = t.loc[best]
+    n = lambda col: 0 if pd.isna(p[col]) else float(p[col])
+    stat = lambda col, one, many: {'value': f'{n(col):g}', 'label': one if n(col) == 1 else many}
+    if d[best] > off[best]:
+        stats = [stat(*c) for c in (('def_sacks', 'sack', 'sacks'), ('def_interceptions', 'interception', 'interceptions'),
+                                    ('def_tds', 'touchdown', 'touchdowns'), ('def_fumbles_forced', 'forced fumble', 'forced fumbles'),
+                                    ('def_tackles_for_loss', 'tackle for loss', 'tackles for loss'), ('def_pass_defended', 'pass defended', 'passes defended'))
+                 if n(c[0])][:3]
+    elif n('attempts') >= 10:
+        stats = [{'value': f"{n('completions'):g}/{n('attempts'):g}", 'label': 'passing'}, stat('passing_yards', 'passing yard', 'passing yards'),
+                 stat('passing_tds', 'passing touchdown', 'passing touchdowns')]
+        if n('rushing_tds'):
+            stats.append(stat('rushing_tds', 'rushing touchdown', 'rushing touchdowns'))
+        elif n('rushing_yards') >= 40:
+            stats.append(stat('rushing_yards', 'rushing yard', 'rushing yards'))
+    else:
+        rush, rec = n('rushing_yards'), n('receiving_yards')
+        tds = {'value': f"{n('rushing_tds') + n('receiving_tds'):g}", 'label': 'touchdown' if n('rushing_tds') + n('receiving_tds') == 1 else 'touchdowns'}
+        if rush > rec:
+            stats = [stat('carries', 'carry', 'carries'), stat('rushing_yards', 'rushing yard', 'rushing yards')]
+            other = stat('receiving_yards', 'receiving yard', 'receiving yards') if rec >= 20 else None
+        else:
+            stats = [stat('receptions', 'catch', 'catches'), stat('receiving_yards', 'receiving yard', 'receiving yards')]
+            other = stat('rushing_yards', 'rushing yard', 'rushing yards') if rush >= 20 else None
+        stats += [tds] * (tds['value'] != '0') + [other] * bool(other)
+    return {'id': p.player_id, 'name': p.player_display_name, 'team': p.team, 'pos': p.position, 'stats': stats}
+
+
 def describe(p, names, nicknames):
     """A plain sentence for a play, or None for plays we can't describe cleanly."""
     who = lambda col, alt: names.get(p[col]) or p[alt]
@@ -120,7 +159,7 @@ def recap(row, pbp, weeks, names, teams, stories):
     w = weeks[weeks.game_id == row.game_id]
     base = {'id': row.game_id, 'type': row.game_type, 'week': int(row.week), 'away': row.away_team, 'home': row.home_team, 'kickoff': row.kickoff,
             'awayScore': int(row.away_score), 'homeScore': int(row.home_score), 'overtime': bool(row.overtime == 1),
-            'story': stories.get(row.game_id), 'comeback': 0, 'quarters': [], 'turning': [], 'leaders': None}
+            'story': stories.get(row.game_id), 'comeback': 0, 'quarters': [], 'turning': [], 'leaders': None, 'star': None}
     if not len(p) or set(w.team) != {row.away_team, row.home_team}:
         return base  # the score is in, but the play-by-play and box score come overnight
     line, a0, h0 = [], 0, 0
@@ -138,7 +177,8 @@ def recap(row, pbp, weeks, names, teams, stories):
     winner = row.home_team if row.home_score > row.away_score else row.away_team
     return {**base, 'story': base['story'] or auto.recap_story(row, p, auto.star_line(w, winner), teams),
             'comeback': int(max(0, -lead.min())), 'quarters': line, 'turning': points,
-            'leaders': {'away': leaders(w, row.away_team), 'home': leaders(w, row.home_team)}}
+            'leaders': {'away': leaders(w, row.away_team), 'home': leaders(w, row.home_team)},
+            'star': key_player(w, [row.away_team, row.home_team] if row.home_score == row.away_score else [winner])}
 
 
 def main():

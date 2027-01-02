@@ -64,17 +64,24 @@ export interface LastNight { title: string; games: Game[] }
 
 /**
  * Yesterday's finals, by Eastern time, or today's once every game today is over and the next matchups
- * have moved on. Null on days after nobody played.
+ * have moved on. On a game day after a day off it goes back one more day, so Thursday night still shows on
+ * Saturday. Null otherwise, as in midweek.
  */
 export function lastNight(games: Game[], now: Date): LastNight | null {
   const today = easternDay(now)
-  const yesterday = easternDay(new Date(Date.parse(`${today}T17:00:00Z`) - 24 * 60 * 60 * 1000))
+  const back = (days: number) => easternDay(new Date(Date.parse(`${today}T17:00:00Z`) - days * 24 * 60 * 60 * 1000))
   const on = (day: string) => games.filter((g) => isSet(g) && dayOf(g) === day)
   const done = on(today).some((g) => g.homeScore !== null) && !on(today).some((g) => isOpen(g, now))
-  const finals = on(done ? today : yesterday).filter((g) => g.homeScore !== null).sort((a, b) => a.kickoff.localeCompare(b.kickoff))
+  const dayOff = !done && on(today).length > 0 && !on(back(1)).length
+  const day = done ? today : back(dayOff ? 2 : 1)
+  const finals = on(day).filter((g) => g.homeScore !== null).sort((a, b) => a.kickoff.localeCompare(b.kickoff))
   if (!finals.length) return null
   const hour = Number(new Date(finals.at(-1)!.kickoff).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }))
   const night = hour >= 17
+  if (dayOff) {
+    const weekday = eastern(new Date(`${day}T17:00:00Z`), { weekday: 'long' })
+    return { title: night ? `${weekday} night` : weekday, games: finals }
+  }
   return { title: done ? (night ? 'Tonight' : 'Earlier today') : night ? 'Last night' : 'Yesterday', games: finals }
 }
 
