@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T22:55:04Z",
+ "updatedAt": "2027-01-02T00:33:14Z",
  "week": 17,
  "games": {
   "2026_17_WAS_JAX": {
@@ -178,11 +178,6 @@
   "2026_17_LA_TB": {
    "LA": [
     {
-     "id": "00-0033868",
-     "name": "Myles Garrett",
-     "pos": "LB"
-    },
-    {
      "id": "00-0026498",
      "name": "Matthew Stafford",
      "pos": "QB"
@@ -235,11 +230,6 @@
      "id": "00-0037744",
      "name": "Trey McBride",
      "pos": "TE"
-    },
-    {
-     "id": "00-0039577",
-     "name": "Kedon Slovis",
-     "pos": "QB"
     }
    ]
   },
@@ -272,9 +262,9 @@
   "2026_17_PHI_SF": {
    "PHI": [
     {
-     "id": "00-0038386",
-     "name": "Jalen Carter",
-     "pos": "DL"
+     "id": "00-0039841",
+     "name": "Cooper DeJean",
+     "pos": "DB"
     },
     {
      "id": "00-0038400",
