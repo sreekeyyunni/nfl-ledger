@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T19:24:47Z",
+ "updatedAt": "2027-01-02T00:32:29Z",
  "week": 17,
  "teams": [
   {
@@ -139,7 +139,7 @@
      "id": "00-0033280",
      "name": "Christian McCaffrey",
      "pos": "RB",
-     "why": "The offense is built around him. A kidney issue has his Week 17 in doubt, so his health is one of the biggest questions in the NFC.",
+     "why": "The offense is built around him. A kidney issue has him out for Week 17, so his health is one of the biggest questions in the NFC.",
      "games": 15,
      "stats": [
       {
@@ -164,9 +164,9 @@
       }
      ],
      "status": {
-      "status": "unlikely",
-      "note": "Kidney issue, not expected to play",
-      "source": "https://www.foxsports.com/stories/nfl/49ers-rb-christian-mccaffrey-kidney-injury-update"
+      "status": "out",
+      "note": "Kidney, considered week to week",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      }
     },
     {
@@ -359,8 +359,8 @@
      ],
      "status": {
       "status": "questionable",
-      "note": "Ankle, day to day",
-      "source": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html"
+      "note": "Ankle, coach says he is good to go",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     },
     {
@@ -1263,8 +1263,8 @@
      ],
      "status": {
       "status": "out",
-      "note": "Broken fibula, ruled out",
-      "source": "https://www.x95radio.com/2026/12/29/new-england-patriots-rule-out-qb-drake-maye-vs-broncos-leave-week-18-return-open/"
+      "note": "Fibula",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     },
     {
@@ -1295,7 +1295,11 @@
        "rank": null
       }
      ],
-     "status": null
+     "status": {
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     }
     },
     {
      "id": "00-0040574",

@@ -133,6 +133,9 @@ def practice_watch(week):
     inj = read(f'injuries_{SEASON}.csv')
     inj = inj[inj.week == week]
     official = set(inj[inj.report_status.notna()].team)
+    notes = curated('previews/status.json')
+    if notes['week'] == week:
+        official |= set(notes.get('final', []))  # teams whose final report we entered by hand
     dnp = inj[inj.practice_status.fillna('').str.startswith('Did Not') & ~inj.team.isin(official)]
     return dnp[~dnp.practice_primary_injury.fillna('').str.contains('Not injury related')]
 
