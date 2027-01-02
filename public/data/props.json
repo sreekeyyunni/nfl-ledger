@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T19:24:48Z",
+ "updatedAt": "2027-01-02T00:32:31Z",
  "week": 17,
  "games": [
   {
@@ -1115,8 +1115,9 @@
    "opp": "ATL",
    "pos": "RB",
    "status": {
-    "status": "missed practice",
-    "note": "Illness"
+    "status": "questionable",
+    "note": "Illness",
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": 0.46550342276577383,
    "lines": [
@@ -2432,10 +2433,7 @@
    "team": "DAL",
    "opp": "NYG",
    "pos": "RB",
-   "status": {
-    "status": "missed practice",
-    "note": "Knee"
-   },
+   "status": null,
    "tdChance": 0.11275143738616822,
    "lines": [
     {
@@ -2836,6 +2834,36 @@
    ]
   },
   {
+   "id": "00-0035537",
+   "name": "Ty Johnson",
+   "team": "BUF",
+   "opp": "MIA",
+   "pos": "RB",
+   "status": null,
+   "tdChance": null,
+   "lines": [
+    {
+     "stat": "receptions",
+     "label": "Catches",
+     "proj": 2.6,
+     "low": 1,
+     "high": 3,
+     "avg": 2.7,
+     "last5": [
+      2,
+      1,
+      1,
+      2,
+      4
+     ],
+     "oppRank": 20,
+     "oppAllows": 20.1,
+     "extraWork": false,
+     "matchup": 0.989
+    }
+   ]
+  },
+  {
    "id": "00-0037261",
    "name": "Khalil Shakir",
    "team": "BUF",
@@ -2934,59 +2962,6 @@
    ]
   },
   {
-   "id": "00-0034827",
-   "name": "DJ Moore",
-   "team": "BUF",
-   "opp": "MIA",
-   "pos": "WR",
-   "status": {
-    "status": "questionable",
-    "note": "Knee, missing practice",
-    "source": "https://www.cbssports.com/nfl/injuries/"
-   },
-   "tdChance": 0.4368314091425405,
-   "lines": [
-    {
-     "stat": "receiving_yards",
-     "label": "Receiving yards",
-     "proj": 65.0,
-     "low": 27,
-     "high": 87,
-     "avg": 61.3,
-     "last5": [
-      15,
-      35,
-      98,
-      113,
-      70
-     ],
-     "oppRank": 22,
-     "oppAllows": 227.7,
-     "extraWork": false,
-     "matchup": 0.993
-    },
-    {
-     "stat": "receptions",
-     "label": "Catches",
-     "proj": 4.2,
-     "low": 2,
-     "high": 5,
-     "avg": 4.1,
-     "last5": [
-      2,
-      4,
-      7,
-      6,
-      3
-     ],
-     "oppRank": 20,
-     "oppAllows": 20.1,
-     "extraWork": false,
-     "matchup": 0.989
-    }
-   ]
-  },
-  {
    "id": "00-0038933",
    "name": "Dalton Kincaid",
    "team": "BUF",
@@ -2995,7 +2970,7 @@
    "status": {
     "status": "questionable",
     "note": "Hip",
-    "source": "https://www.cbssports.com/nfl/injuries/"
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": 0.2552196565034387,
    "lines": [
@@ -3126,8 +3101,8 @@
    "pos": "QB",
    "status": {
     "status": "questionable",
-    "note": "Knee, limited in practice",
-    "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
+    "note": "Knee, game-time decision",
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": null,
    "lines": [
@@ -3638,39 +3613,6 @@
    ]
   },
   {
-   "id": "00-0039361",
-   "name": "Bucky Irving",
-   "team": "TB",
-   "opp": "LA",
-   "pos": "RB",
-   "status": {
-    "status": "missed practice",
-    "note": "Ankle"
-   },
-   "tdChance": 0.5462821912480457,
-   "lines": [
-    {
-     "stat": "rushing_yards",
-     "label": "Rush yards",
-     "proj": 85.0,
-     "low": 45,
-     "high": 110,
-     "avg": 90.0,
-     "last5": [
-      97,
-      68,
-      144,
-      85,
-      48
-     ],
-     "oppRank": 28,
-     "oppAllows": 75.0,
-     "extraWork": false,
-     "matchup": 0.925
-    }
-   ]
-  },
-  {
    "id": "00-0039738",
    "name": "Blake Corum",
    "team": "LA",
@@ -3697,6 +3639,36 @@
      "oppAllows": 79.6,
      "extraWork": false,
      "matchup": 0.944
+    }
+   ]
+  },
+  {
+   "id": "00-0038951",
+   "name": "Sean Tucker",
+   "team": "TB",
+   "opp": "LA",
+   "pos": "RB",
+   "status": null,
+   "tdChance": 0.4357228184481611,
+   "lines": [
+    {
+     "stat": "rushing_yards",
+     "label": "Rush yards",
+     "proj": 54.0,
+     "low": 29,
+     "high": 70,
+     "avg": 32.2,
+     "last5": [
+      0,
+      0,
+      24,
+      93,
+      125
+     ],
+     "oppRank": 28,
+     "oppAllows": 75.0,
+     "extraWork": true,
+     "matchup": 0.925
     }
    ]
   },
@@ -3746,36 +3718,6 @@
      "oppAllows": 20.7,
      "extraWork": false,
      "matchup": 1.001
-    }
-   ]
-  },
-  {
-   "id": "00-0038951",
-   "name": "Sean Tucker",
-   "team": "TB",
-   "opp": "LA",
-   "pos": "RB",
-   "status": null,
-   "tdChance": 0.3171452643143955,
-   "lines": [
-    {
-     "stat": "rushing_yards",
-     "label": "Rush yards",
-     "proj": 36.0,
-     "low": 19,
-     "high": 47,
-     "avg": 32.2,
-     "last5": [
-      0,
-      0,
-      24,
-      93,
-      125
-     ],
-     "oppRank": 28,
-     "oppAllows": 75.0,
-     "extraWork": false,
-     "matchup": 0.925
     }
    ]
   },
@@ -3992,10 +3934,7 @@
    "team": "LA",
    "opp": "TB",
    "pos": "TE",
-   "status": {
-    "status": "missed practice",
-    "note": "Hip"
-   },
+   "status": null,
    "tdChance": 0.11570090402639976,
    "lines": [
     {
@@ -4208,59 +4147,6 @@
    ]
   },
   {
-   "id": "00-0041438",
-   "name": "Carnell Tate",
-   "team": "TEN",
-   "opp": "PIT",
-   "pos": "WR",
-   "status": {
-    "status": "questionable",
-    "note": "Ankle, missing practice",
-    "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
-   },
-   "tdChance": 0.3784182886056656,
-   "lines": [
-    {
-     "stat": "receiving_yards",
-     "label": "Receiving yards",
-     "proj": 82.0,
-     "low": 35,
-     "high": 111,
-     "avg": 77.7,
-     "last5": [
-      58,
-      141,
-      187,
-      112,
-      21
-     ],
-     "oppRank": 21,
-     "oppAllows": 228.3,
-     "extraWork": false,
-     "matchup": 0.994
-    },
-    {
-     "stat": "receptions",
-     "label": "Catches",
-     "proj": 5.1,
-     "low": 3,
-     "high": 7,
-     "avg": 4.9,
-     "last5": [
-      2,
-      8,
-      6,
-      6,
-      3
-     ],
-     "oppRank": 8,
-     "oppAllows": 22.2,
-     "extraWork": false,
-     "matchup": 1.025
-    }
-   ]
-  },
-  {
    "id": "00-0035640",
    "name": "DK Metcalf",
    "team": "PIT",
@@ -4425,8 +4311,27 @@
    "opp": "PIT",
    "pos": "WR",
    "status": null,
-   "tdChance": null,
+   "tdChance": 0.09147340807148807,
    "lines": [
+    {
+     "stat": "receiving_yards",
+     "label": "Receiving yards",
+     "proj": 28.0,
+     "low": 12,
+     "high": 38,
+     "avg": 25.9,
+     "last5": [
+      7,
+      49,
+      19,
+      66,
+      30
+     ],
+     "oppRank": 21,
+     "oppAllows": 228.3,
+     "extraWork": false,
+     "matchup": 0.994
+    },
     {
      "stat": "receptions",
      "label": "Catches",
@@ -4498,6 +4403,36 @@
    ]
   },
   {
+   "id": "00-0040584",
+   "name": "Gunnar Helm",
+   "team": "TEN",
+   "opp": "PIT",
+   "pos": "TE",
+   "status": null,
+   "tdChance": null,
+   "lines": [
+    {
+     "stat": "receptions",
+     "label": "Catches",
+     "proj": 3.0,
+     "low": 2,
+     "high": 4,
+     "avg": 2.8,
+     "last5": [
+      3,
+      0,
+      8,
+      4,
+      1
+     ],
+     "oppRank": 8,
+     "oppAllows": 22.2,
+     "extraWork": false,
+     "matchup": 1.025
+    }
+   ]
+  },
+  {
    "id": "00-0041562",
    "name": "Fernando Mendoza",
    "team": "LV",
@@ -4528,50 +4463,20 @@
    ]
   },
   {
-   "id": "00-0037263",
-   "name": "Tyler Allgeier",
-   "team": "ARI",
-   "opp": "LV",
-   "pos": "RB",
-   "status": null,
-   "tdChance": 0.38466344841733036,
-   "lines": [
-    {
-     "stat": "rushing_yards",
-     "label": "Rush yards",
-     "proj": 60.0,
-     "low": 32,
-     "high": 78,
-     "avg": 49.9,
-     "last5": [
-      23,
-      83,
-      141,
-      48,
-      71
-     ],
-     "oppRank": 6,
-     "oppAllows": 110.1,
-     "extraWork": false,
-     "matchup": 1.058
-    }
-   ]
-  },
-  {
    "id": "00-0040122",
    "name": "Ashton Jeanty",
    "team": "LV",
    "opp": "ARI",
    "pos": "RB",
    "status": null,
-   "tdChance": 0.4601371762577403,
+   "tdChance": 0.5583565026015871,
    "lines": [
     {
      "stat": "rushing_yards",
      "label": "Rush yards",
-     "proj": 51.0,
-     "low": 27,
-     "high": 66,
+     "proj": 67.0,
+     "low": 36,
+     "high": 87,
      "avg": 46.3,
      "last5": [
       79,
@@ -4582,7 +4487,7 @@
      ],
      "oppRank": 3,
      "oppAllows": 111.7,
-     "extraWork": false,
+     "extraWork": true,
      "matchup": 1.063
     },
     {
@@ -4626,6 +4531,36 @@
    ]
   },
   {
+   "id": "00-0037263",
+   "name": "Tyler Allgeier",
+   "team": "ARI",
+   "opp": "LV",
+   "pos": "RB",
+   "status": null,
+   "tdChance": 0.38466344841733036,
+   "lines": [
+    {
+     "stat": "rushing_yards",
+     "label": "Rush yards",
+     "proj": 60.0,
+     "low": 32,
+     "high": 78,
+     "avg": 49.9,
+     "last5": [
+      23,
+      83,
+      141,
+      48,
+      71
+     ],
+     "oppRank": 6,
+     "oppAllows": 110.1,
+     "extraWork": false,
+     "matchup": 1.058
+    }
+   ]
+  },
+  {
    "id": "00-0041027",
    "name": "Jeremiyah Love",
    "team": "ARI",
@@ -4652,39 +4587,6 @@
      "oppAllows": 110.1,
      "extraWork": false,
      "matchup": 1.058
-    }
-   ]
-  },
-  {
-   "id": "00-0040878",
-   "name": "Mike Washington Jr.",
-   "team": "LV",
-   "opp": "ARI",
-   "pos": "RB",
-   "status": {
-    "status": "missed practice",
-    "note": "Concussion"
-   },
-   "tdChance": 0.14246350081072845,
-   "lines": [
-    {
-     "stat": "rushing_yards",
-     "label": "Rush yards",
-     "proj": 38.0,
-     "low": 20,
-     "high": 49,
-     "avg": 33.9,
-     "last5": [
-      42,
-      19,
-      58,
-      64,
-      28
-     ],
-     "oppRank": 3,
-     "oppAllows": 111.7,
-     "extraWork": false,
-     "matchup": 1.063
     }
    ]
   },
@@ -4993,8 +4895,8 @@
    "pos": "RB",
    "status": {
     "status": "questionable",
-    "note": "Ankle, day to day",
-    "source": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html"
+    "note": "Ankle, coach says he is good to go",
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": 0.732707054857846,
    "lines": [
@@ -5457,14 +5359,14 @@
    "opp": "SF",
    "pos": "RB",
    "status": null,
-   "tdChance": 0.2532360503114326,
+   "tdChance": 0.28337594993083504,
    "lines": [
     {
      "stat": "rushing_yards",
      "label": "Rush yards",
-     "proj": 33.0,
-     "low": 18,
-     "high": 43,
+     "proj": 38.0,
+     "low": 20,
+     "high": 49,
      "avg": 25.4,
      "last5": [
       0,
@@ -5477,59 +5379,6 @@
      "oppAllows": 74.5,
      "extraWork": true,
      "matchup": 0.923
-    }
-   ]
-  },
-  {
-   "id": "00-0036912",
-   "name": "DeVonta Smith",
-   "team": "PHI",
-   "opp": "SF",
-   "pos": "WR",
-   "status": {
-    "status": "questionable",
-    "note": "Calf, missing practice",
-    "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
-   },
-   "tdChance": 0.425677024912005,
-   "lines": [
-    {
-     "stat": "receiving_yards",
-     "label": "Receiving yards",
-     "proj": 74.0,
-     "low": 31,
-     "high": 100,
-     "avg": 75.4,
-     "last5": [
-      200,
-      60,
-      0,
-      99,
-      44
-     ],
-     "oppRank": 13,
-     "oppAllows": 237.8,
-     "extraWork": false,
-     "matchup": 1.009
-    },
-    {
-     "stat": "receptions",
-     "label": "Catches",
-     "proj": 5.2,
-     "low": 3,
-     "high": 7,
-     "avg": 5.3,
-     "last5": [
-      11,
-      4,
-      0,
-      4,
-      3
-     ],
-     "oppRank": 3,
-     "oppAllows": 23.8,
-     "extraWork": false,
-     "matchup": 1.05
     }
    ]
   },
@@ -5797,8 +5646,8 @@
    "pos": "QB",
    "status": {
     "status": "questionable",
-    "note": "Ribs, expected to start",
-    "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
+    "note": "Chest, expected to start",
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": null,
    "lines": [
@@ -5830,8 +5679,9 @@
    "opp": "DEN",
    "pos": "RB",
    "status": {
-    "status": "missed practice",
-    "note": "Knee"
+    "status": "questionable",
+    "note": "Knee",
+    "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
    },
    "tdChance": 0.413482631033402,
    "lines": [

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T19:24:46Z",
+ "updatedAt": "2027-01-02T00:32:29Z",
  "week": 17,
  "sources": [
   "https://www.nfl.com/news/playoff-clinching-scenarios-for-week-17-of-2026-nfl-season",
@@ -353,7 +353,7 @@
    "tv": "FOX",
    "headline": "Bijan Robinson returns against a soft front",
    "stakes": "Both teams are out of the race.",
-   "story": "Robinson says he will play after missing Week 16 with a knee issue. Spencer Rattler starts for New Orleans with Tyler Shough on injured reserve.",
+   "story": "Robinson is cleared to play after missing Week 16 with a knee issue. Spencer Rattler starts for New Orleans with Tyler Shough on injured reserve.",
    "matchups": [
     {
      "title": "Bijan Robinson vs. the Saints run defense",
@@ -421,28 +421,32 @@
      {
       "name": "Audric Estime",
       "pos": "RB",
-      "status": "missed practice",
-      "note": "Illness"
+      "status": "questionable",
+      "note": "Illness",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
-      "name": "Corey Levin",
-      "pos": "C",
-      "status": "missed practice",
-      "note": "Ankle"
+      "name": "Zach Harrison",
+      "pos": "DL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Zach Harrison",
-      "pos": "DE",
-      "status": "missed practice",
-      "note": "Knee"
+      "name": "Corey Levin",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Gervon Dexter Sr.",
-      "pos": "DT",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -549,35 +553,46 @@
      {
       "name": "DeMarcus Lawrence",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Shoulder"
-     },
-     {
-      "name": "Quenton Nelson",
-      "pos": "G",
-      "status": "missed practice",
-      "note": "Knee"
+      "status": "out",
+      "note": "Shoulder",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Josh Jobe",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "DB",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jalen Milroe",
+      "pos": "QB",
+      "status": "questionable",
+      "note": "Oblique",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Irvin Charles",
+      "pos": "WR",
+      "status": "questionable",
+      "note": "Ribs",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
       "name": "Darren Waller",
       "pos": "TE",
-      "status": "questionable",
-      "note": "Knee, missing practice",
-      "source": "https://www.cbssports.com/nfl/injuries/"
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Damien Lewis",
-      "pos": "G",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "OL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -676,9 +691,24 @@
     "home": [
      {
       "name": "Tyson Campbell",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "DB",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Blake Whiteheart",
+      "pos": "TE",
+      "status": "questionable",
+      "note": "Illness",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Grant Delpit",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Rib",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -778,53 +808,73 @@
       "name": "J.J. McCarthy",
       "pos": "QB",
       "status": "out",
-      "note": "Broken thumb",
-      "source": "https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/"
+      "note": "Thumb",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Dawuane Smoot",
-      "pos": "DE",
-      "status": "missed practice",
-      "note": "Hip"
-     },
-     {
-      "name": "Elijah Campbell",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Calf"
+      "name": "Korie Black",
+      "pos": "DB",
+      "status": "out",
+      "note": "Calf",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Francis Mauigoa",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "OL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Dawuane Smoot",
+      "pos": "DL",
+      "status": "unlikely",
+      "note": "Hip",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Elijah Campbell",
+      "pos": "DB",
+      "status": "unlikely",
+      "note": "Calf",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Deonte Banks",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
+     {
+      "name": "Otito Ogbonnia",
+      "pos": "DL",
+      "status": "out",
+      "note": "Ribs",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
      {
       "name": "CeeDee Lamb",
       "pos": "WR",
       "status": "unlikely",
       "note": "Concussion, not expected to play",
-      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-ceedee-lamb-christian-mccaffrey-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-dealing-with-ankle-injury-174604653.html"
-     },
-     {
-      "name": "Tyler Goodson",
-      "pos": "RB",
-      "status": "missed practice",
-      "note": "Knee"
-     },
-     {
-      "name": "Otito Ogbonnia",
-      "pos": "DE",
-      "status": "missed practice",
-      "note": "Ankle"
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Ameer Speed",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Tyler Guyton",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Shoulder",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -859,7 +909,7 @@
    "tv": "CBS",
    "headline": "One more win locks up the AFC for Buffalo",
    "stakes": "The Bills take the No. 1 seed and a week off with a win or tie, or if Jacksonville doesn't win.",
-   "story": "Kyle McCord starts for a Miami team down to its backups. Buffalo's pass catchers are banged up, so this could be a heavy day for James Cook.",
+   "story": "Kyle McCord starts for a Miami team down to its backups. DJ Moore and Dawson Knox are out for Buffalo and Dalton Kincaid is questionable, so this could be a heavy day for James Cook.",
    "matchups": [
     {
      "title": "James Cook vs. the Dolphins front",
@@ -931,49 +981,67 @@
      {
       "name": "DJ Moore",
       "pos": "WR",
-      "status": "questionable",
-      "note": "Knee, missing practice",
-      "source": "https://www.cbssports.com/nfl/injuries/"
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Dawson Knox",
+      "pos": "TE",
+      "status": "out",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Keleki Latu",
+      "pos": "TE",
+      "status": "out",
+      "note": "Thumb",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Dalton Kincaid",
       "pos": "TE",
       "status": "questionable",
       "note": "Hip",
-      "source": "https://www.cbssports.com/nfl/injuries/"
-     },
-     {
-      "name": "Dawson Knox",
-      "pos": "TE",
-      "status": "questionable",
-      "note": "Ankle",
-      "source": "https://www.cbssports.com/nfl/injuries/"
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "DeWayne Carter",
-      "pos": "DT",
-      "status": "missed practice",
-      "note": "Calf"
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Calf",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Javon Solomon",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Groin"
+      "status": "questionable",
+      "note": "Groin",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Landon Jackson",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
       "name": "Jarrett Kingston",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "OL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Michael Taaffe",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Elbow"
+      "pos": "DB",
+      "status": "unlikely",
+      "note": "Elbow",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1008,7 +1076,7 @@
    "tv": "CBS",
    "headline": "Minnesota tries again to clinch",
    "stakes": "The Vikings are in with a win or tie, a Seattle loss, or a Rams loss or tie.",
-   "story": "The Vikings have let chances to clinch slip by, and Kirk Cousins leads the league in interceptions. The Jets are out of the race but just shut out New England. Geno Smith is trying to return from a knee injury.",
+   "story": "The Vikings have let chances to clinch slip by, and Kirk Cousins leads the league in interceptions. The Jets are out of the race but just shut out New England. Geno Smith's knee makes him a game-time decision, with rookie Cade Klubnik next in line.",
    "matchups": [
     {
      "title": "Justin Jefferson vs. the Jets secondary",
@@ -1080,8 +1148,30 @@
      {
       "name": "Kyle Van Noy",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Hamstring"
+      "status": "out",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Christian Darrisaw",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Ryan Van Demark",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Zemaiah Vaughn",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
@@ -1089,8 +1179,15 @@
       "name": "Geno Smith",
       "pos": "QB",
       "status": "questionable",
-      "note": "Knee, limited in practice",
-      "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
+      "note": "Knee, game-time decision",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Dylan Parham",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1117,7 +1214,7 @@
    "tv": "FOX",
    "headline": "Last stand for the Rams",
    "stakes": "A loss ends the Rams' season. Tampa Bay is already out.",
-   "story": "The Rams are long shots without Puka Nacua and Davante Adams, so the offense runs through Blake Corum and Kyren Williams.",
+   "story": "The Rams are long shots without Puka Nacua and Davante Adams, so the offense runs through Blake Corum and Kyren Williams. Myles Garrett is out on defense.",
    "matchups": [
     {
      "title": "Rams backs vs. the Buccaneers front",
@@ -1187,36 +1284,62 @@
    "injuries": {
     "away": [
      {
-      "name": "Colby Parkinson",
-      "pos": "TE",
-      "status": "missed practice",
-      "note": "Hip"
-     },
-     {
       "name": "Myles Garrett",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Knee"
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Omar Speights",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Knee"
+      "status": "out",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
       "name": "Bucky Irving",
       "pos": "RB",
-      "status": "missed practice",
-      "note": "Ankle"
+      "status": "out",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Graham Barton",
+      "pos": "OL",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Jacob Parrish",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "pos": "DB",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "A'Shawn Robinson",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Cody Mauch",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Elijah Simmons",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Toe",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1315,35 +1438,53 @@
      {
       "name": "Mason Rudolph",
       "pos": "QB",
-      "status": "missed practice",
-      "note": "Hamstring"
+      "status": "out",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jamel Dean",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Quad",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
       "name": "Carnell Tate",
       "pos": "WR",
-      "status": "questionable",
-      "note": "Ankle, missing practice",
-      "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
-     },
-     {
-      "name": "Solomon Thomas",
-      "pos": "DT",
-      "status": "missed practice",
-      "note": "Knee"
+      "status": "out",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Cordale Flott",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "pos": "DB",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Solomon Thomas",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Truman Jones",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Kevin Winston Jr.",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Hamstring"
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1438,46 +1579,95 @@
      {
       "name": "Mike Washington Jr.",
       "pos": "RB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Ian Thomas",
       "pos": "TE",
-      "status": "missed practice",
-      "note": "Concussion"
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Folorunso Fatukasi",
-      "pos": "DT",
-      "status": "missed practice",
-      "note": "Knee"
+      "name": "Dont'e Thornton Jr.",
+      "pos": "WR",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Taron Johnson",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "pos": "DB",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jalen Nailor",
+      "pos": "WR",
+      "status": "questionable",
+      "note": "Illness",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Adam Butler",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Back",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Maxx Crosby",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Shoulder",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jeremy Chinn",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Back",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
      {
       "name": "Kedon Slovis",
       "pos": "QB",
-      "status": "missed practice",
-      "note": "Chest"
+      "status": "out",
+      "note": "Chest",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jedrick Wills",
+      "pos": "OL",
+      "status": "out",
+      "note": "Foot",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Denzel Burke",
+      "pos": "DB",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Josh Sweat",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Foot"
+      "status": "questionable",
+      "note": "Foot",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Denzel Burke",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "name": "Andrew Wingard",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Back",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1504,11 +1694,11 @@
    "tv": "FOX",
    "headline": "Winner takes the NFC North",
    "stakes": "The winner is division champion. The loser is still in the playoffs, but as a wild card.",
-   "story": "Chicago won the Thanksgiving meeting 39-35 in Detroit. The rematch may come down to health: Jahmyr Gibbs is day to day with an ankle injury, right tackle Penei Sewell is on injured reserve, and Kyle Monangai is out for the Bears.",
+   "story": "Chicago won the Thanksgiving meeting 39-35 in Detroit. Jahmyr Gibbs is listed as questionable with an ankle injury, but his coach says he is good to go. The Lions are without safety Brian Branch and right tackle Penei Sewell, and Kyle Monangai is out for the Bears.",
    "matchups": [
     {
      "title": "Detroit's run game vs. Chicago's front",
-     "text": "The Bears are far better against the pass than the run. If Gibbs can go, that is where the Lions should lean."
+     "text": "The Bears are far better against the pass than the run. With Gibbs expected to play, that is where the Lions should lean."
     },
     {
      "title": "Jeffery Simmons vs. a patched-up Lions line",
@@ -1574,29 +1764,53 @@
    "injuries": {
     "away": [
      {
-      "name": "Jahmyr Gibbs",
-      "pos": "RB",
-      "status": "questionable",
-      "note": "Ankle, day to day",
-      "source": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html"
-     },
-     {
       "name": "Kelvin Beachum",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Triceps"
+      "pos": "OL",
+      "status": "out",
+      "note": "Triceps",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Chris Hubbard",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Knee"
+      "name": "Kerby Joseph",
+      "pos": "DB",
+      "status": "out",
+      "note": "Personal",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Brian Branch",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Concussion"
+      "pos": "DB",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jahmyr Gibbs",
+      "pos": "RB",
+      "status": "questionable",
+      "note": "Ankle, coach says he is good to go",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Sione Vaki",
+      "pos": "RB",
+      "status": "questionable",
+      "note": "Ribs",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "DJ Wonnum",
+      "pos": "LB",
+      "status": "questionable",
+      "note": "Back",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Larry Borom",
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
@@ -1604,44 +1818,36 @@
       "name": "Kyle Monangai",
       "pos": "RB",
       "status": "out",
-      "note": "Knee sprain, listed out",
-      "source": "https://www.cbssports.com/nfl/injuries/"
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Sam Roush",
       "pos": "TE",
-      "status": "missed practice",
-      "note": "Kidney"
-     },
-     {
-      "name": "Cam Lewis",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Illness"
-     },
-     {
-      "name": "Jonah Jackson",
-      "pos": "G",
-      "status": "missed practice",
-      "note": "Back"
+      "status": "out",
+      "note": "Kidney",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Buddy Johnson",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Hamstring"
+      "status": "out",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Kyler Gordon",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Hamstring"
+      "pos": "DB",
+      "status": "out",
+      "note": "Hamstring",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Darnell Wright",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Back"
+      "pos": "OL",
+      "status": "questionable",
+      "note": "Back",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },
@@ -1676,7 +1882,7 @@
    "tv": "FOX",
    "headline": "The 49ers keep their eyes on the top seed",
    "stakes": "San Francisco holds the No. 1 seed in the NFC. It can lock it up this week only with a win and a Bears-Lions tie.",
-   "story": "The best offense in the league may be without Christian McCaffrey, Mike Evans and Deebo Samuel. Philadelphia starts Tanner McKee and has one of the league's weakest offenses.",
+   "story": "The best offense in the league is without Christian McCaffrey, Mike Evans and Deebo Samuel, all ruled out. Philadelphia starts Tanner McKee, won't have DeVonta Smith, and has one of the league's weakest offenses.",
    "matchups": [
     {
      "title": "George Kittle vs. the Eagles coverage",
@@ -1684,7 +1890,7 @@
     },
     {
      "title": "Kaelon Black and Jordan James vs. the Eagles front",
-     "text": "One of them has to carry the load if McCaffrey sits, against a run defense that ranks near the bottom."
+     "text": "One of them has to carry the load with McCaffrey out, against a run defense that ranks near the bottom."
     }
    ],
    "units": {
@@ -1748,68 +1954,116 @@
      {
       "name": "DeVonta Smith",
       "pos": "WR",
-      "status": "questionable",
-      "note": "Calf, missing practice",
-      "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
+      "status": "out",
+      "note": "Calf",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Will Shipley",
       "pos": "RB",
-      "status": "missed practice",
-      "note": "Abdomen"
+      "status": "out",
+      "note": "Abdomen",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Kenny Moore II",
+      "pos": "DB",
+      "status": "out",
+      "note": "Foot",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Jordan Mailata",
-      "pos": "T",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "OL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Quinyon Mitchell",
-      "pos": "CB",
-      "status": "missed practice",
-      "note": "Shoulder"
+      "pos": "DB",
+      "status": "out",
+      "note": "Shoulder",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Jalen Carter",
+      "pos": "DL",
+      "status": "unlikely",
+      "note": "Hand",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Darius Cooper",
+      "pos": "WR",
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Jonathan Jones",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      }
     ],
     "home": [
      {
       "name": "Christian McCaffrey",
       "pos": "RB",
-      "status": "unlikely",
-      "note": "Kidney issue, not expected to play",
-      "source": "https://www.foxsports.com/stories/nfl/49ers-rb-christian-mccaffrey-kidney-injury-update"
+      "status": "out",
+      "note": "Kidney, considered week to week",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Mike Evans",
       "pos": "WR",
-      "status": "unlikely",
-      "note": "Achilles, coach doubts he plays",
-      "source": "https://sports.yahoo.com/nfl/articles/shanahan-doubts-evans-samuel-face-082508681.html"
+      "status": "out",
+      "note": "Achilles",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Deebo Samuel Sr.",
       "pos": "WR",
-      "status": "unlikely",
-      "note": "Shoulder, coach doubts he plays",
-      "source": "https://sports.yahoo.com/nfl/articles/shanahan-doubts-evans-samuel-face-082508681.html"
-     },
-     {
-      "name": "Ji'Ayir Brown",
-      "pos": "S",
-      "status": "missed practice",
-      "note": "Groin"
+      "status": "out",
+      "note": "Shoulder",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Dominick Puni",
-      "pos": "G",
-      "status": "missed practice",
-      "note": "Knee"
+      "pos": "OL",
+      "status": "out",
+      "note": "Knee",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      },
      {
       "name": "Mykel Williams",
-      "pos": "DE",
-      "status": "missed practice",
-      "note": "Concussion"
+      "pos": "DL",
+      "status": "out",
+      "note": "Concussion",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Dre Greenlaw",
+      "pos": "LB",
+      "status": "questionable",
+      "note": "Neck",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Ji'Ayir Brown",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Groin",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
+     },
+     {
+      "name": "Upton Stout",
+      "pos": "DB",
+      "status": "questionable",
+      "note": "Shoulder",
+      "source": "https://www.yardbarker.com/nfl/articles/49ers_vs_eagles_final_injury_report_mccaffrey_among_5_ruled_out_for_week_17/s1_17111_44787499"
      }
     ]
    },
@@ -1836,7 +2090,7 @@
    "tv": "NBC",
    "headline": "Denver chases the West, New England hangs on",
    "stakes": "Denver wins the AFC West with a Chiefs loss on Saturday, or with a win plus a Chiefs tie. New England is in with a win plus a Browns loss.",
-   "story": "Drake Maye is out again, so Tommy DeVito is expected to start through a rib injury a week after the Patriots were shut out by the Jets. Bo Nix and the Broncos are trying to bounce back from a home loss to Buffalo.",
+   "story": "Drake Maye is out again, so Tommy DeVito is expected to play through a chest injury a week after the Patriots were shut out by the Jets. Bo Nix and the Broncos are trying to bounce back from a home loss to Buffalo.",
    "matchups": [
     {
      "title": "Nik Bonitto and Zach Allen vs. DeVito's protection",
@@ -1909,8 +2163,15 @@
       "name": "Alex Singleton",
       "pos": "LB",
       "status": "out",
-      "note": "Ankle, listed out",
-      "source": "https://www.cbssports.com/nfl/injuries/"
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Jonathon Cooper",
+      "pos": "LB",
+      "status": "questionable",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ],
     "home": [
@@ -1918,39 +2179,50 @@
       "name": "Drake Maye",
       "pos": "QB",
       "status": "out",
-      "note": "Broken fibula, ruled out",
-      "source": "https://www.x95radio.com/2026/12/29/new-england-patriots-rule-out-qb-drake-maye-vs-broncos-leave-week-18-return-open/"
+      "note": "Fibula",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
+     },
+     {
+      "name": "Eric Gregory",
+      "pos": "DL",
+      "status": "out",
+      "note": "Ankle",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Tommy DeVito",
       "pos": "QB",
       "status": "questionable",
-      "note": "Ribs, expected to start",
-      "source": "https://www.nbcsports.com/fantasy/football/news/nfl-week-17-injury-report-updates-on-bijan-robinson-drake-london-davante-adams-and-jahmyr-gibbs"
+      "note": "Chest, expected to start",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Rhamondre Stevenson",
       "pos": "RB",
-      "status": "missed practice",
-      "note": "Knee"
+      "status": "questionable",
+      "note": "Knee",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
       "name": "Christian Elliss",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Concussion"
+      "status": "questionable",
+      "note": "Concussion",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Darius Muasau",
-      "pos": "LB",
-      "status": "missed practice",
-      "note": "Shoulder"
+      "name": "Cory Durden",
+      "pos": "DL",
+      "status": "questionable",
+      "note": "Illness",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      },
      {
-      "name": "Namdi Obiazor",
+      "name": "Erick Hunter",
       "pos": "LB",
-      "status": "missed practice",
-      "note": "Ankle"
+      "status": "questionable",
+      "note": "Shoulder",
+      "source": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-17-latest-news-updates-as-christian-mccaffrey-ruled-out-ceedee-lamb-expected-to-miss-fantasy-football-championship-week-jahmyr-gibbs-good-to-go-224836596.html"
      }
     ]
    },

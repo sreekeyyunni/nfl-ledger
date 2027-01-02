@@ -12,15 +12,15 @@
   {"home": "CHI", "away": "DET", "tv": "FOX", "big": true,
    "headline": "Winner takes the NFC North",
    "stakes": "The winner is division champion. The loser is still in the playoffs, but as a wild card.",
-   "story": "Chicago won the Thanksgiving meeting 39-35 in Detroit. The rematch may come down to health: Jahmyr Gibbs is day to day with an ankle injury, right tackle Penei Sewell is on injured reserve, and Kyle Monangai is out for the Bears.",
+   "story": "Chicago won the Thanksgiving meeting 39-35 in Detroit. Jahmyr Gibbs is listed as questionable with an ankle injury, but his coach says he is good to go. The Lions are without safety Brian Branch and right tackle Penei Sewell, and Kyle Monangai is out for the Bears.",
    "matchups": [
-    {"title": "Detroit's run game vs. Chicago's front", "text": "The Bears are far better against the pass than the run. If Gibbs can go, that is where the Lions should lean."},
+    {"title": "Detroit's run game vs. Chicago's front", "text": "The Bears are far better against the pass than the run. With Gibbs expected to play, that is where the Lions should lean."},
     {"title": "Jeffery Simmons vs. a patched-up Lions line", "text": "Simmons leads Chicago in sacks from the inside, and Detroit is missing its best blocker."}
    ]},
   {"home": "NE", "away": "DEN", "tv": "NBC", "big": true,
    "headline": "Denver chases the West, New England hangs on",
    "stakes": "Denver wins the AFC West with a Chiefs loss on Saturday, or with a win plus a Chiefs tie. New England is in with a win plus a Browns loss.",
-   "story": "Drake Maye is out again, so Tommy DeVito is expected to start through a rib injury a week after the Patriots were shut out by the Jets. Bo Nix and the Broncos are trying to bounce back from a home loss to Buffalo.",
+   "story": "Drake Maye is out again, so Tommy DeVito is expected to play through a chest injury a week after the Patriots were shut out by the Jets. Bo Nix and the Broncos are trying to bounce back from a home loss to Buffalo.",
    "matchups": [
     {"title": "Nik Bonitto and Zach Allen vs. DeVito's protection", "text": "New England gives up sacks at one of the highest rates in the league, and Denver's rush comes from both the edge and the middle."},
     {"title": "Bo Nix vs. a leaky pass defense", "text": "The Patriots defend the run well and the pass poorly, so expect Denver to throw."}
@@ -76,7 +76,7 @@
   {"home": "NYJ", "away": "MIN", "tv": "CBS", "big": true,
    "headline": "Minnesota tries again to clinch",
    "stakes": "The Vikings are in with a win or tie, a Seattle loss, or a Rams loss or tie.",
-   "story": "The Vikings have let chances to clinch slip by, and Kirk Cousins leads the league in interceptions. The Jets are out of the race but just shut out New England. Geno Smith is trying to return from a knee injury.",
+   "story": "The Vikings have let chances to clinch slip by, and Kirk Cousins leads the league in interceptions. The Jets are out of the race but just shut out New England. Geno Smith's knee makes him a game-time decision, with rookie Cade Klubnik next in line.",
    "matchups": [
     {"title": "Justin Jefferson vs. the Jets secondary", "text": "Jefferson is seeing double-digit targets most weeks. The Jets rush well but can be thrown on."},
     {"title": "Dallas Turner vs. the Jets line", "text": "Minnesota has the league's top sack rate and its best pass defense by our numbers."}
@@ -92,7 +92,7 @@
   {"home": "TB", "away": "LA", "tv": "FOX", "big": true,
    "headline": "Last stand for the Rams",
    "stakes": "A loss ends the Rams' season. Tampa Bay is already out.",
-   "story": "The Rams are long shots without Puka Nacua and Davante Adams, so the offense runs through Blake Corum and Kyren Williams.",
+   "story": "The Rams are long shots without Puka Nacua and Davante Adams, so the offense runs through Blake Corum and Kyren Williams. Myles Garrett is out on defense.",
    "matchups": [
     {"title": "Rams backs vs. the Buccaneers front", "text": "Los Angeles has one of the most efficient run games in the league, and Tampa Bay is better against the pass than the run."},
     {"title": "Matthew Stafford vs. a ball-hawking defense", "text": "Stafford has been prone to interceptions this season, and the Buccaneers are among the league leaders in takeaways."}
@@ -100,15 +100,15 @@
   {"home": "SF", "away": "PHI", "tv": "FOX", "big": true,
    "headline": "The 49ers keep their eyes on the top seed",
    "stakes": "San Francisco holds the No. 1 seed in the NFC. It can lock it up this week only with a win and a Bears-Lions tie.",
-   "story": "The best offense in the league may be without Christian McCaffrey, Mike Evans and Deebo Samuel. Philadelphia starts Tanner McKee and has one of the league's weakest offenses.",
+   "story": "The best offense in the league is without Christian McCaffrey, Mike Evans and Deebo Samuel, all ruled out. Philadelphia starts Tanner McKee, won't have DeVonta Smith, and has one of the league's weakest offenses.",
    "matchups": [
     {"title": "George Kittle vs. the Eagles coverage", "text": "With so many teammates hurt, Kittle is the one Brock Purdy trusts near the goal line."},
-    {"title": "Kaelon Black and Jordan James vs. the Eagles front", "text": "One of them has to carry the load if McCaffrey sits, against a run defense that ranks near the bottom."}
+    {"title": "Kaelon Black and Jordan James vs. the Eagles front", "text": "One of them has to carry the load with McCaffrey out, against a run defense that ranks near the bottom."}
    ]},
   {"home": "MIA", "away": "BUF", "tv": "CBS", "big": true,
    "headline": "One more win locks up the AFC for Buffalo",
    "stakes": "The Bills take the No. 1 seed and a week off with a win or tie, or if Jacksonville doesn't win.",
-   "story": "Kyle McCord starts for a Miami team down to its backups. Buffalo's pass catchers are banged up, so this could be a heavy day for James Cook.",
+   "story": "Kyle McCord starts for a Miami team down to its backups. DJ Moore and Dawson Knox are out for Buffalo and Dalton Kincaid is questionable, so this could be a heavy day for James Cook.",
    "matchups": [
     {"title": "James Cook vs. the Dolphins front", "text": "Buffalo has the most efficient run game in the league, and Miami has had trouble all year."},
     {"title": "Kyle McCord vs. Greg Rousseau", "text": "Rousseau is one of the league's sack leaders. Miami's line gives up plenty."}
@@ -116,7 +116,7 @@
   {"home": "ATL", "away": "NO", "tv": "FOX", "big": false,
    "headline": "Bijan Robinson returns against a soft front",
    "stakes": "Both teams are out of the race.",
-   "story": "Robinson says he will play after missing Week 16 with a knee issue. Spencer Rattler starts for New Orleans with Tyler Shough on injured reserve.",
+   "story": "Robinson is cleared to play after missing Week 16 with a knee issue. Spencer Rattler starts for New Orleans with Tyler Shough on injured reserve.",
    "matchups": [{"title": "Bijan Robinson vs. the Saints run defense", "text": "New Orleans stops the pass much better than the run."}]},
   {"home": "ARI", "away": "LV", "tv": "CBS", "big": false,
    "headline": "Rookie quarterbacks in the desert",
