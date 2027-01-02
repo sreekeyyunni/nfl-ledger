@@ -27,6 +27,7 @@ export function LastNight({ season, outlook }: { season: SeasonData; outlook: Ou
   const now = useNow()
   const favorite = useFavoriteTeam()
   const previews = useData<{ recaps: Recap[] }>('previews')
+  const films = useData<{ films: { game: string }[] }>('film-room')
   const night = lastNight(season.games, now)
   // Without recaps we still have the scores
   if (!night || previews.status === 'loading') return null
@@ -34,6 +35,7 @@ export function LastNight({ season, outlook }: { season: SeasonData; outlook: Ou
   const plays = (g: Game) => g.away === favorite || g.home === favorite
   const games = [...night.games].sort((a, b) => Number(plays(b)) - Number(plays(a)))
   const few = games.length <= FEW
+  const filmed = films.status === 'ready' && games.some((g) => films.data.films.some((f) => f.game === g.id))
   return (
     <section className={css.section}>
       <h2>{night.title}</h2>
@@ -42,7 +44,7 @@ export function LastNight({ season, outlook }: { season: SeasonData; outlook: Ou
           ? <Told key={g.id} g={g} recap={recaps.get(g.id)} season={season} outlook={outlook} />
           : <Brief key={g.id} g={g} recap={recaps.get(g.id)} />)}
       </ul>
-      <p className={css.links}><Link to="/previews?view=results">{games.length > 1 ? 'Read the full recaps' : 'Read the full recap'}</Link><Link to="/picture">See the playoff picture now</Link></p>
+      <p className={css.links}><Link to="/previews?view=results">{games.length > 1 ? 'Read the full recaps' : 'Read the full recap'}</Link>{filmed && <Link to="/film-room">Watch the film breakdown</Link>}<Link to="/picture">See the playoff picture now</Link></p>
     </section>
   )
 }

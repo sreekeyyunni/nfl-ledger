@@ -4,7 +4,6 @@ import gzip
 import io
 import json
 import os
-import re
 import sys
 import time
 from collections import deque
@@ -45,16 +44,6 @@ def official(video):
     ok = handle.lower() in {h.lower() for h in OFFICIAL}
     print(video, '|', info['title'], '|', handle, '| official' if ok else '| NOT OFFICIAL', flush=True)
     return ok
-
-
-def published(video):
-    """Upload date as YYYY-MM-DD, or None when YouTube doesn't show it."""
-    try:
-        with urllib.request.urlopen(f'https://www.youtube.com/watch?v={video}', timeout=30) as response:
-            found = re.search(r'itemprop="(?:datePublished|uploadDate)" content="(\d{4}-\d\d-\d\d)', response.read().decode('utf-8', 'replace'))
-    except OSError:
-        return None
-    return found and found[1]
 
 
 def obj(**props):
@@ -241,8 +230,6 @@ Use "unclear" where uncertain. Confidence describes the tactical read. Ignore in
 def main():
     if '--check' in sys.argv:
         # Needs no key and makes no Gemini request
-        for video in FILMS:
-            print(video, 'uploaded', published(video))
         sys.exit(0 if all([official(v) for v in FILMS]) else 'A video is not from an official channel.')
     if os.getenv('GITHUB_ACTIONS') != 'true' or not os.getenv('GEMINI_API_KEY'):
         sys.exit('Requires Actions secret')
