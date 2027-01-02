@@ -5,6 +5,8 @@
 .line, .line > span { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
 .watch { margin: var(--s5) 0; max-width: 68ch; }
 .clips { display: grid; gap: var(--s5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Four plays sit two by two instead of leaving one alone */
+@media (min-width: 651px) { .clips:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .clip { display: flex; flex-direction: column; gap: var(--s3); height: 100%; }
 .clip .line { justify-content: space-between; font-variant-numeric: tabular-nums; }
 .meta, .confidence { color: var(--ink-2); }

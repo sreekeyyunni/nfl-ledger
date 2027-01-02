@@ -7,7 +7,7 @@
       "title": "Week 17",
       "matchup": "2026_18_CLE_CIN",
       "summary": "Cincinnati beat Baltimore 37–30 in overtime to win the AFC North. The Bengals tied it with 3:05 left, and Burrow’s touchdown pass to Iosivas won it after a 31-yard throw to Chase on fourth down.",
-      "hook": "Cincinnati finishes the regular season at home against Cleveland.",
+      "hook": "All four plays here are Burrow throws to Chase or Higgins. Cleveland has to cover that pair next, in Cincinnati.",
       "plays": [
         {
           "quarter": 1,
@@ -23,7 +23,7 @@
           ],
           "result": "Pass · 13 yd · TD",
           "second": 12,
-          "offense": "The quarterback drops back and scrambles to his right, buying time as a wide receiver runs a deep route into the right corner of the end zone.",
+          "offense": "The quarterback drops back and scrambles to his right, buying time as a wide receiver runs to the right corner of the end zone.",
           "defense": "The defensive line pushes the pocket, forcing the quarterback to scramble, while a defensive back trails the receiver toward the sideline.",
           "why": "The quarterback extends the play by moving out of the pocket and delivers a pass to the receiver, who makes a contested catch along the back right boundary of the end zone.",
           "confidence": "high",
@@ -44,7 +44,7 @@
           "result": "Pass · 22 yd",
           "second": 54,
           "offense": "The offense drops the quarterback back to pass and sends a wide receiver deep down the sideline.",
-          "defense": "The defense rushes four linemen while the remaining defenders drop into coverage.",
+          "defense": "The linemen rush the quarterback while the other defenders drop into coverage.",
           "why": "The quarterback avoids pressure in the pocket and completes a pass to the wide receiver along the sideline for a first down.",
           "confidence": "high",
           "playId": 1404
@@ -84,7 +84,7 @@
           "result": "Pass · 7 yd · TD",
           "second": 91,
           "offense": "The quarterback drops back from shotgun and holds the ball while the outside receiver runs across the back of the end zone.",
-          "defense": "The defenders rush with four linemen and drop the remaining defenders into the end zone to track the receivers.",
+          "defense": "The linemen rush the quarterback while the other defenders drop into the end zone to track the receivers.",
           "why": "The quarterback lofts a high pass over a jumping defender to the receiver in the back of the end zone for a touchdown.",
           "confidence": "high",
           "playId": 1954

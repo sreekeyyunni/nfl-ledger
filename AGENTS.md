@@ -70,7 +70,7 @@ your pull request instead of copying or overriding it.
 
 `scripts/film-room/films.json` names the two videos. Choose the games with `rank.ts`, which uses The Final
 Stakes' math on the last finished week, and use videos from official NFL or team channels. Then start the
-Film Room workflow by hand. The free Gemini limit is 20 requests a day, and two videos use up to 18. Check
+Film Room workflow by hand. The free Gemini limit is 20 requests a day, and two videos use up to 20. Check
 the notes against nflverse before merging them.
 
 ## Data

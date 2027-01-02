@@ -2,17 +2,12 @@ name: Film Room
 # Started by hand. Notes land on a branch, never straight on main, so a person checks them before they ship.
 on:
   workflow_dispatch:
-  # First run only (Ravens at Bengals, January 2), before this file is on main. Remove before merging.
-  push:
-    branches: [claude/project-thread-4vvewy]
-    paths: [.github/workflows/film-room.yml]
 permissions:
   actions: read
   contents: write
 concurrency: film-room
 jobs:
   analyze:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Run the Film Room')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
