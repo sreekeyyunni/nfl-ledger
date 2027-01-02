@@ -156,6 +156,6 @@ export function rankNext(season: SeasonData, last: Stakes, runs = 20000): Record
 }
 
 /** A playoff spot matters most, then a division, then a bye, then seeding order. */
-function weight(g: GameStakes): number {
+export function weight(g: GameStakes): number {
   return g.decides.berth * 4 + g.decides.division * 2 + g.decides.top * 2 + g.matters
 }

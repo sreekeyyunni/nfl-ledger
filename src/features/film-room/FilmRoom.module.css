@@ -1,0 +1,18 @@
+.notice { border-left: 8px solid var(--pop); padding-left: var(--s3); margin-bottom: var(--s6); font-weight: 600; }
+.film { margin-bottom: var(--s7); }
+.header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5) var(--s6); }
+.header > div { flex: 1 1 31rem; max-width: 68ch; display: grid; gap: var(--s2); }
+.line, .line > span { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
+.watch { margin: var(--s5) 0; max-width: 68ch; }
+.clips { display: grid; gap: var(--s5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Four plays sit two by two instead of leaving one alone */
+@media (min-width: 651px) { .clips:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.clip { display: flex; flex-direction: column; gap: var(--s3); height: 100%; }
+.clip .line { justify-content: space-between; font-variant-numeric: tabular-nums; }
+.meta, .confidence { color: var(--ink-2); }
+.clip dt { font-weight: 800; margin-top: var(--s3); }
+.clip dt:first-child { margin-top: 0; }
+.clip dd { margin: 0; }
+.confidence { margin-top: auto; }
+@media (max-width: 960px) { .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .clips { grid-template-columns: 1fr; } }

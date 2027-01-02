@@ -1,0 +1,47 @@
+name: Film Room
+# Started by hand. Notes land on a branch, never straight on main, so a person checks them before they ship.
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency: film-room
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Stop after two runs in a day (one try and one retry)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Gemini's free daily limit resets at midnight Pacific
+          since=$(date -u -d "$(TZ=America/Los_Angeles date +'%F 00:00 %z')" +%FT%TZ)
+          runs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/film-room.yml/runs" -f created=">=$since" --jq .total_count)
+          echo "Runs today, including this one: $runs"
+          [ "$runs" -le 2 ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/film-room/test_build.py
+      - run: python3 -u scripts/film-room/build.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.NFL_GEMINI_API }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-notes
+          path: film-output/*.json
+          if-no-files-found: ignore
+      - name: Commit the notes for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/data/film-room.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add Film Room notes'
+          branch="$GITHUB_REF_NAME"
+          [ "$branch" = main ] && branch="film-room-notes-$GITHUB_RUN_ID"
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/$branch"

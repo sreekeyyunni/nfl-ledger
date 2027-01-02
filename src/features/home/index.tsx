@@ -47,6 +47,7 @@ function StakeCard({ g, lines }: { g: Game; lines: string[] }) {
 const MORE = [
   { to: '/final-stakes', title: 'The Final Stakes', text: 'Week 18, game by game: who’s playing for a spot, a seed or nothing at all.' },
   { to: '/previews', title: 'Previews', text: 'The weekend’s biggest games and the matchups inside them.' },
+  { to: '/film-room', title: 'Film Room', text: 'The big plays from the latest game, and why they worked.' },
   { to: '/players', title: 'Players', text: 'Who to watch on each contender, and why.' },
   { to: '/props', title: 'Prop ideas', text: 'Our projected stat ranges. Ideas, not sportsbook lines.' },
   { to: '/blueprint', title: 'Blueprint', text: 'What recent playoff winners have in common, and who fits.' },
