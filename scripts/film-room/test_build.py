@@ -35,11 +35,12 @@ class FilmTest(unittest.TestCase):
         ), patch.object(build, 'WORK', Path(folder)), patch.object(
             build, 'DATA', Path(folder) / 'snapshot.json'
         ), patch.object(build, 'official', return_value=True), \
+                patch.object(build, 'FILMS', {'one': {'game': '1'}, 'two': {'game': '2'}}), \
                 patch.object(build, 'load_game', return_value={}) as load, patch(
             'urllib.request.urlopen', side_effect=urllib.error.HTTPError(
                 'url', 429, 'quota', {}, io.BytesIO(b'{"error":{"status":"RESOURCE_EXHAUSTED"}}'))
         ) as send:
-            a, b = build.FILMS
+            a, b = 'one', 'two'
             old = json.dumps({'films': [{'video': a}]})
             build.DATA.write_text(old)
             build.main()
